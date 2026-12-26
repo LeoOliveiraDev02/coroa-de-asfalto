@@ -17,9 +17,15 @@
 2. Sensação de velocidade: riscos de vento, vácuo atrás do rival, finas e drift que valem dinheiro, só desenha o trânsito que aparece na câmera
 3. Justiça e acabamento: rival atrasado não ganha mais velocidade escondida, tempos corretos no portal, telas ajustadas no computador
 
+**Medido em teste automático**
+- Portais: corridas completas em 7 dos 13 reinos com carro e moto; a chegada mais rápida entre rivais foi 3:11, acima do mínimo de 2:40
+- Física: 0 a 100 de 4,1 s no Horizonte R34 e 11,6 s no Besouro
+- Contas do jogo (sem desenho): cerca de 20 ms por segundo de corrida neste servidor
+
 **Grau de evolução:** grande. É um jogo novo; só o motor das pistas e parte dos materiais vieram do projeto anterior.
 
 **Pendente**
-- FPS não medido em celular de verdade
+- FPS não medido em celular de verdade; no modo Automático o jogo corta reflexo, trânsito e sombra se ficar lento
+- Repositório no GitHub ainda não criado: a conexão desta conversa não tem permissão para criar repositórios
 - Cidade ainda sem viadutos, túneis e interiores
 - Carros gerados por medidas: os detalhes finos de cada modelo podem melhorar

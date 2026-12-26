@@ -127,7 +127,7 @@ input[type=range]{width:100%;accent-color:var(--cobre);height:34px}
 #volante i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:var(--osso);opacity:.85;transform:translateX(var(--x,0))}#volante.on i{background:var(--ambar)}
 #setas{display:none}#setas button{bottom:26px;width:80px;height:80px}#setas button:first-child{left:max(12px,env(safe-area-inset-left))}#setas button:last-child{left:calc(max(12px,env(safe-area-inset-left)) + 92px)}#setas svg{width:36px;fill:none;stroke:currentColor;stroke-width:3}
 .csetas #volante{display:none}.csetas #setas{display:block}
-@media (max-width:480px){#hcen{width:42vw}#hpos{font-size:42px}.toque #hent{bottom:236px}.toque #hduelo{bottom:290px}}
+@media (max-width:480px){#hcen{width:50vw;top:calc(max(10px,env(safe-area-inset-top)) + 46px)}#hpos{font-size:42px}.toque #hent{bottom:236px}.toque #hduelo{bottom:290px}}
 @media (orientation:landscape) and (max-height:520px){.toque #hvel{bottom:14px}#hent,.toque #hent{bottom:96px}#hduelo,.toque #hduelo{bottom:150px}#mapa{width:96px;height:96px}#hesq{width:140px}}
 /* carregando */
 #carrega{z-index:40;background:var(--tinta);display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px max(40px,env(safe-area-inset-bottom));transition:opacity .35s}
