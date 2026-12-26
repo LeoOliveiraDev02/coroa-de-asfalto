@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset=utf8><style>body{margin:0;background:#111}</style><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import * as THREE from 'three'; import {Mundo} from './src/jogo/mundo.js'; import * as M from './src/jogo/mapa.js'; import {porId,CARROS} from './src/dados/carros.js'; import {MOTOS} from './src/dados/motos.js'; import {desempenho} from './src/dados/pecas.js';
+const q=new URLSearchParams(location.search),nivel=+(q.get('nivel')||2),W=+(q.get('w')||1280),H=+(q.get('h')||720); const r=new THREE.WebGLRenderer({preserveDrawingBuffer:true}); r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; document.body.append(r.domElement); r.setSize(W,H); await document.fonts.ready;
+const w=window.w=new Mundo(r,{nivel}); w.tamanho(W,H); window.M=M; window.CARROS=CARROS; window.MOTOS=MOTOS; window.vj=(c,moto,ex={})=>({moto,ficha:moto?c.ficha:c.pele,vis:{...c.vis},cor:c.cor||'#b3261b',acab:'metalica',d:desempenho({moto,pecas:{}},c),...ex}); window.porId=porId; window.THREE=THREE;
+window.anda=(s,cmd,f)=>{ for(let i=0;i<s*30;i++){ const c=f?f(i/30):cmd; w.passo(1/30,c); w.aplicar(1/30); w.filmar(1/30); w.efeitos(1/30); } }; window.foto=()=>{ w.cena.updateMatrixWorld(); w.desenhar(); return [r.domElement.toDataURL('image/jpeg',.88),r.info.render.calls,r.info.render.triangles,(w.v.vx*3.6)|0]; }; window.pronto=1;
+</script>
