@@ -1,53 +1,9 @@
-# Coroa de Asfalto — o Reino da Corrida
+# Coroa de Asfalto: o Reino da Corrida
 
-Jogo de corrida com história, em cidade aberta, que roda no navegador (celular e computador). Tudo é feito em código com Three.js: cidade, carros, motos, som e quadrinhos.
+Jogo de corrida em cidade aberta para Android. Um taxista entra nas corridas clandestinas, passa pelas oficiais e atravessa portais para 13 mundos.
 
-## Rodar
+**[Baixar o aplicativo completo](https://github.com/LeoOliveiraDev02/coroa-de-asfalto/releases/latest/download/coroa-de-asfalto-completo.apk)** (1,56 GB, já com o pacote HD). Instale por cima da versão antiga para manter o progresso.
 
-```
-npm install
-npx http-server . -p 8080
-```
-
-Abra `http://localhost:8080`. O jogo busca o Three.js 0.180 no jsDelivr e as fontes no Google Fonts.
-
-## Aplicativo Android
-
-`python3 android/monta.py <pasta das ferramentas> <saida.apk>` monta o APK com tudo dentro (Android 8 ou mais novo). As ferramentas, todas livres, estão listadas no começo do script.
-
-## Menu mod
-
-Na tela de título. Abre todos os veículos, peças, corridas, portais e quadrinhos em um salvamento separado da carreira.
-
-## O que tem
-
-- Cidade de cerca de 10 × 10 km com 14 bairros, trânsito, pedestres que desviam, semáforos e rio
-- 1.384 carros (50 marcas) e 1.122 motos (29 marcas), todos com nomes inventados
-- 133 peças mecânicas com 7 níveis, 8 fabricantes e a peça perfeita; 252 motores; 8 chassis
-- Mais de 1.200 opções visuais para carro e mais de 800 para moto
-- Corridas clandestinas, Corridas da Glória e 13 portais de tudo ou nada
-- Polícia com seis estrelas: bloqueio, pregos, helicóptero, tanque e o Corvo
-- Táxi, leilão, troca de carro, mercado escondido, nitro, apostas
-- 14 capítulos em quadrinhos, dois finais e legado para o próximo piloto
-
-## Comandos
-
-| Ação | Computador | Celular |
-|---|---|---|
-| Virar | Setas ou A e D | Volante na tela, setas ou inclinar |
-| Acelerar e frear | Setas ou W e S | Gás e Freio |
-| Freio de mão | Espaço | Mão |
-| Nitro | Shift ou N | Nitro |
-| Foco (câmera lenta) | F ou Ctrl | Foco |
-| Câmera, voltar à rua, menu | C, R, Esc | Botões no topo |
-| Entrar em um lugar, buzina, olhar para trás | E, H, B | Botão amarelo |
-
-Também aceita controle de videogame.
-
-## Pastas
-
-- `src/dados`: carros, motos, peças, visual, famílias e história
-- `src/jogo`: cidade, física, polícia, trânsito, carreira, telas
-- `src/mundos`: os 13 reinos dos portais
-- `recursos`: texturas, céus, modelos e quadrinhos (créditos em `recursos/CREDITOS.md`)
-- `tools`: scripts de teste, medição e desenho dos quadrinhos
+- Nomes, carros, marcas e história são originais. Texturas e modelos de licença livre: veja [recursos/CREDITOS.md](recursos/CREDITOS.md)
+- O que mudou em cada versão: [CHANGELOG-VERSOES.md](CHANGELOG-VERSOES.md)
+- Onde o projeto parou e como montar: [ONDE-PARAMOS.txt](ONDE-PARAMOS.txt)
