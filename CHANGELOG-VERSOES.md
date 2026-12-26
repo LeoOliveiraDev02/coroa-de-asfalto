@@ -1,5 +1,24 @@
 # Versões
 
+## 0.3 — 26/12/2026 — Aplicativo Android e menu mod
+**O que foi feito**
+- Aplicativo Android (`android/`): jogo, Three.js e fontes dentro do APK, tela cheia, botão voltar, escolha da posição da tela e código da carreira copiado pelo sistema. Montado por `android/monta.py`, sem Android Studio
+- Menu mod (`src/jogo/mod.js`) com salvamento separado: catálogo inteiro com exclusivos, peças no máximo, visual sorteado, corrida sob medida, 13 portais, início na cidade com lugar, clima e estrelas, 14 capítulos e 3 epílogos, cinco trapaças
+- Botão Mod na rua: polícia de 0 a 6 estrelas, clima, viagem rápida e trapaças durante a corrida
+- Carro entalado: dica da ré e botão Voltar à pista ou Voltar à rua (`jogo.js`)
+- Testes: `tools/joga_apk.py` joga lendo só o que está dentro do APK
+
+**Antes x Depois**
+- Antes: só no navegador, com internet para buscar biblioteca e fontes. Depois: instala no celular e não pede nenhum arquivo de fora
+- Antes: portais só no capítulo 5 e finais só no 14. Depois: tudo aberto pelo menu mod, sem tocar na carreira
+- Antes: quem batia de frente numa árvore ficava parado sem aviso. Depois: dica após 1,2 s e botão após 3,5 s
+
+**Grau de evolução:** grande. O jogo virou aplicativo e tudo o que existe nele ficou acessível.
+
+**Testado:** código Android simulado nas versões 8, 12 e 14 (Robolectric) e jogo rodando com os arquivos do APK no Chrome. **Não testado:** instalação e FPS em aparelho de verdade.
+
+**Pendente:** FPS em celular; viadutos; repositório no GitHub.
+
 ## 0.2 — 26/12/2026 — Fluidez, Foco e letreiros
 **O que foi feito**
 - Cidade refeita em fatias de até 1,6 ms por quadro (`cidade.js`) e viaturas, helicóptero e tanque montados na tela de carregamento (`policia.js`, `mundo.js`)

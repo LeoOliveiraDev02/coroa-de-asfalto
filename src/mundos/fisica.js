@@ -66,6 +66,8 @@ export class Carro {
 export function pilotar(c, tr, ideal, mu, folga = .97) {
   const v = Math.max(c.vx, 4), n = tr.N - 1, I = s => clamp(Math.round(s / 2), 0, n), i = I(c.s + v * .06), j = I(c.s + v * .10), q0 = tr.q[I(c.s)], D = ideal.d; const pl = (D[Math.min(n, i + 2)] - D[Math.max(0, i - 2)]) / 8, a = 7 + v * .30, e = D[I(c.s)] - c.d, h = pl - (c.psi + Math.atan2(c.vy, v)); let kk = 0; for (let u = -1; u <= 1; u++) kk += ideal.k[clamp(i + u, 0, n)] / 3;
   const kap = kk + 2 * e / (a * a) + 1.9 * h / a - (c.r / v - kk) * .25, an = normal(q0, v), lim = Math.min(.34, L * mu * an / Math.max(v * v, 30) + .1), ar = Math.atan2(c.vy - F.lr * c.r, v), vt = ideal.alvo[j] * Math.sqrt(mu / ideal.mu) * folga;
+  // de frente para uma árvore ou pedra: dá ré por um instante e contorna
+  if (c.trv < 0) { c.trv++; return { dir: Math.sign(c.d) || 1, gas: 0, freio: 1 }; } c.trv = Math.abs(c.vx) < .6 ? (c.trv || 0) + 1 : 0; if (c.trv > 45) c.trv = -60;
   // preso ou atravessado: vira para o meio da pista; se o bico estiver muito enfiado, dá ré
   if (c.vx < 5 && (c.re || c.preso || Math.abs(c.psi) > .5)) { const lado = Math.sign(c.psi) || c.preso || 1; if (c.re ? Math.abs(c.psi) > .12 : Math.abs(c.psi) > .6) return { dir: lado, gas: 0, freio: 1 }; return { dir: -(c.preso || lado), gas: .8, freio: 0 }; }
   return { dir: clamp((kap * L * 1.05 + (Math.abs(ar) > .1 ? ar * .6 : 0)) / lim, -1, 1), gas: v < vt ? clamp((vt - v) / 2) : 0, freio: v > vt + .5 ? clamp((v - vt) / 4) : 0 }; }

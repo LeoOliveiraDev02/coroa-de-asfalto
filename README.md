@@ -11,6 +11,14 @@ npx http-server . -p 8080
 
 Abra `http://localhost:8080`. O jogo busca o Three.js 0.180 no jsDelivr e as fontes no Google Fonts.
 
+## Aplicativo Android
+
+`python3 android/monta.py <pasta das ferramentas> <saida.apk>` monta o APK com tudo dentro (Android 8 ou mais novo). As ferramentas, todas livres, estão listadas no começo do script.
+
+## Menu mod
+
+Na tela de título. Abre todos os veículos, peças, corridas, portais e quadrinhos em um salvamento separado da carreira.
+
 ## O que tem
 
 - Cidade de cerca de 10 × 10 km com 14 bairros, trânsito, pedestres que desviam, semáforos e rio

@@ -22,7 +22,7 @@ try:
     for bloco in open(sys.argv[3]).read().split('//FOTO'):
       if bloco.strip():
         d=g.evaluate('async()=>{'+bloco+'}')
-        if d is not None: print('>',str(d)[:900])
+        if d is not None: print('>',str(d)[:4000])
       foto()
     c=int(sys.argv[2]);h=F[0].height;w=F[0].width;o=Image.new('RGB',(w*c,h*((len(F)+c-1)//c)))
     for i,m in enumerate(F):o.paste(m,(i%c*w,i//c*h))

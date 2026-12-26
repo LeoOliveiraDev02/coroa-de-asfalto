@@ -1,2 +1,4 @@
 node_modules
 __pycache__
+android/chave.p12
+android/chave-senha.txt
