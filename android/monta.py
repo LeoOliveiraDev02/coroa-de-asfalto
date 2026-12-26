@@ -1,7 +1,7 @@
 # monta o APK sem Android Studio: python3 android/monta.py <pasta das ferramentas> <saida.apk>
 # ferramentas livres: aapt2, r8 e apksig (Google Maven), android-all (Maven Central, código aberto do Android), fontes Saira (npm, OFL)
 import sys,os,re,shutil,subprocess,zipfile,secrets,glob
-A=os.path.dirname(os.path.abspath(__file__));J=os.path.dirname(A);K=os.path.abspath(sys.argv[1]);S=os.path.abspath(sys.argv[2]);T=K+'/obra';VC,VN='6','0.6'
+A=os.path.dirname(os.path.abspath(__file__));J=os.path.dirname(A);K=os.path.abspath(sys.argv[1]);S=os.path.abspath(sys.argv[2]);T=K+'/obra';VC,VN='7','0.6.1'
 def roda(*c):
   r=subprocess.run(c,capture_output=True,text=True)
   if r.returncode: sys.exit(r.stdout+r.stderr)
@@ -14,7 +14,7 @@ three=f'{J}/node_modules/three';os.makedirs(W+'/three/build')
 for f in('three.module.min.js','three.core.min.js'): shutil.copy(f'{three}/build/{f}',W+'/three/build/')
 for f in set(re.findall(r"three/addons/([\w/.]+)",' '.join(open(p).read() for p in glob.glob(J+'/src/**/*.js',recursive=True)))):
   os.makedirs(os.path.dirname(f'{W}/three/jsm/{f}'),exist_ok=True);shutil.copy(f'{three}/examples/jsm/{f}',f'{W}/three/jsm/{f}')
-if os.path.isdir(os.environ.get('HD','')): shutil.copytree(os.environ['HD'],W+'/hd',ignore=shutil.ignore_patterns('t'),copy_function=os.link)
+if os.path.isdir(os.environ.get('HD','')): shutil.copytree(os.environ['HD'],W+'/hd',ignore=shutil.ignore_patterns('t'),copy_function=os.link);open(W+'/hd/embutido.json','w').write('{}')
 shutil.copy(three+'/LICENSE',W+'/three/');os.makedirs(W+'/fontes');css=''
 for fam,pas,ps in(('Saira','f1',(400,500,600,700)),('Saira Extra Condensed','f2',(500,600,700,800,900))):
   n=fam.lower().replace(' ','-');shutil.copy(f'{K}/{pas}/package/LICENSE',f'{W}/fontes/{n}-OFL.txt')

@@ -1,6 +1,6 @@
 COROA DE ASFALTO — ONDE PARAMOS (26/12/2026)
 
-Versão 0.6: imagem nítida (Snapdragon GSR), pacote HD de 1,5 GB em 4K, separado do aplicativo em 4 arquivos, serra com túneis no fim do mapa, motoboy detalhado e medição de desempenho em Opções. A 0.4 rodou liso no POCO F4 GT; a 0.5 estava com a nitidez em 1/3 da tela.
+Versão 0.6.1 (0.6 num APK só): imagem nítida (Snapdragon GSR), pacote HD de 1,5 GB em 4K, separado do aplicativo em 4 arquivos, serra com túneis no fim do mapa, motoboy detalhado e medição de desempenho em Opções. A 0.4 rodou liso no POCO F4 GT; a 0.5 estava com a nitidez em 1/3 da tela.
 
 Estilo: tinta preta, cobre e marfim; letras Saira; faixa xadrez de táxi; quadrinhos de poucos tons; luz dourada inspirada em jogos de 2005.
 
