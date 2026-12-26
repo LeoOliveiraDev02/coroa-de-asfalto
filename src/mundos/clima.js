@@ -1,6 +1,6 @@
 // clima.js: céu fotografado, chuva, neve, brasas, relâmpago, reflexo e acabamento de câmera
 import * as THREE from 'three';
-import { U, GL, tex } from './materiais.js';
+import { U, GL, tex, soltaCeu } from './materiais.js';
 
 export const CEUS = { tarde: { u: .6426, alt: 4.2 }, rosa: { u: .6487, alt: 4.2 }, chuva: { u: .5884, alt: 22.6 }, noite: { u: .5994, alt: 17.3 }, azul: { u: .5996, alt: 6 } };
 const uC = () => { const o = {}; for (const [k, v] of Object.entries(U)) o['u' + k[0].toUpperCase() + k.slice(1)] = v; return o; };
@@ -17,7 +17,7 @@ export class Ceu {
     this.malha = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), m); this.malha.frustumCulled = false; this.malha.renderOrder = 5;
   }
   ajustar(r, { ceu, ganho = 1, tom = '#ffffff', az = 0, el = 14, aurora = 0, chao = '#222', fechado = 0, espaco = 0 }) {
-    const c = CEUS[ceu]; this.u.t.value = tex(`ceu/${ceu}.webp`, { an: 4 }); this.u.t.value.wrapT = THREE.ClampToEdgeWrapping; this.u.ganho.value = ganho; this.u.tom.value.set(tom); this.u.aurora.value = aurora; this.u.corChao.value.set(chao); this.u.fechado.value = fechado; this.u.espaco.value = espaco;
+    const c = CEUS[ceu]; soltaCeu(`ceu/${ceu}.webp`); this.u.t.value = tex(`ceu/${ceu}.webp`, { an: 4 }); this.u.t.value.wrapT = THREE.ClampToEdgeWrapping; this.u.ganho.value = ganho; this.u.tom.value.set(tom); this.u.aurora.value = aurora; this.u.corChao.value.set(chao); this.u.fechado.value = fechado; this.u.espaco.value = espaco;
     const a = az * Math.PI / 180, e = el * Math.PI / 180; U.sol.value.set(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)); const u0 = Math.atan2(U.sol.value.z, U.sol.value.x) / (2 * Math.PI) + .5; this.u.rot.value = c.u - u0;
   }
   ambiente(r, size = 256) { const s = new THREE.Scene(), pai = this.malha.parent; this.u.chao.value = 1; s.add(this.malha); const g = new THREE.PMREMGenerator(r), rt = g.fromScene(s, 0, .1, 10, { size }); g.dispose(); this.u.chao.value = 0; if (pai) pai.add(this.malha); return rt; }

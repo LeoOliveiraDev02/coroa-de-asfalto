@@ -1,5 +1,26 @@
 # Versões
 
+## 0.6 — 26/12/2026 — Nitidez, pacote HD em 4K e fim do mapa
+**O que foi feito**
+- Nitidez: medida nas fotos do Leonardo, a 0.5 desenhava entre 1/3 e 2/5 da tela dele. O ajuste automático agora usa o quadro do meio, desfaz a queda quando ela não ajuda e tem piso mais alto (`jogo.js`)
+- Acabamento novo (`src/mundos/final.js`): alvo de cor com metade do peso, brilho feito em 1/4 do tamanho e ampliação nítida Snapdragon GSR (Qualcomm, BSD de 3 cláusulas) até a resolução da tela
+- Pacote HD, só no aplicativo (`hd.js`, `tools/hd/`): 1,6 GB em ASTC. Texturas 4K do chão e dos 13 portais, céus 8K, 10 fachadas fotográficas com janelas acesas, 48 interiores fotografados atrás das vitrines e janelas, com profundidade. Escolha 4K, 2K ou leves em Opções. Se o aparelho não aguentar, desce sozinho
+- Fim do mapa (`serra.js`): serra com mata em volta da cidade, mureta no fim das ruas e túnel em toda avenida. O túnel sai do lado oposto do mapa com a mesma velocidade; quem dirige é o jogador
+- Motoboy de perto com moto, piloto e caixa de entrega detalhados (`gente.js`)
+- Medir desempenho, em Opções: mostra no próprio aparelho quanto pesa cada parte
+
+**Antes x Depois** (nível Equilibrado, servidor sem placa de vídeo, texturas leves)
+- Triângulos por quadro: 1,04 -> 0,99 milhão no seco e 1,37 -> 1,33 no molhado
+- Processador por quadro: 1,5 -> 1,2 ms no seco e 1,9 -> 1,0 no molhado
+- Piso da nitidez no celular: 0,75 -> 1,0 ponto por ponto de tela, com ampliação até a tela inteira
+- Tamanho do aplicativo: 34 MB -> 1,67 GB
+
+**Grau de evolução:** grande. Mudou a nitidez, o material dos prédios e a borda do mapa.
+
+**Testado:** carreira, portais, túneis nos quatro lados e leitura de todas as texturas do pacote decodificadas no servidor. **Não testado:** FPS, memória e leitura do ASTC pela placa em celular de verdade.
+
+**Pendente:** resultado da medição no POCO F4 GT; viadutos; carros com mais detalhe por modelo; repositório no GitHub.
+
 ## 0.5 — 26/12/2026 — Reflexo de verdade, árvores 3D e animações
 **O que foi feito**
 - Asfalto molhado reflete a cena inteira (carros, vitrines, letreiros, prédios): a rua é desenhada uma segunda vez, vista de baixo (`espelho.js`). O reflexo acompanha a ladeira, some com chão seco e tem botão em Opções

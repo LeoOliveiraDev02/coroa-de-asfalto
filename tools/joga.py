@@ -18,7 +18,7 @@ W=int(sys.argv[4]) if len(sys.argv)>4 else 412;H=int(sys.argv[5]) if len(sys.arg
 srv=subprocess.Popen(['python3','-m','http.server','8133'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(.5)
 try:
   with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);x=b.new_context(viewport={'width':W,'height':H},has_touch=to,is_mobile=to,device_scale_factor=1);g=x.new_page();g.set_default_timeout(290000);v=set()
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);x=b.new_context(viewport={'width':W,'height':H},has_touch=to,is_mobile=to,device_scale_factor=float(os.environ.get('DSF','1')));g=x.new_page();g.set_default_timeout(290000);v=set()
     def lg(m):
       if m.type in('error','warning') and 'GPU stall' not in m.text and '404' not in m.text and 'KHR' not in m.text and m.text[:160] not in v: v.add(m.text[:160]);print('LOG',m.text[:1500])
     g.on('console',lg);g.on('pageerror',lambda e:print('ERR',str(e)[:900],(e.stack or '')[:900]))

@@ -11,3 +11,9 @@ Letras dos letreiros: Anton, Bebas Neue, Lobster, Archivo Black, Bangers, Titan 
 - Galhos, folhas de freixo e de carvalho: EZ-Tree 1.1.0, de Daniel Greenheck, licença MIT (`tools/arvores/LICENCA-EZTREE.txt`). As folhas foram recoloridas
 - Cascas: Poly Haven, `bark_brown_02` e `palm_tree_bark`, CC0
 - Palmeira, pombos, fios e papéis: feitos em código para este jogo
+
+## Pacote HD (0.6)
+- Chão, rochas, paredes, céus e 48 interiores: Poly Haven, CC0
+- 10 fachadas com janelas (Facade001, 006, 017, 018B, 019B, 020B, 021B, 022B, 023B, 025B): ambientCG, CC0
+- Ampliação da imagem: Snapdragon Game Super Resolution 1, Qualcomm, BSD de 3 cláusulas (`src/mundos/SGSR-LICENCA.txt`)
+- Codificação ASTC: astcenc, da Arm, Apache 2.0

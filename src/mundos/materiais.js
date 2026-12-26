@@ -8,6 +8,7 @@ export function texPilha(nome, arqs, w, h, { cor = false, an = 8 } = {}) { if (c
 export const CIDADE = new Set(['tx/asphalt_02_d.webp', 'tx/asphalt_02_n.webp', 'tx/concrete_wall_008_d.webp', 'tx/forrest_ground_01_d.webp', 'tx/asphalt_04_d.webp', 'tx/asphalt_04_n.webp', 'tx/leafy_grass_d.webp', 'tx/aerial_grass_rock_d.webp', 'tx/aerial_grass_rock_n.webp', 'tx/forest_leaves_02_d.webp']);
 // ao trocar de reino, solta as texturas em alta que só o reino anterior usava
 export function soltaHD() { for (const [k, t] of cache) if (t.hd && k.startsWith('tx/') && !CIDADE.has(k)) { t.dispose(); cache.delete(k); } }
+export function soltaCeu(k0) { for (const [k, t] of cache) if (t.hd && k.startsWith('ceu/') && k !== k0) { t.dispose(); cache.delete(k); } }
 export const esperar = () => new Promise(r => { const g = THREE.DefaultLoadingManager; const f = () => { if (!HD.abertos && [...cache.values()].every(t => t.image)) r(); else setTimeout(f, 40); }; f(); setTimeout(r, temHD('dentro') ? 90000 : 25000); });
 
 // uniformes comuns a tudo que está na pista
