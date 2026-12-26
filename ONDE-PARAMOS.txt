@@ -28,3 +28,7 @@ Texturas da cidade: python3 tools/fachadas2.py, lojas.py e calcada.py <pasta com
 Árvores: tools/arvores (gera.html + roda.py criam as malhas com EZ-Tree, assa.py empacota em src/jogo/arvores.js, foto.py fotografa os cartões de longe).
 
 Pacote HD (não vai no git, é grande): python3 tools/hd/baixa.py baixa as fotos livres; python3 tools/hd/hd.py <tx-fonte> <saida> codifica (cerca de 1 hora com 2 núcleos). Entrega: APK leve (python3 android/monta.py sem HD=) + 4 zips feitos por python3 tools/hd/divide.py <saida> <pasta>; o jogador instala os zips em "Pacote HD". HD=<saida> na montagem embute tudo num APK só (passa do limite de envio de 500 MB). Testar com o pacote: HD=<saida> python3 tools/joga.py ...
+
+Repositório: https://github.com/LeoOliveiraDev02/coroa-de-asfalto (público, ramo main). Leonardo prefere baixar UM arquivo só.
+Entrega de cada versão: montar o APK completo com HD=<pasta do pacote> python3 android/monta.py ... e rodar tools/envio/envia.sh <apk> v0.X. Link que não muda: https://github.com/LeoOliveiraDev02/coroa-de-asfalto/releases/latest/download/coroa-de-asfalto-completo.apk
+A chave de assinatura (android/chave.p12 e chave-senha.txt) nunca vai para o GitHub; está só no zip que Leonardo guardou.

@@ -4,6 +4,7 @@
 **O que foi feito**
 - Nitidez: medida nas fotos do Leonardo, a 0.5 desenhava entre 1/3 e 2/5 da tela dele. O ajuste automático agora usa o quadro do meio, desfaz a queda quando ela não ajuda e tem piso mais alto (`jogo.js`)
 - Acabamento novo (`src/mundos/final.js`): alvo de cor com metade do peso, brilho feito em 1/4 do tamanho e ampliação nítida Snapdragon GSR (Qualcomm, BSD de 3 cláusulas) até a resolução da tela
+- Aplicativo completo num arquivo só (1,56 GB, jogo + pacote HD), na página de downloads do GitHub (Release v0.6). Quem usa esse não precisa instalar as 4 partes. Envio automático em `tools/envio/`
 - Pacote HD, só no aplicativo (`hd.js`, `tools/hd/`, `Jogo.java`): 1,5 GB em ASTC, separado do APK em 4 arquivos (`coroa-hd-1.zip` a `4.zip`) que o jogador escolhe em "Pacote HD", no menu inicial ou em Opções. O jogo usa cada parte que estiver inteira. Texturas 4K do chão e dos 13 portais, céus 8K, 10 fachadas fotográficas com janelas acesas, 48 interiores fotografados atrás das vitrines e janelas, com profundidade. Escolha 4K, 2K ou leves em Opções. Se o aparelho não aguentar, desce sozinho
 - Fim do mapa (`serra.js`): serra com mata em volta da cidade, mureta no fim das ruas e túnel em toda avenida. O túnel sai do lado oposto do mapa com a mesma velocidade; quem dirige é o jogador
 - Motoboy de perto com moto, piloto e caixa de entrega detalhados (`gente.js`)
