@@ -1,5 +1,17 @@
 # abre o jogo de verdade e roda um roteiro: joga.py saida.jpg colunas roteiro.js [largura altura toque]
-import sys,base64,subprocess,time,io
+import sys,base64,subprocess,time,io,os,json
+HDP=os.environ.get('HD') # HD=/pasta testa o pacote em alta, decodificando o ASTC aqui porque o Chrome do servidor não lê esse formato
+def hdrota(r):
+  import astc_encoder as A
+  u=r.request.url.split('/hd/')[1]
+  if u=='lista.json': return r.fulfill(path=HDP+'/lista.json',content_type='application/json')
+  f,q=u.split('?');s=int(q[2:]);L=json.load(open(HDP+'/lista.json'));m=next(v for v in L.values() if f in v['f']);b=open(HDP+'/'+f,'rb').read();c=hdrota.c.setdefault((m['b'],m['s']),A.ASTCContext(A.ASTCConfig(A.ASTCProfile.LDR_SRGB if m['s'] else A.ASTCProfile.LDR,m['b'],m['b'],1,10),threads=2));o=0;R=[]
+  for i in range(m['m']):
+    w,h=max(1,m['w']>>i),max(1,m['h']>>i);n=-(-w//m['b'])*-(-h//m['b'])*16
+    if i>=s: R.append(bytes(c.decompress(b[o:o+n],A.ASTCImage(A.ASTCType.U8,w,h,1),A.ASTCSwizzle.from_str('RGBA')).data))
+    o+=n
+  r.fulfill(body=b''.join(R),content_type='application/octet-stream')
+hdrota.c={}
 from PIL import Image
 from playwright.sync_api import sync_playwright
 W=int(sys.argv[4]) if len(sys.argv)>4 else 412;H=int(sys.argv[5]) if len(sys.argv)>5 else 880;to=len(sys.argv)<=6
@@ -14,7 +26,9 @@ try:
       u=r.request.url
       if 'three@0.180.0/build/' in u or 'three@0.180.0/examples/' in u: r.fulfill(path='/home/claude/coroa/node_modules/three/'+u.split('three@0.180.0/')[1],content_type='text/javascript')
       else: r.continue_()
-    g.route('**/*cdn.jsdelivr.net/**',rota);g.goto('http://localhost:8133/index.html');g.wait_for_function('window.j&&window.j.ok');t=time.time();F=[]
+    g.route('**/*cdn.jsdelivr.net/**',rota)
+    if HDP: g.route('**/hd/*',hdrota);g.add_init_script("window.hdTeste=async(f,q,s)=>{ const b=new Uint8Array(await (await fetch('hd/'+f+'?s='+s)).arrayBuffer()),L=[]; let o=0; for(let i=s;i<q.m;i++){ const w=Math.max(1,q.w>>i),h=Math.max(1,q.h>>i); L.push({data:b.subarray(o,o+w*h*4),width:w,height:h}); o+=w*h*4; } return L; }")
+    g.goto('http://localhost:8133/index.html');g.wait_for_function('window.j&&window.j.ok');t=time.time();F=[]
     g.evaluate('()=>{ j.manual=true; window.esp=ms=>new Promise(r=>setTimeout(r,ms)); window.cli=s=>{const b=typeof s==="string"?document.querySelector(s):s; if(!b) throw new Error("sem "+s); b.click();}; window.anda=async(s,f)=>{ if(f!==undefined) j.auto=f; for(let i=0;i<s*30;i++){ j.passo(1/30,false); if(i%15===0) await esp(0);} }; window.espera=async(f,ms=60000)=>{const t=Date.now(); while(!f()){ if(Date.now()-t>ms) throw new Error("demorou "+f); await esp(50);} }; }')
     def foto(n=None):
       g.evaluate('()=>{ j.passo(.001,true); }');F.append(Image.open(io.BytesIO(g.screenshot(type='jpeg',quality=88))))

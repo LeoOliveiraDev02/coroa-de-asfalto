@@ -14,6 +14,7 @@ three=f'{J}/node_modules/three';os.makedirs(W+'/three/build')
 for f in('three.module.min.js','three.core.min.js'): shutil.copy(f'{three}/build/{f}',W+'/three/build/')
 for f in set(re.findall(r"three/addons/([\w/.]+)",' '.join(open(p).read() for p in glob.glob(J+'/src/**/*.js',recursive=True)))):
   os.makedirs(os.path.dirname(f'{W}/three/jsm/{f}'),exist_ok=True);shutil.copy(f'{three}/examples/jsm/{f}',f'{W}/three/jsm/{f}')
+if os.path.isdir(os.environ.get('HD','')): shutil.copytree(os.environ['HD'],W+'/hd',ignore=shutil.ignore_patterns('t'),copy_function=os.link)
 shutil.copy(three+'/LICENSE',W+'/three/');os.makedirs(W+'/fontes');css=''
 for fam,pas,ps in(('Saira','f1',(400,500,600,700)),('Saira Extra Condensed','f2',(500,600,700,800,900))):
   n=fam.lower().replace(' ','-');shutil.copy(f'{K}/{pas}/package/LICENSE',f'{W}/fontes/{n}-OFL.txt')
@@ -25,7 +26,7 @@ assert 'https://' not in h;open(W+'/index.html','w').write(h)
 # 2. recursos, código e pacote
 jar=g('android-all*.jar');aapt=K+'/aapt2/aapt2'
 roda(aapt,'compile','--dir',A+'/res','-o',T+'/res.zip')
-roda(aapt,'link','-I',jar,'--manifest',A+'/AndroidManifest.xml','-A',T+'/assets','--min-sdk-version','26','--target-sdk-version','34','--version-code',VC,'--version-name',VN,'-0','webp','-0','woff2','-0','png','-0','jpg','-o',T+'/base.apk',T+'/res.zip')
+roda(aapt,'link','-I',jar,'--manifest',A+'/AndroidManifest.xml','-A',T+'/assets','--min-sdk-version','26','--target-sdk-version','34','--version-code',VC,'--version-name',VN,'-0','webp','-0','woff2','-0','png','-0','jpg','-0','bin','-o',T+'/base.apk',T+'/res.zip')
 roda('javac','-Xlint:-options','-encoding','utf-8','--release','8','-cp',jar,'-d',T+'/cls',*glob.glob(A+'/java/**/*.java',recursive=True))
 roda('java','-cp',g('r8-*.jar'),'com.android.tools.r8.D8','--release','--min-api','26','--lib',jar,'--output',T,*glob.glob(T+'/cls/**/*.class',recursive=True))
 with zipfile.ZipFile(T+'/base.apk') as e,zipfile.ZipFile(T+'/junto.apk','w') as s:
