@@ -1,0 +1,1 @@
+import {MOTOS} from '../src/dados/motos.js'; import {CARROS} from '../src/dados/carros.js'; console.log(MOTOS.length, new Set(MOTOS.map(m=>m.id)).size, new Set(CARROS.map(c=>c.rotulo)).size); console.log(MOTOS.filter((_,i)=>i%131===0).map(m=>m.rotulo+' '+m.ip+' '+m.preco).join('\n'));

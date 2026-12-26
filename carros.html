@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf8><style>body{margin:0;background:#111}</style><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import * as THREE from 'three'; import {Carro3D} from './src/jogo/carro3d.js'; import {ambienteEstudio} from './src/estudio.js';
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.1; r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; document.body.append(r.domElement);
+const env=ambienteEstudio(r,{size:256}); window.THREE=THREE;
+window.foto=(lista,{w=1280,h=720,cam=[3.6,1.35,5.2],alvo=[0,.55,0],fov=30,cols=1}={})=>{ // lista de fichas
+  const cs=document.createElement('canvas'),rows=Math.ceil(lista.length/cols),cw=w/cols|0,ch=h/rows|0; cs.width=w;cs.height=h; const x=cs.getContext('2d'); let tri=[]; r.setSize(cw,ch);
+  lista.forEach((q,i)=>{ const s=new THREE.Scene(); s.background=new THREE.Color('#2a2724'); s.environment=env; const l=new THREE.DirectionalLight('#fff1de',1.6); l.position.set(3,6,3); l.castShadow=true; Object.assign(l.shadow.camera,{left:-4,right:4,top:4,bottom:-4}); l.shadow.mapSize.set(1024,1024); s.add(l); const p=new THREE.Mesh(new THREE.PlaneGeometry(40,40).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#4a4540',roughness:.55})); p.receiveShadow=true; s.add(p);
+    const c=new (q.classe||Carro3D)(q.ficha,q.visual||{},q.op||{}); c.atualizar(.016,{farois:1,direcao:q.dir??.25}); s.add(c.objeto); tri.push(c.triangulos()); const k=new THREE.PerspectiveCamera(fov,cw/ch,.1,100),C=q.cam||cam,A=q.alvo||alvo; k.position.set(...C); k.lookAt(...A); r.render(s,k); x.drawImage(r.domElement,(i%cols)*cw,(i/cols|0)*ch); if(q.nome){x.fillStyle='#efe6d3';x.font='15px sans-serif';x.fillText(q.nome,(i%cols)*cw+8,(i/cols|0)*ch+18);} c.descartar(); });
+  return [cs.toDataURL('image/jpeg',.9),tri]; };
+window.pronto=1;
+</script>
