@@ -6,3 +6,8 @@ Os mundos, nomes, traçados, portais e marcas são originais, com clima inspirad
 ## Cidade (pasta pred)
 Fotos de base do Poly Haven, licença CC0: beige_wall_001, grey_plaster_02, concrete_wall_006, brick_wall_09, corrugated_iron_02, painted_metal_shutter, rusty_metal_shutter, worn_shutter, concrete_pavement_02. Janelas, lojas, mosaico e relevo: desenho próprio.
 Letras dos letreiros: Anton, Bebas Neue, Lobster, Archivo Black, Bangers, Titan One, Oswald, Pacifico, Righteous, Alfa Slab One, Staatliches (licença OFL) e Permanent Marker (Apache 2.0).
+
+## Árvores 3D (0.5)
+- Galhos, folhas de freixo e de carvalho: EZ-Tree 1.1.0, de Daniel Greenheck, licença MIT (`tools/arvores/LICENCA-EZTREE.txt`). As folhas foram recoloridas
+- Cascas: Poly Haven, `bark_brown_02` e `palm_tree_bark`, CC0
+- Palmeira, pombos, fios e papéis: feitos em código para este jogo

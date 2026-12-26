@@ -1,6 +1,6 @@
 COROA DE ASFALTO — ONDE PARAMOS (26/12/2026)
 
-Versão 0.4: cidade com fachadas e lojas em relevo, asfalto úmido com reflexos, pedestres e trânsito refeitos, tela deitada. APK e menu mod da 0.3 continuam. Jogável do começo ao fim. Abrir index.html por um servidor local.
+Versão 0.5: reflexo de verdade no asfalto molhado, árvores 3D ao vento, rodas girando com borrão, freio em brasa, suspensão, interior dos carros, fios, pombos, papéis e vapor. A 0.4 rodou liso no POCO F4 GT. Jogável do começo ao fim. Abrir index.html por um servidor local.
 
 Estilo: tinta preta, cobre e marfim; letras Saira; faixa xadrez de táxi; quadrinhos de poucos tons; luz dourada inspirada em jogos de 2005.
 
@@ -12,7 +12,8 @@ Regras do Leonardo:
 - Registrar versão com antes x depois a cada mudança
 
 Próximos passos sugeridos:
-1. Testar no celular e anotar FPS e o que incomodar na direção
+1. Testar a 0.5 no celular, principalmente na chuva à noite (clima mais pesado). Se cair, desligar o reflexo em Opções e comparar
+1b. Levar o mesmo visual para os 13 portais
 2. Viadutos e túneis na cidade, mais tipos de prédio
 3. Mais detalhe por modelo de carro (interior, frisos próprios)
 4. Garagem com mais vagas e casa do Nilo
@@ -24,3 +25,5 @@ APK: python3 android/monta.py <pasta das ferramentas> <saida.apk>. A cada versã
 A chave de assinatura (android/chave.p12 e chave-senha.txt) fica fora do git. Sem ela, o Android não aceita atualizar por cima e a carreira do aplicativo se perde.
 Conferir o APK: python3 tools/joga_apk.py jogo.apk saida.jpg 4 roteiro.js
 Texturas da cidade: python3 tools/fachadas2.py, lojas.py e calcada.py <pasta com ph/> <saida>; fotos de origem em recursos/CREDITOS.md. Próximo passo sugerido: portais e carro do jogador.
+
+Árvores: tools/arvores (gera.html + roda.py criam as malhas com EZ-Tree, assa.py empacota em src/jogo/arvores.js, foto.py fotografa os cartões de longe).

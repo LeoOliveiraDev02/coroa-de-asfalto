@@ -1,5 +1,25 @@
 # Versões
 
+## 0.5 — 26/12/2026 — Reflexo de verdade, árvores 3D e animações
+**O que foi feito**
+- Asfalto molhado reflete a cena inteira (carros, vitrines, letreiros, prédios): a rua é desenhada uma segunda vez, vista de baixo (`espelho.js`). O reflexo acompanha a ladeira, some com chão seco e tem botão em Opções
+- Árvores 3D perto da câmera, com tronco, galhos e folhas ao vento: sibipiruna, figueira, ipê-amarelo, ipê-rosa e palmeira (`arvore3d.js`, `tools/arvores/`). Longe, a mesma árvore vira cartão, com troca gradual
+- Rodas: no trânsito agora giram e esterçam; em todos os veículos os raios borram com a velocidade; disco fica em brasa em freada forte; pinça aparente no carro do jogador
+- Suspensão com mola e amortecedor: roda sobe e desce no piso, carroceria mergulha, inclina e balança
+- Interior visto pelos vidros: bancos, volante, painel e motorista, sem peso de malha (`tinta.js`)
+- Rua viva (`rua.js`): fios entre postes, folhas e papéis no vento e no rastro do carro, pombos que fogem, vapor nos bueiros
+- Corrigido: chuvisco de pontinhos no reflexo dos postes longe do centro do mapa
+
+**Antes x Depois** (mesma rua, nível Equilibrado, servidor sem placa de vídeo)
+- Triângulos por quadro: 0,99 milhão -> 1,04 no seco e 1,37 no molhado. Comandos de desenho: 156 -> 158 no seco e 232 no molhado
+- Processador por quadro: 1,35 -> 1,5 ms no seco e 1,9 no molhado. Carregar a cidade: 9,0 -> cerca de 10 s
+
+**Grau de evolução:** grande. O chão passou a refletir o que existe na rua e quase tudo em volta ganhou movimento.
+
+**Não testado:** FPS da 0.5 em celular de verdade. A 0.4 rodou liso no POCO F4 GT do Leonardo.
+
+**Pendente:** o mesmo cuidado nos 13 portais; viadutos; mais detalhe próprio por modelo de carro; repositório no GitHub.
+
 ## 0.4 — 26/12/2026 — Reforma visual da cidade e tela deitada
 **O que foi feito**
 - Prédios: 12 fachadas e 16 térreos com relevo, sombra e cômodo aceso, montados de fotos CC0 (`tools/fachadas.py`, `fachadas2.py`, `lojas.py`) e desenhados em lote (`cidade.js`, `texPilha` em `materiais.js`)
