@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Coroa de Asfalto</title>
+<meta name="claude:search" content="Coroa de Asfalto, jogo de corrida com história em cidade aberta inspirada em São Paulo. Taxista vira piloto: corridas clandestinas, Corridas da Glória e portais de tudo ou nada. Mais de 2.500 veículos, oficina peça por peça, troca de motor, motos, polícia com seis estrelas, leilão, negociação, apostas e quadrinhos. Feito em Three.js.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@500;600;700;800;900&family=Saira:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="./estilo.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head><body>
+<canvas id="tela"></canvas>
+<div id="titulo" class="cheio" hidden><div class="marca"><p>o Reino da Corrida</p><h1>Coroa<br>de Asfalto</h1><i class="xad"></i></div><div class="menu" id="tmenu"></div></div>
+<div id="hub" hidden><header id="topo"></header><section id="painel"><div id="pcab"><button id="pvolta" data-a="volta" aria-label="Voltar">‹</button><h2 id="ptit"></h2><span id="pext"></span></div><i class="xad"></i><div id="pcorpo"></div><div id="ppe"></div></section></div>
+<div id="hud" hidden>
+  <div id="hesq"><canvas id="mapa" width="300" height="300"></canvas><div id="hrua"></div></div>
+  <div id="hcen"><div id="hestr" hidden></div><div id="hmsg" role="status"></div><div id="hseta" hidden><svg viewBox="0 0 40 40" width="38"><path d="M20 3 34 33 20 26 6 33Z" fill="currentColor"/></svg><b></b></div></div>
+  <div id="hdir"><button class="hb" data-a="pausa">Menu</button><button class="hb" data-a="cam">Câmera</button><div id="hpos"></div><div id="hinfo"></div></div>
+  <div id="hprisao" hidden><span>Algemas</span><i><b></b></i></div>
+  <div id="hvel"><div id="hrpm"></div><b id="hkm">0</b><span><em id="hm">1ª</em> km/h</span><div id="hnit" hidden><i></i><span></span></div></div>
+  <button id="hent" hidden></button><button id="hduelo" hidden data-a="duelo">Desafiar a polícia</button>
+  <div id="mandos"><div id="volante" role="slider" aria-label="Volante"><i></i></div><div id="setas"><button data-k="esq" aria-label="Virar à esquerda"><svg viewBox="0 0 24 24"><path d="M16 4 7 12l9 8"/></svg></button><button data-k="dirt" aria-label="Virar à direita"><svg viewBox="0 0 24 24"><path d="m8 4 9 8-9 8"/></svg></button></div><button id="bmao" data-k="mao">Mão</button><button id="bnit" data-k="nitro">Nitro</button><button id="bfre" data-k="frear">Freio</button><button id="bgas" data-k="gas">Gás</button></div>
+  <div id="cont"></div>
+</div>
+<div id="hq" class="cheio" hidden></div>
+<div id="modal" hidden><div id="mcaixa"></div></div>
+<div id="carrega" class="cheio"><b id="cnome">Coroa de Asfalto</b><span id="ctxt">Ligando o motor</span><i><em id="cbarra"></em></i></div>
+<script type="module" src="./src/jogo/jogo.js"></script>
+</body></html>
