@@ -30,6 +30,7 @@ Abra `http://localhost:8080`. O jogo busca o Three.js 0.180 no jsDelivr e as fon
 | Acelerar e frear | Setas ou W e S | Gás e Freio |
 | Freio de mão | Espaço | Mão |
 | Nitro | Shift ou N | Nitro |
+| Foco (câmera lenta) | F ou Ctrl | Foco |
 | Câmera, voltar à rua, menu | C, R, Esc | Botões no topo |
 | Entrar em um lugar, buzina, olhar para trás | E, H, B | Botão amarelo |
 

@@ -19,6 +19,7 @@ export const BAIRROS = [{ k: 'centro', nome: 'Centro Velho', u: 0, v: 0, alt: [2
 export function bairro(u, v) { let m = 1e9, b = BAIRROS[0]; for (const q of BAIRROS) { const d = Math.hypot(u - q.u, v - q.v) / (q.k === 'centro' ? .85 : 1); if (d < m) { m = d; b = q; } } return b; }
 // quadras: construída, parque, praça, estacionamento, rio
 export const QUADRA = { predios: 0, parque: 1, praca: 2, patio: 3, rio: 4, lago: 5 }; const h2 = (i, j, s = 0) => { let a = Math.imul(i * 374761393 + j * 668265263 + s * 1274126177, 1); a = Math.imul(a ^ a >>> 13, 1103515245); return ((a ^ a >>> 16) >>> 0) / 4294967296; };
+export const sorte = h2;
 export function quadra(i, j) { if (i === RIO) return 4; if (i >= 6 && i <= 10 && j >= 12 && j <= 16) return (i >= 7 && i <= 8 && j >= 13 && j <= 15) ? 5 : 1; if (i === 2 && j === 2) return 2; const b = bairro((i + .5) * C, (j + .5) * C), r = h2(i, j); if (b.verde && r < .10) return 1; if (r > .985) return 1; if (r > .955) return 2; if (b.k !== 'centro' && r > .925) return 3; return 0; }
 const cacheQ = new Map();
 // prédios da quadra: retângulos em (u,v) com altura e estilo

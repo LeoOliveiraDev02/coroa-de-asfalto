@@ -57,8 +57,8 @@ export class Corrida {
 
   // física em passos curtos e fixos (240 por segundo), igual em qualquer aparelho
   passo(dt, { gas = 0, freio = 0, dir = 0 }) {
-    const c = this.fx, h = 1 / 240, aj = AJUDA[this.ajuda]; if (this.acabou) { gas = 0; freio = c.vx > 1 ? .4 : 0; dir = -clamp(c.psi * 4 + c.d * .12, -1, 1); }
-    this.sobra += dt; const b0 = c.bat; while (this.sobra >= h) { this.sobra -= h; const f = this.tr.q[clamp(c.s / 2 | 0, 0, this.tr.N - 1)]; const reta = this.reta = c.vx > 60 && Math.abs(c.dir) < .12 && gas > .5 && !freio && Math.abs(f.kg) < .003; c.passo(h, this.tr, this.B, { gas, freio, dir }, this.acabou ? AJUDA.iniciante : aj, this.mu, reta);
+    const c = this.fx, nP = Math.max(1, Math.ceil(dt * 240 - .01)), h = Math.max(1e-6, dt / nP), aj = AJUDA[this.ajuda]; if (this.acabou) { gas = 0; freio = c.vx > 1 ? .4 : 0; dir = -clamp(c.psi * 4 + c.d * .12, -1, 1); }
+    const b0 = c.bat; for (let iP = 0; iP < nP && dt > 0; iP++) { const f = this.tr.q[clamp(c.s / 2 | 0, 0, this.tr.N - 1)]; const reta = this.reta = c.vx > 60 && Math.abs(c.dir) < .12 && gas > .5 && !freio && Math.abs(f.kg) < .003; c.passo(h, this.tr, this.B, { gas, freio, dir }, this.acabou ? AJUDA.iniciante : aj, this.mu, reta);
       if (!this.acabou && c.s > 44) { this.tempo += h; if (this.parc < 2 && c.s > this.setores[this.parc]) this.aoParcial?.(this.parc++, this.tempo); } if (!this.acabou && c.s > this.tr.L - 26) { this.acabou = true; this.aoChegar?.(this.tempo); } }
     c.s = Math.min(c.s, this.tr.L + 120); this.bateu = c.bat > .05; if (c.bat > b0 + .1) { this.tranco = Math.min(1, this.tranco + c.bat); this.aoBater?.(c.bat); } this.aLat = c.ay / G; this.aLong = c.ax / G; this.dir = c.dir; this.tr.em(c.s, this.f); }
   voltarPista() { const s = this.s, d = clamp(this.d, -2, 2), t = this.fx.parado; this.fx.zerar(Math.max(34, s), d); this.camPronta = false; this.marcas.ant = [null, null]; }

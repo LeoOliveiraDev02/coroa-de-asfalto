@@ -1,5 +1,23 @@
 # Versões
 
+## 0.2 — 26/12/2026 — Fluidez, Foco e letreiros
+**O que foi feito**
+- Cidade refeita em fatias de até 1,6 ms por quadro (`cidade.js`) e viaturas, helicóptero e tanque montados na tela de carregamento (`policia.js`, `mundo.js`)
+- Física sem sobra de tempo entre quadros, na cidade e nos portais: o cenário deixa de tremer em relação ao carro
+- Foco: segura o botão e o mundo desacelera; finas e drift recarregam (`mundo.js`, `jogo.js`)
+- Letreiros gigantes que desabam sobre a polícia (`letreiro.js`), marcados no mapa durante a fuga
+- Passarelas e pórticos com o nome do próximo bairro sobre as avenidas (`cidade.js`)
+- Asfalto mais claro sob os postes à noite
+
+**Antes x Depois** (medido no servidor, sem placa de vídeo, nível Equilibrado)
+- Troca de região da cidade: pior quadro de 31 ms antes, 4 ms depois
+- Criar uma viatura: 40 ms no meio da corrida antes, 0,1 ms depois
+- A tela de carregamento ganhou cerca de 1,4 s para preparar tudo
+
+**Grau de evolução:** médio. Mesma estrutura, com direção mais lisa e duas mecânicas novas de fuga.
+
+**Pendente:** FPS em celular de verdade; viadutos; repositório no GitHub.
+
 ## 0.1 — 26/12/2026 — Primeira versão jogável
 **O que foi feito**
 - Gerador de carrocerias e motos por medidas (`src/jogo/corpo3d.js`, `carro3d.js`, `moto3d.js`) com 1.384 carros e 1.122 motos

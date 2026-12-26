@@ -1,6 +1,6 @@
 COROA DE ASFALTO — ONDE PARAMOS (26/12/2026)
 
-Versão 0.1 jogável do começo ao fim. Abrir index.html por um servidor local.
+Versão 0.2 jogável do começo ao fim (Foco, letreiros que caem, passarelas, sem engasgos). Abrir index.html por um servidor local.
 
 Estilo: tinta preta, cobre e marfim; letras Saira; faixa xadrez de táxi; quadrinhos de poucos tons; luz dourada inspirada em jogos de 2005.
 

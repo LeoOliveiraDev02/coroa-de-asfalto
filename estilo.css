@@ -135,3 +135,7 @@ input[type=range]{width:100%;accent-color:var(--cobre);height:34px}
 @media (prefers-reduced-motion:reduce){.qd{transition:none}#carrega{transition:none}}
 
 @media (min-width:760px) and (min-height:521px){#hduelo{left:16px;transform:none;bottom:22px}#hent{bottom:120px}}
+
+#hfoco i{display:block;height:5px;width:150px;margin:6px 0 0 auto;background:#0009;position:relative}#hfoco i::after{content:'';position:absolute;inset:0;background:var(--osso);transform-origin:left;transform:scaleX(var(--f,1))}#hfoco.on i::after{background:var(--ambar)}
+.toque #hfoco i{width:92px;margin-left:auto;margin-right:auto}
+#bfoco{left:max(14px,env(safe-area-inset-left));bottom:118px;width:62px;height:62px;font-size:16px!important}
