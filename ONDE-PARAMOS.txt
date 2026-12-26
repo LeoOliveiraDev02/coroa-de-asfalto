@@ -1,0 +1,22 @@
+COROA DE ASFALTO — ONDE PARAMOS (26/12/2026)
+
+Versão 0.1 jogável do começo ao fim. Abrir index.html por um servidor local.
+
+Estilo: tinta preta, cobre e marfim; letras Saira; faixa xadrez de táxi; quadrinhos de poucos tons; luz dourada inspirada em jogos de 2005.
+
+Regras do Leonardo:
+- O jogo nunca vira nem freia pelo jogador
+- Corrida perfeita de portal nunca abaixo de 2:40
+- Tudo gratuito; nomes e desenhos inventados
+- Perder tudo apaga a carreira e deixa um legado
+- Registrar versão com antes x depois a cada mudança
+
+Próximos passos sugeridos:
+1. Testar no celular e anotar FPS e o que incomodar na direção
+2. Viadutos e túneis na cidade, mais tipos de prédio
+3. Mais detalhe por modelo de carro (interior, frisos próprios)
+4. Garagem com mais vagas e casa do Nilo
+5. Rivais com personalidade nas corridas de rua
+
+Testes: python3 tools/joga.py saida.jpg 4 roteiro.js (celular) ou com 1280 720 pc no fim.
+Física: node tools/medir_fisica.mjs    Quadrinhos: python3 tools/quadros.py

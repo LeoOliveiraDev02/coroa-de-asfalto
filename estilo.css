@@ -133,3 +133,5 @@ input[type=range]{width:100%;accent-color:var(--cobre);height:34px}
 #carrega{z-index:40;background:var(--tinta);display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px max(40px,env(safe-area-inset-bottom));transition:opacity .35s}
 #carrega b{font:900 58px/.88 'Saira Extra Condensed',sans-serif;text-transform:uppercase}#carrega span{color:var(--fraco);margin:10px 0}#carrega i{display:block;height:8px;background:#2c2620}#carrega em{display:block;height:100%;width:0;background:repeating-conic-gradient(var(--ambar) 0 25%,#7a5012 0 50%) 0 0/8px 8px;transition:width .25s}
 @media (prefers-reduced-motion:reduce){.qd{transition:none}#carrega{transition:none}}
+
+@media (min-width:760px) and (min-height:521px){#hduelo{left:16px;transform:none;bottom:22px}#hent{bottom:120px}}

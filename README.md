@@ -1,0 +1,44 @@
+# Coroa de Asfalto — o Reino da Corrida
+
+Jogo de corrida com história, em cidade aberta, que roda no navegador (celular e computador). Tudo é feito em código com Three.js: cidade, carros, motos, som e quadrinhos.
+
+## Rodar
+
+```
+npm install
+npx http-server . -p 8080
+```
+
+Abra `http://localhost:8080`. O jogo busca o Three.js 0.180 no jsDelivr e as fontes no Google Fonts.
+
+## O que tem
+
+- Cidade de cerca de 10 × 10 km com 14 bairros, trânsito, pedestres que desviam, semáforos e rio
+- 1.384 carros (50 marcas) e 1.122 motos (29 marcas), todos com nomes inventados
+- 133 peças mecânicas com 7 níveis, 8 fabricantes e a peça perfeita; 252 motores; 8 chassis
+- Mais de 1.200 opções visuais para carro e mais de 800 para moto
+- Corridas clandestinas, Corridas da Glória e 13 portais de tudo ou nada
+- Polícia com seis estrelas: bloqueio, pregos, helicóptero, tanque e o Corvo
+- Táxi, leilão, troca de carro, mercado escondido, nitro, apostas
+- 14 capítulos em quadrinhos, dois finais e legado para o próximo piloto
+
+## Comandos
+
+| Ação | Computador | Celular |
+|---|---|---|
+| Virar | Setas ou A e D | Volante na tela, setas ou inclinar |
+| Acelerar e frear | Setas ou W e S | Gás e Freio |
+| Freio de mão | Espaço | Mão |
+| Nitro | Shift ou N | Nitro |
+| Câmera, voltar à rua, menu | C, R, Esc | Botões no topo |
+| Entrar em um lugar, buzina, olhar para trás | E, H, B | Botão amarelo |
+
+Também aceita controle de videogame.
+
+## Pastas
+
+- `src/dados`: carros, motos, peças, visual, famílias e história
+- `src/jogo`: cidade, física, polícia, trânsito, carreira, telas
+- `src/mundos`: os 13 reinos dos portais
+- `recursos`: texturas, céus, modelos e quadrinhos (créditos em `recursos/CREDITOS.md`)
+- `tools`: scripts de teste, medição e desenho dos quadrinhos

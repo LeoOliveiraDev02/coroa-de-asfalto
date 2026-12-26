@@ -7,7 +7,7 @@ import { Ceu, Precipitacao, Espelho, Final } from './clima.js';
 import { Obra } from './obra.js';
 import { Carro, linhaIdeal, AJUDA, beira, F as FIS } from './fisica.js';
 import { linhaGuia, Particulas, Marcas, Cubo } from './efeitos.js';
-import { CLIMA } from '../carro.js';
+import { CLIMA } from '../brilho.js';
 import { MUNDOS } from './mundos.js';
 export { MUNDOS, AJUDA };
 
