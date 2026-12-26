@@ -5,7 +5,7 @@
   <!-- Alguns WebView só entregam os arquivos internos com esta permissão. O aplicativo responde tudo sozinho e não acessa nenhum site. -->
   <uses-permission android:name="android.permission.INTERNET" />
   <application android:label="Coroa de Asfalto" android:icon="@mipmap/icone" android:theme="@style/Jogo" android:appCategory="game" android:isGame="true" android:allowBackup="true" android:hardwareAccelerated="true" android:largeHeap="true" android:usesCleartextTraffic="false">
-    <activity android:name=".Jogo" android:exported="true" android:launchMode="singleTask" android:screenOrientation="fullUser" android:resizeableActivity="true" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|layoutDirection|locale">
+    <activity android:name=".Jogo" android:exported="true" android:launchMode="singleTask" android:screenOrientation="sensorLandscape" android:resizeableActivity="true" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|layoutDirection|locale">
       <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
     </activity>
   </application>

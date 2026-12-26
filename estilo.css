@@ -145,3 +145,8 @@ input[type=range]{width:100%;accent-color:var(--cobre);height:34px}
 #mcaixa .abas{margin:0 -16px 4px;padding:0 16px}#mcaixa .lin.on{margin:0 -16px;padding-left:16px;padding-right:16px;width:calc(100% + 32px)}#bmod{color:var(--ambar)}
 .camp{user-select:text;-webkit-user-select:text}
 #brep{position:absolute;left:50%;transform:translateX(-50%);top:44%;background:var(--ambar);color:var(--tinta);font:800 23px/1 'Saira Extra Condensed',sans-serif;padding:13px 20px;text-shadow:none;border-radius:3px;white-space:nowrap}
+
+/* celular deitado: velocímetro menor e nada em cima do carro */
+@media (orientation:landscape) and (max-height:520px){.toque #hvel{transform:translateX(-50%) scale(.78);transform-origin:50% 100%;bottom:6px}#hduelo,.toque #hduelo{bottom:auto;top:62px;padding:9px 14px;font-size:18px}#hent,.toque #hent{bottom:112px}#brep{top:36%}}
+@media (orientation:landscape) and (max-height:520px){#titulo{flex-direction:row;align-items:flex-end;gap:20px;padding-left:max(28px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right));background:linear-gradient(90deg,#14110fe0 0,#14110f22 48%,#14110fe6 74%)}#titulo .marca{align-self:flex-start}#titulo h1{font-size:min(23vh,10.5vw)}#titulo .menu{width:min(360px,42vw);flex:none;max-height:100%;overflow-y:auto}
+#hq{padding-bottom:76px}#hq .pag{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;max-width:900px}#hq h2{grid-column:1/-1;font-size:34px;margin:2px 0 4px}.qd{margin:0}.qd img{aspect-ratio:16/9}#hq .pe{display:flex;gap:8px;justify-content:center;padding-top:16px}#hq .pe .bt{margin:0;max-width:300px;min-height:44px}#mcaixa{max-height:96%}}

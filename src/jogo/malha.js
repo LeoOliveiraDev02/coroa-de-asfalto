@@ -1,6 +1,6 @@
 // malha.js: junta muitas peças em uma malha só, com cor, rugosidade, metal e luz guardados em cada vértice.
 // Um carro inteiro vira poucas chamadas de desenho, o que segura o FPS no celular.
-import * as THREE from 'three';
+import * as THREE from 'three'; import { CLIMA } from '../brilho.js';
 export const LUZ = { nada: 0, farol: 1, lanterna: 2, freio: 3, re: 4, seta: 5, neon: 6, giroA: 7, giroB: 8, painel: 9 };
 const cor0 = new THREE.Color();
 export class Malha {
@@ -19,9 +19,13 @@ export const ESP = new THREE.Matrix4().makeScale(-1, 1, 1);
 
 // material único das peças: lê cor, rugosidade, metal e luz de cada vértice. luzes: intensidade de cada grupo
 export function matPecas({ luzes, dano = null, inst = false } = {}) {
-  const u = { uL: { value: luzes || new Float32Array(10) }, uNeonCor: { value: new THREE.Color('#ff7a2a') }, uDano: { value: dano || Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, 0, 0)) } };
+  const u = { uL: { value: luzes || new Float32Array(10) }, uNeonCor: { value: new THREE.Color('#ff7a2a') }, uPreenche: CLIMA.preenche, uDano: { value: dano || Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, 0, 0)) } };
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 1, side: THREE.DoubleSide }); m.u = u;
   m.onBeforeCompile = s => { Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aux; varying vec3 vAux; uniform vec4 uDano[8];').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAux=aux; ' + AMASSA);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vAux; uniform float uL[10]; uniform vec3 uNeonCor;').replace('#include <roughnessmap_fragment>', 'float roughnessFactor=vAux.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=vAux.y;').replace('#include <emissivemap_fragment>', 'int gLz=int(vAux.z+.5); if(gLz>0){ float k=uL[gLz]; vec3 c=gLz==6?uNeonCor:diffuseColor.rgb; totalEmissiveRadiance+=c*k; }'); }; m.customProgramCacheKey = () => 'pecas'; return m; }
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vAux; uniform float uL[10]; uniform vec3 uNeonCor,uPreenche;').replace('#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.indirectDiffuse+=(diffuseColor.rgb+metalnessFactor*.25*diffuseColor.rgb)*uPreenche*(.35+.65*clamp(normal.y*.6+.4,0.,1.));').replace('#include <roughnessmap_fragment>', 'float roughnessFactor=vAux.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=vAux.y;').replace('#include <emissivemap_fragment>', 'int gLz=int(vAux.z+.5); if(gLz>0){ float k=uL[gLz]; vec3 c=gLz==6?uNeonCor:diffuseColor.rgb; totalEmissiveRadiance+=c*k; }'); }; m.customProgramCacheKey = () => 'pecas'; return m; }
 // amassado: cada batida empurra os vértices próximos para dentro (só visual)
 export const AMASSA = 'for(int i=0;i<8;i++){ vec4 q=uDano[i]; if(q.w<=0.) continue; vec3 d=transformed-q.xyz; float l=length(d*vec3(1.,1.15,1.)); float f=smoothstep(.95,.0,l)*q.w; vec3 dir=normalize(vec3(q.x,q.y*.25-.1,q.z)); float am=sin(d.y*23.+d.z*17.)*.28+sin(d.z*31.-d.x*19.)*.22+1.; transformed-=dir*f*.24*am; }';
+
+// sombra de contato: mancha macia embaixo do veículo, para ele não parecer flutuar
+let mCont = null; export const matContato = () => mCont ??= new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, vertexShader: 'varying vec2 q; void main(){ q=uv*2.-1.; vec4 p=vec4(position,1.);\n#ifdef USE_INSTANCING\np=instanceMatrix*p;\n#endif\ngl_Position=projectionMatrix*modelViewMatrix*p; }', fragmentShader: 'varying vec2 q; void main(){ vec2 d=abs(q); float a=(1.-smoothstep(.60,1.,d.x))*(1.-smoothstep(.78,1.,d.y)); gl_FragColor=vec4(0.,0.,0.,a*.86); }' });
+export const contato = (W, L) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.42, L * 1.14).rotateX(-Math.PI / 2), matContato()); m.position.y = .025; m.renderOrder = 3; m.name = 'contato'; return m; };

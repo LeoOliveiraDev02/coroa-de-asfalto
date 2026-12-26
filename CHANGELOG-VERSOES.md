@@ -1,5 +1,26 @@
 # Versões
 
+## 0.4 — 26/12/2026 — Reforma visual da cidade e tela deitada
+**O que foi feito**
+- Prédios: 12 fachadas e 16 térreos com relevo, sombra e cômodo aceso, montados de fotos CC0 (`tools/fachadas.py`, `fachadas2.py`, `lojas.py`) e desenhados em lote (`cidade.js`, `texPilha` em `materiais.js`)
+- 60 letreiros de loja e 16 letreiros verticais luminosos (`tools/letreiros.py`), toldos
+- Rua: asfalto úmido à noite com reflexo de postes, vitrines e letreiros; poças de luz; calçada de mosaico (`tools/calcada.py`)
+- Pedestres refeitos: joelho e cotovelo, roupa, cabelo, boné, mochila, saia e sacola (`gente.js`)
+- Trânsito de perto usa a carroceria completa (farol, grade, placa, roda); sombra de contato em todos os veículos
+- Nitidez automática corrigida: em tela de 60 Hz ela nunca subia. Agora sobe por degraus, recua se o ritmo cair e lembra o valor (`jogo.js`)
+- Tela deitada por padrão no aplicativo e painel ajustado; câmera sobe quando há veículo na frente dela
+
+**Antes x Depois** (mesma rua, nível Equilibrado, servidor sem placa de vídeo)
+- Triângulos por quadro: 606 mil -> cerca de 1 milhão. Comandos de desenho: 128 -> 150
+- Processador por quadro: 1,0 -> 1,2 ms. Carregar a cidade: 6,7 -> 9,3 s
+- Limite de nitidez no celular: 1,25 -> 2 pontos por ponto de tela
+
+**Grau de evolução:** grande. A cidade deixou de ser caixas com retângulos.
+
+**Não testado:** FPS desta versão em celular de verdade.
+
+**Pendente:** o mesmo cuidado nos 13 portais e no carro do jogador; viadutos; repositório no GitHub.
+
 ## 0.3 — 26/12/2026 — Aplicativo Android e menu mod
 **O que foi feito**
 - Aplicativo Android (`android/`): jogo, Three.js e fontes dentro do APK, tela cheia, botão voltar, escolha da posição da tela e código da carreira copiado pelo sistema. Montado por `android/monta.py`, sem Android Studio
