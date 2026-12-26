@@ -3,8 +3,10 @@ package br.leonardo.coroadeasfalto;
 import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.media.AudioManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
@@ -19,10 +21,20 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import java.io.BufferedInputStream;
 import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
 
 /** Abre o jogo guardado dentro do aplicativo, em tela cheia e sem internet. */
 public class Jogo extends Activity {
@@ -33,7 +45,9 @@ public class Jogo extends Activity {
     String[][] t = {{"html", "text/html"}, {"js", "text/javascript"}, {"mjs", "text/javascript"}, {"css", "text/css"}, {"json", "application/json"}, {"webp", "image/webp"}, {"png", "image/png"}, {"jpg", "image/jpeg"}, {"svg", "image/svg+xml"}, {"woff2", "font/woff2"}, {"glb", "model/gltf-binary"}};
     for (String[] q : t) TIPOS.put(q[0], q[1]);
   }
+  static final int PEDE_HD = 7;
   WebView tela;
+  volatile boolean copiandoHD;
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
@@ -81,11 +95,67 @@ public class Jogo extends Activity {
     if (CASA.equals(r.getUrl().getHost()) && c != null && !c.contains("..")) {
       try {
         String t = TIPOS.get(c.substring(c.lastIndexOf('.') + 1));
+        if (c.startsWith("/hd/")) {
+          File f = new File(pastaHD(), c.substring(4));
+          if (nomeHD(f.getName()) && f.isFile()) return new WebResourceResponse(t == null ? "application/octet-stream" : t, t == null ? null : "utf-8", new FileInputStream(f));
+        }
         boolean texto = t != null && (t.startsWith("text/") || t.endsWith("json"));
         return new WebResourceResponse(t == null ? "application/octet-stream" : t, texto ? "utf-8" : null, getAssets().open("www" + c));
       } catch (IOException e) { /* arquivo ausente: cai no 404 abaixo */ }
     }
     return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", new HashMap<String, String>(), new ByteArrayInputStream(new byte[0]));
+  }
+
+  // pacote HD: fica fora da cópia de segurança do Android, que é só para a carreira
+  File pastaHD() { return new File(getNoBackupFilesDir(), "hd"); }
+  static boolean nomeHD(String n) { return n.matches("[A-Za-z0-9_]{1,80}\\.(bin|json)"); }
+
+  @Override protected void onActivityResult(int q, int r, Intent d) {
+    super.onActivityResult(q, r, d);
+    if (q != PEDE_HD || r != RESULT_OK || d == null || copiandoHD) return;
+    final List<Uri> l = new ArrayList<>();
+    ClipData c = d.getClipData();
+    if (c != null) for (int i = 0; i < c.getItemCount(); i++) l.add(c.getItemAt(i).getUri());
+    else if (d.getData() != null) l.add(d.getData());
+    copiandoHD = true;
+    new Thread(() -> { copiarHD(l); copiandoHD = false; }, "hd").start();
+  }
+
+  // abre cada parte escolhida e guarda só arquivos do pacote; cada um entra com o nome final apenas depois de completo
+  void copiarHD(List<Uri> l) {
+    File p = pastaHD();
+    p.mkdirs();
+    long feito = 0, aviso = 0;
+    int bons = 0;
+    String erro = "";
+    byte[] b = new byte[1 << 20];
+    for (int i = 0; i < l.size(); i++) {
+      try (InputStream e = getContentResolver().openInputStream(l.get(i)); ZipInputStream z = new ZipInputStream(new BufferedInputStream(e, 1 << 20))) {
+        ZipEntry n;
+        int dentro = 0;
+        while ((n = z.getNextEntry()) != null) {
+          String s = n.getName();
+          if (n.isDirectory() || !nomeHD(s)) continue;
+          File t = new File(p, s + ".parte"), f = new File(p, s);
+          try (OutputStream o = new FileOutputStream(t)) {
+            for (int k; (k = z.read(b)) > 0; ) {
+              o.write(b, 0, k);
+              feito += k;
+              if (feito - aviso > 8L << 20) { aviso = feito; dizer(i + 1, l.size(), feito, ""); }
+            }
+          } catch (IOException x) { t.delete(); throw x; }
+          if (!t.renameTo(f)) { f.delete(); if (!t.renameTo(f)) throw new IOException("guardar"); }
+          dentro++;
+        }
+        if (dentro == 0) erro = "nenhuma textura em um dos arquivos"; else bons++;
+      } catch (Exception x) { erro = getNoBackupFilesDir().getUsableSpace() < 50L << 20 ? "faltou espaço no celular" : "um dos arquivos está incompleto"; }
+    }
+    dizer(-bons, l.size(), feito, erro);
+  }
+
+  void dizer(int parte, int total, long feito, String erro) {
+    final String s = "window.hdParte&&hdParte(" + parte + "," + total + "," + (feito >> 20) + ",'" + erro + "')";
+    runOnUiThread(() -> { if (tela != null) tela.evaluateJavascript(s, null); });
   }
 
   @SuppressWarnings("deprecation")
@@ -111,6 +181,11 @@ public class Jogo extends Activity {
   }
 
   class Ponte {
+    @JavascriptInterface public String hdArquivos() { String[] l = pastaHD().list(); StringBuilder s = new StringBuilder(); if (l != null) for (String n : l) if (nomeHD(n)) s.append(n).append('\n'); return s.toString(); }
+    @JavascriptInterface public void hdEscolher() {
+      runOnUiThread(() -> { if (copiandoHD) return; try { startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true), PEDE_HD); } catch (Exception e) { dizer(0, 0, 0, "este celular não abriu a lista de arquivos"); } });
+    }
+    @JavascriptInterface public void hdApagar() { File[] l = pastaHD().listFiles(); if (l != null) for (File f : l) f.delete(); }
     @JavascriptInterface public void copiar(final String t) {
       runOnUiThread(() -> { ClipboardManager c = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE); if (c != null) c.setPrimaryClip(ClipData.newPlainText("Carreira", t)); });
     }
