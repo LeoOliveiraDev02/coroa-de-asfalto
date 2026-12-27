@@ -28,7 +28,7 @@ try:
       else: r.continue_()
     g.route('**/*cdn.jsdelivr.net/**',rota)
     if HDP: g.route('**/hd/*',hdrota);g.add_init_script("window.hdTeste=async(f,q,s)=>{ const b=new Uint8Array(await (await fetch('hd/'+f+'?s='+s)).arrayBuffer()),L=[]; let o=0; for(let i=s;i<q.m;i++){ const w=Math.max(1,q.w>>i),h=Math.max(1,q.h>>i); L.push({data:b.subarray(o,o+w*h*4),width:w,height:h}); o+=w*h*4; } return L; }")
-    g.goto('http://localhost:8133/index.html');g.wait_for_function('window.j&&window.j.ok');t=time.time();F=[]
+    g.goto('http://localhost:8133/index.html');g.wait_for_function('window.j&&window.j.ok',timeout=90000);t=time.time();F=[]
     g.evaluate('()=>{ j.manual=true; window.esp=ms=>new Promise(r=>setTimeout(r,ms)); window.cli=s=>{const b=typeof s==="string"?document.querySelector(s):s; if(!b) throw new Error("sem "+s); b.click();}; window.anda=async(s,f)=>{ if(f!==undefined) j.auto=f; for(let i=0;i<s*30;i++){ j.passo(1/30,false); if(i%15===0) await esp(0);} }; window.espera=async(f,ms=60000)=>{const t=Date.now(); while(!f()){ if(Date.now()-t>ms) throw new Error("demorou "+f); await esp(50);} }; }')
     def foto(n=None):
       g.evaluate('n=>{ for(let i=0;i<n;i++) j.passo(1/60,true); }',int(os.environ.get('Q','10')));F.append(Image.open(io.BytesIO(g.screenshot(type='jpeg',quality=88))))
