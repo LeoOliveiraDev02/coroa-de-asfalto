@@ -3,7 +3,7 @@
 ## 0.7 — 27/12/2026 — Carros e motos modelados à mão, rali na neve e imagem mais nítida
 
 **O que foi feito**
-- Carros e motos: a lataria feita por código deu lugar a 40 carros e 15 motos modelados à mão, de licença livre (CC BY 4.0, biblioteca Objaverse). Cada um é ajustado às medidas dos modelos do jogo. Vale para o jogador, rivais, trânsito, polícia, garagem, portais e rali. Pintura, rodas, aerofólios, kits e escapes comprados continuam funcionando (`tools/carros/`, `src/jogo/malhas.js`, `carro3d.js`, `moto3d.js`, `gente.js`, `policia.js`)
+- Carros e motos: a lataria feita por código deu lugar a 42 carros e 15 motos modelados à mão, de licença livre (CC BY 4.0, biblioteca Objaverse). Cada um é escolhido pelo tipo e pelo ano e ajustado às medidas dos modelos do jogo. Vale para o jogador, rivais, trânsito, polícia, garagem, portais e rali. Pintura, rodas, aerofólios, kits e escapes comprados continuam funcionando (`tools/carros/`, `src/jogo/malhas.js`, `carro3d.js`, `moto3d.js`, `gente.js`, `policia.js`)
 - Nitidez: cada imagem agora soma vários quadros seguidos, com movimento próprio para cada carro, em vez de só ampliar uma imagem pequena (`src/mundos/temporal.js`)
 - Suavidade: o tempo de cada quadro é arredondado para as trocas da tela e o aplicativo pede 60 trocas por segundo (`jogo.js`, `Jogo.java`)
 - Luz: sol mais alto que chega ao asfalto, céu azul de fim de tarde, menos borrão no chão. Serra, Charco, Fornalha e Metrópole deixaram de ser de uma cor só (`mundo.js`, `mundos.js`, `final.js`)
@@ -13,7 +13,7 @@
 - Tela de Créditos em Opções; botões do celular mais transparentes
 
 **Antes x Depois** (nível Equilibrado, servidor sem placa de vídeo)
-- Lataria: gerada por código -> 55 modelos feitos à mão
+- Lataria: gerada por código -> 57 modelos feitos à mão
 - Triângulos por quadro na cidade: 0,99 -> 1,01 milhão
 - Processador por quadro: 1,2 -> 1,2 ms
 - Mapas: cidade e 13 portais -> cidade, 13 portais e 1 serra de rali com 3 etapas

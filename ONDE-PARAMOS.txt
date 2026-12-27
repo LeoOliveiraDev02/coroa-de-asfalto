@@ -1,6 +1,6 @@
 COROA DE ASFALTO — ONDE PARAMOS (27/12/2026)
 
-Versão 0.7: 40 carros e 15 motos modelados à mão (Objaverse, CC BY 4.0) no lugar da lataria por código, imagem que soma vários quadros, sol na rua, rali da Serra Branca com 3 etapas, técnicas de cinema em todos os mapas e ritmo firme de quadros. A 0.4 rodou liso no POCO F4 GT; as seguintes ainda sem retorno dele.
+Versão 0.7: 42 carros e 15 motos modelados à mão (Objaverse, CC BY 4.0) no lugar da lataria por código, imagem que soma vários quadros, sol na rua, rali da Serra Branca com 3 etapas, técnicas de cinema em todos os mapas e ritmo firme de quadros. A 0.4 rodou liso no POCO F4 GT; as seguintes ainda sem retorno dele.
 
 Estilo: tinta preta, cobre e marfim; letras Saira; faixa xadrez de táxi; quadrinhos de poucos tons; luz dourada inspirada em jogos de 2005.
 

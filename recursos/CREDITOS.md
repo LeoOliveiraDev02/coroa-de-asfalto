@@ -30,6 +30,8 @@ Licença CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Achados na bi
 - "City Compact '95 - Low poly model", de Daniel Zhabotinsky, CC BY 4.0: https://sketchfab.com/3d-models/122a22d210234596ad23623588d0d166
 - "Fiat Punto mk2 - Low poly model", de Daniel Zhabotinsky, CC BY 4.0: https://sketchfab.com/3d-models/f57b9138ff96450e8d359304b15fc3de
 - "'07 Generic Coupe - Low poly model", de Daniel Zhabotinsky, CC BY 4.0: https://sketchfab.com/3d-models/22abe5284d4c4b55920b8462eb24a8c1
+- "Toyota AE86 Trueno - Initial D spec", de Daniel Zhabotinsky, CC BY 4.0: https://sketchfab.com/3d-models/59a0eaaa2af144b2956957e7032d0221
+- "Ford Mustang SVT Cobra R '00", de Daniel Zhabotinsky, CC BY 4.0: https://sketchfab.com/3d-models/857f048c4bbb40b4be4fb0b765a52116
 - "Ford Focus Concept", de Ezequiel.Bohemio, CC BY 4.0: https://sketchfab.com/3d-models/70fbe62656ec4bd0b136c4a52ee39904
 - "Japanese sedan '86 - Low poly model", de Daniel Zhabotinsky, CC BY 4.0: https://sketchfab.com/3d-models/5c17c582ef9549798f694b660feea42a
 - "Generic sedan 1983 - Low poly model", de Daniel Zhabotinsky, CC BY 4.0: https://sketchfab.com/3d-models/eea2763894544966b76463b0923266c0
