@@ -4,7 +4,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { lerp, clamp, smooth, grid } from '../geo.js';
 import { fbm, crista, ruido, sorte } from './trilho.js';
 import { torre, arco, arvoreVelha, estalactite, cristal, modelo } from './obra.js';
-import { TRACADOS } from './tracados.js';
+import { TRACADOS } from './tracados.js'; import { serraBranca } from './neve.js';
 import { matTerreno, matAgua, matLava, matNuvemMar, matSimples, matLuz, matBrilho, matPista, matPeca, vestir, U, tex } from './materiais.js';
 
 const PINHO = { quadros: 6, larg: 6.8, alt: 20.4, tom: '#7f8f6a', trans: .5 }, MUDA = { quadros: 2, larg: .82, alt: 1.54, tom: '#8a9a72' }, CAPIM = { quadros: 1, larg: 1.36, alt: .45, tom: '#8f9a5e', vento: .10, corte: .30, alc: 240, cheio: 2.6 }, SAMAMB = { quadros: 2, larg: 1.03, alt: .51, tom: '#7d9a58', vento: .05, alc: 260 }, COPADA = { quadros: 2, larg: 25.4, alt: 21.2, tom: '#a3b580', trans: .6 }, TORTA = { quadros: 3, larg: 4.4, alt: 3.72, tom: '#8a9468' }, MATO = { quadros: 1, larg: 1.42, alt: .47, tom: '#a39a6a', vento: .08, corte: .30, alc: 240, cheio: 2.0 };
@@ -125,6 +125,7 @@ export const MUNDOS = [
     async montar(ob) { terra(ob, { rocha: 'cliff_side', chao: 'red_dirt_mud_01', escR: 14, escG: 5.5, tomR: '#b39a8a', tomG: '#b79884', corte: [.6, .85] }); ob.asfalto({ linhas: 'corrida', tom: '#a7a09c' }); ob.ombro({ rocha: 'red_dirt_mud_01', chao: 'red_dirt_mud_01', escG: 5, tomG: '#c9977a', corte: [-1, 0] }, 14, 1.1); ob.mureta({ on: s => Math.abs(ob.tr.q[Math.min(ob.tr.N - 1, s / 2 | 0)].k) > .003, cor: '#a9a39c' }); placaCurva(ob);
       const cap = (r, h, x, y, z, rz = 0) => new THREE.CapsuleGeometry(r, h, 5, 14).rotateZ(rz).translate(x, y, z), mc = [cap(.26, 4.2, 0, 2.1, 0)]; for (let i = 0; i < 7; i++) { const a = i * 1.35, r = .8 + .18 * (i % 2), h = 1.4 + .55 * (i % 3), y = 1.5 + .35 * (i % 4); mc.push(cap(.17, .55, .4, y - .2, 0, -.9).rotateY(a), cap(.18, h, r, y + h / 2, 0).rotateY(a)); } const cg = mergeGeometries(mc); ob.inst(cg, matSimples({ color: '#5b6b3c', roughness: .75 }, { cor: 'float a=atan(fract(gS.y)+.001,fract(gS.x)); float e=abs(fract(gS.x*8.)-.5)*2.; diffuseColor.rgb=diffuse*mix(.45,1.15,e)*(.8+.4*nr(gW.xy*.4)); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.55,.52,.36),smoothstep(.94,1.,e)*.8);' }), ob.solido(ob.espalha(210, { lat: [12, 110], esc: [.7, 1.7], livre: 11.5, afunda: .1 }), i => .4 * i.k), { sombra: true, recebe: true });
       ob.veg('torta', { ...TORTA, tom: '#9c9158' }, 420, { lat: [12, 130], esc: [.5, 1.35], livre: 11 }); ob.veg('mato', MATO, 3200, { lat: [8.8, 60], esc: [1, 2.6], livre: 8.7 }); ob.veg('capim', { ...CAPIM, tom: '#cdb274' }, 4200, { lat: [8.6, 50], esc: [.8, 2], livre: 8.5 }); await ob.rochas('namaqualand_boulder_02', 170, { lat: [11, 90], esc: [.5, 2.2], afunda: .2, livre: 10.5 }, { tom: '#cf9676' }); await ob.rochas('namaqualand_cliff_01', 26, { lat: [34, 110], esc: [1, 2.4], afunda: 1, livre: 30 }, { tom: '#cf9070', alc: 700 }); await ob.pecas('quiver_tree_02', ob.espalha(70, { lat: [12, 70], esc: [2, 4], livre: 11.5 }), { tom: '#a59a78', alc: 380 }); if (ob.noite) ob.postes({ cada: 58, lat: ob.meia + 2.2, alt: 7.2, cor: '#ffcf96', raio: 6.4 }); } },
+  serraBranca({ seq: TRACADOS.nevada, placaCurva }),
 ];
 
 // fios entre postes, com barriga

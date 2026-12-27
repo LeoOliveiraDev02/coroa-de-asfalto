@@ -1,8 +1,8 @@
 # hd.py: monta o pacote HD do aplicativo. Texturas em ASTC, o formato que a placa do celular lê direto, sem descompactar na memória.
-# uso: python3 hd.py <pasta tx-fonte> <saida> [grupo...]   grupos: tx cidade vidro facha lojas dentro ceu
+# uso: python3 hd.py <pasta tx-fonte> <saida> [grupo...]   grupos: tx cidade vidro facha lojas dentro ceu rali
 # cada .bin guarda todos os tamanhos da imagem, do maior ao menor; lista.json diz como ler
 import sys,os,json,cv2,glob,re,numpy as np,time,astc_encoder as A
-S,O=sys.argv[1],sys.argv[2];G=sys.argv[3:] or 'tx cidade vidro facha lojas dentro ceu'.split();os.makedirs(O,exist_ok=True);cv2.setNumThreads(2)
+S,O=sys.argv[1],sys.argv[2];G=sys.argv[3:] or 'tx cidade vidro facha lojas dentro ceu rali'.split();os.makedirs(O,exist_ok=True);cv2.setNumThreads(2)
 SW=A.ASTCSwizzle.from_str('RGBA');_c={}
 def ctx(bx,srgb):
   k=(bx,srgb)
@@ -36,7 +36,7 @@ def cor_altura(n,T=4096):
   d=rd(ph(n,'d'),T).astype(np.float32);ao=rd(ph(n,'a'),T)[...,2:3].astype(np.float32)/255;h=cv2.resize(cv2.imread(ph(n,'h'),0).astype(np.float32),(T,T),interpolation=cv2.INTER_CUBIC);lo,hi=np.percentile(h[::8,::8],[1,99]);h=np.clip((h-lo)/(hi-lo+1e-6),0,1);d*=.45+.55*ao;d+=(d-cv2.GaussianBlur(d,(0,0),1.6))*.30
   return np.dstack([d[...,::-1],h*150+105]).clip(0,255).astype(np.uint8)
 def relevo(n,T=4096): a=rd(ph(n,'n'),T);g=rd(ph(n,'a'),T);return np.dstack([a[...,2],a[...,1],g[...,1]])
-TX=sorted({os.path.basename(p)[:-7] for p in glob.glob(os.path.dirname(os.path.abspath(__file__))+'/../../recursos/tx/*_d.webp')})
+TX=sorted({os.path.basename(p)[:-7] for p in glob.glob(os.path.dirname(os.path.abspath(__file__))+'/../../recursos/tx/*_d.webp') if 'rali' not in p})
 if 'tx' in G:
   for n in TX:
    if not feito(f'tx/{n}_n.webp'): salva(f'tx/{n}_d.webp',cor_altura(n),4,True);salva(f'tx/{n}_n.webp',relevo(n),5,False)
@@ -45,6 +45,11 @@ if 'cidade' in G:
    if not feito(f'tx/{n}_n.webp'): salva(f'tx/{n}_d.webp',cor_altura(n),5,True);salva(f'tx/{n}_n.webp',relevo(n),6,False)
   import subprocess;T='/tmp/calc4k';os.makedirs(T,exist_ok=True);c=open(os.path.dirname(os.path.abspath(__file__))+'/../calcada.py').read().replace('N=1024','N=4096').replace('i*52','i*208').replace('j*52','j*208').replace('n*52','n*208').replace('(52,52,3)','(208,208,3)').replace('0:52','0:208').replace('X+Y<51','X+Y<207').replace('y+52','y+208').replace('x+52','x+208').replace('y+2:y+50','y+7:y+201').replace('x+2:x+50','x+7:x+201').replace('y:y+2,','y:y+7,').replace('x:x+2]','x:x+7]').replace('r.integers(4,9)','r.integers(16,36)').replace("ph/{a}__Diffuse.jpg","hd/ph/{a}_d.jpg").replace('(0,0),1.2)','(0,0),4)').replace('*60','*240').replace('.webp','.png').replace(",[cv2.IMWRITE_WEBP_QUALITY,86]",'');open(T+'/c.py','w').write(c);subprocess.run([sys.executable,T+'/c.py',S,T],check=True)
   for n,b,s_ in(('mosaico_d',4,True),('mosaico_n',5,False),('piso_d',4,True)): salva(f'pred/{n}.webp',cv2.imread(f'{T}/{n}.png')[...,::-1],b,s_)
+if 'rali' in G: # precisa das imagens de tools/rali em <tx-fonte>/rali
+  c=lambda n:cv2.imread(f'{S}/rali/{n}.png',-1)
+  if not feito('tx/rali_pista_d.webp'): a=c('rali_pista_d');salva('tx/rali_pista_d.webp',np.dstack([a[...,2::-1],a[...,3]]),4,True)
+  if not feito('tx/rali_pista_n.webp'): salva('tx/rali_pista_n.webp',c('rali_pista_n')[...,::-1],4,False)
+  if not feito('ceu/neve.webp'): salva('ceu/neve.webp',c('ceu_neve')[...,::-1],4,False)
 if 'ceu' in G:
   for n,h in {'tarde':'belfast_sunset_puresky','rosa':'the_sky_is_on_fire','chuva':'kloofendal_overcast_puresky','noite':'kloppenheim_02_puresky'}.items():
     a=cv2.imread(f'{S}/hd/ceu/{h}.hdr',-1).astype(np.float32);a=a[:a.shape[0]//2]

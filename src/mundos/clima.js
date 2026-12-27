@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { U, GL, tex, soltaCeu } from './materiais.js';
 
-export const CEUS = { tarde: { u: .6426, alt: 4.2 }, rosa: { u: .6487, alt: 4.2 }, chuva: { u: .5884, alt: 22.6 }, noite: { u: .5994, alt: 17.3 }, azul: { u: .5996, alt: 6 } };
+export const CEUS = { tarde: { u: .6426, alt: 4.2 }, rosa: { u: .6487, alt: 4.2 }, chuva: { u: .5884, alt: 22.6 }, noite: { u: .5994, alt: 17.3 }, azul: { u: .5996, alt: 6 }, neve: { u: .5992, alt: 11.2 } };
 const uC = () => { const o = {}; for (const [k, v] of Object.entries(U)) o['u' + k[0].toUpperCase() + k.slice(1)] = v; return o; };
 export class Ceu {
   constructor() {
@@ -32,7 +32,7 @@ export class Precipitacao {
     const mt = { transparent: true, depthWrite: false, uniforms: u, vertexShader: vs, blending: tipo === 'neve' ? THREE.NormalBlending : THREE.AdditiveBlending, fragmentShader: chuva ? 'uniform vec3 cor; varying float vA; void main(){ gl_FragColor=vec4(cor*vA,1.); }' : `uniform vec3 cor; varying float vA; void main(){ float r=length(gl_PointCoord-.5)*2.; if(r>1.)discard; gl_FragColor=vec4(cor${tipo === 'neve' ? '' : '*vA*(1.-r)'},${tipo === 'neve' ? 'vA*(1.-r)*.9' : '1.'}); }` };
     this.obj = chuva ? new THREE.LineSegments(g, new THREE.ShaderMaterial(mt)) : new THREE.Points(g, new THREE.ShaderMaterial(mt)); this.obj.frustumCulled = false; this.obj.renderOrder = 20; this.q = { chuva: [1.5, -11, .6], neve: [2.2, -1.7, .8], brasa: [1, 2.3, .5], vaga: [.25, .15, .2] }[tipo];
   }
-  passo(dt, vc, alt) { this.u.des.value.x += this.q[0] * dt; this.u.des.value.y += this.q[1] * dt; this.u.des.value.z += this.q[2] * dt; this.u.vel.value.set(this.q[0], this.q[1], this.q[2]).sub(vc); for (const k of 'xyz') this.u.des.value[k] = this.u.des.value[k] % 4000; this.u.esc.value = alt * { chuva: 1, neve: .035, brasa: .030, vaga: .055 }[this.tipo]; }
+  passo(dt, vc, alt) { this.u.des.value.x += this.q[0] * dt; this.u.des.value.y += this.q[1] * dt; this.u.des.value.z += this.q[2] * dt; this.u.vel.value.set(this.q[0], this.q[1], this.q[2]).sub(vc); for (const k of 'xyz') this.u.des.value[k] = this.u.des.value[k] % 4000; this.u.esc.value = alt * (this.k || 1) * { chuva: 1, neve: .035, brasa: .030, vaga: .055 }[this.tipo]; }
 }
 
 // Reflexo: desenha a cena espelhada no plano da pista (ou da água) sob o carro

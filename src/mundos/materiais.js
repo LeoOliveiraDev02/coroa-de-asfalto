@@ -71,7 +71,7 @@ export function matPista({ t = 'asfalto', base = 'asphalt_02', esc = 7, tom = '#
       float fr=smoothstep(.60,.72,nr(vec2(gS.x*.0031,.37)))*smoothstep(.045+px,.0,abs(abs(gS.y-1.2*sin(gS.x*.011))-.80)-.09)*smoothstep(.25,.6,nr(gS*vec2(.03,.6))); c*=1.-.55*fr;` : ''}
       float rel=nr(gS*vec2(.017,.043))*.6+nr2(gS*vec2(.006,.02)+.5)*.4+.10*exp(-pow((abs(gS.y)-1.6)/.8,2.)); gPoca=smoothstep(.50,.575,rel+(.5-alt)*.10)*uMolhado; gFilme=uMolhado; c*=mix(1.,.42,gFilme)*mix(1.,.55,gPoca); diffuseColor.rgb=c;`,
     rug: `roughnessFactor=clamp(roughnessFactor*(.55+.60*gK.z),.04,1.); roughnessFactor=mix(roughnessFactor,.26+.30*gK.z,gFilme); roughnessFactor=mix(roughnessFactor,.045,gPoca);`,
-    normal: `{ vec3 k=gK; vec3 dx=dFdx(gW),dy=dFdy(gW); vec2 ux=dFdx(gS),uy=dFdy(gS); float dt=ux.x*uy.y-uy.x*ux.y; vec3 T=normalize(dx*uy.y-dy*ux.y)*sign(dt),B=normalize(dy*ux.x-dx*uy.x)*sign(dt); vec3 N=normalize(gN)*(gl_FrontFacing?1.:-1.); float dc=length(gW-cameraPosition),at=1.-smoothstep(30.,110.,dc);
+    normal: `{ vec3 k=gK; vec3 dx=dFdx(gW),dy=dFdy(gW); vec2 ux=dFdx(gS),uy=dFdy(gS); float dt=ux.x*uy.y-uy.x*ux.y; dt=dt<0.?-1.:1.; vec3 T=normalize((dx*uy.y-dy*ux.y)*1e4+vec3(1e-9))*dt,B=normalize((dy*ux.x-dx*uy.x)*1e4+vec3(1e-9))*dt; vec3 N=normalize(gN)*(gl_FrontFacing?1.:-1.); float dc=length(gW-cameraPosition),at=1.-smoothstep(30.,110.,dc);
       float f=mix(1.,.5,gFilme)*(1.-gPoca)*at; N=normalize(N+T*k.y*f+B*k.x*f); if(uMolhado>0.){ vec2 r=texture2D(uOndas,gW.xz*.9+uTempo*vec2(.05,.03)).xy*2.-1.+texture2D(uOndas,gW.zx*2.3-uTempo*.11).xy*2.-1.; r*=.6;
       #ifdef FINO
       if(uChuva>0.&&dc<34.) r+=aneis(gS)*7.*uChuva*(1.-smoothstep(12.,34.,dc));
