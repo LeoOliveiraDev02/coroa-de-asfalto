@@ -31,7 +31,7 @@ try:
     g.goto('http://localhost:8133/index.html');g.wait_for_function('window.j&&window.j.ok');t=time.time();F=[]
     g.evaluate('()=>{ j.manual=true; window.esp=ms=>new Promise(r=>setTimeout(r,ms)); window.cli=s=>{const b=typeof s==="string"?document.querySelector(s):s; if(!b) throw new Error("sem "+s); b.click();}; window.anda=async(s,f)=>{ if(f!==undefined) j.auto=f; for(let i=0;i<s*30;i++){ j.passo(1/30,false); if(i%15===0) await esp(0);} }; window.espera=async(f,ms=60000)=>{const t=Date.now(); while(!f()){ if(Date.now()-t>ms) throw new Error("demorou "+f); await esp(50);} }; }')
     def foto(n=None):
-      g.evaluate('()=>{ j.passo(.001,true); }');F.append(Image.open(io.BytesIO(g.screenshot(type='jpeg',quality=88))))
+      g.evaluate('n=>{ for(let i=0;i<n;i++) j.passo(1/60,true); }',int(os.environ.get('Q','10')));F.append(Image.open(io.BytesIO(g.screenshot(type='jpeg',quality=88))))
     g.expose_function('foto',lambda:None)
     for bloco in open(sys.argv[3]).read().split('//FOTO'):
       if bloco.strip():
