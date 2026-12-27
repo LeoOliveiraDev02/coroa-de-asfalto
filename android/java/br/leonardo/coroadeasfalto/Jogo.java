@@ -9,6 +9,7 @@ import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.Display;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
@@ -58,7 +59,23 @@ public class Jogo extends Activity {
       getWindow().setAttributes(p);
     }
     setVolumeControlStream(AudioManager.STREAM_MUSIC);
+    ritmo();
     abrir();
+  }
+
+  /** Pede à tela 60 trocas por segundo, na mesma resolução: quadro sempre com a mesma duração e menos calor. */
+  void ritmo() {
+    if (Build.VERSION.SDK_INT < 23) return;
+    try {
+      Display d = getWindowManager().getDefaultDisplay();
+      Display.Mode atual = d.getMode(), bom = null;
+      for (Display.Mode m : d.getSupportedModes())
+        if (m.getPhysicalWidth() == atual.getPhysicalWidth() && m.getPhysicalHeight() == atual.getPhysicalHeight() && Math.abs(m.getRefreshRate() - 60f) < 1.5f) bom = m;
+      if (bom == null) return;
+      WindowManager.LayoutParams p = getWindow().getAttributes();
+      p.preferredDisplayModeId = bom.getModeId();
+      getWindow().setAttributes(p);
+    } catch (Exception e) { /* tela sem troca de ritmo: segue como está */ }
   }
 
   void abrir() {

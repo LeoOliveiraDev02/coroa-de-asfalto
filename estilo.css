@@ -117,13 +117,13 @@ input[type=range]{width:100%;accent-color:var(--cobre);height:34px}
 #cont{position:absolute;left:0;right:0;top:32%;text-align:center;font:900 150px/1 'Saira Extra Condensed',sans-serif;color:var(--ambar)}
 #mandos{position:absolute;inset:auto 0 0 0;height:200px;display:none}
 .toque #mandos{display:block}.toque #hvel{right:auto;left:50%;transform:translateX(-50%);bottom:max(128px,calc(env(safe-area-inset-bottom) + 122px));text-align:center}.toque #hvel>b{font-size:60px}.toque #hrpm,.toque #hnit i{margin-left:auto;margin-right:auto;width:120px}
-#mandos button{position:absolute;background:#14110f8c;border:2px solid #efe6d366;border-radius:50%;font:800 20px/1 'Saira Extra Condensed',sans-serif;touch-action:none}
+#mandos button{position:absolute;background:#14110f4d;border:2px solid #efe6d35c;border-radius:50%;font:800 20px/1 'Saira Extra Condensed',sans-serif;touch-action:none}
 #mandos button.on{background:var(--cobre);border-color:var(--osso)}
 #bgas{right:max(14px,env(safe-area-inset-right));bottom:26px;width:92px;height:92px}
 #bfre{right:calc(max(14px,env(safe-area-inset-right)) + 104px);bottom:18px;width:76px;height:76px}
 #bmao{right:calc(max(14px,env(safe-area-inset-right)) + 84px);bottom:112px;width:58px;height:58px;font-size:16px!important}
 #bnit{right:max(14px,env(safe-area-inset-right));bottom:130px;width:62px;height:62px;font-size:16px!important;border-color:#6fb8ea!important}
-#volante{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:26px;width:172px;height:76px;border:2px solid #efe6d366;border-radius:38px;background:#14110f8c;pointer-events:auto;touch-action:none}
+#volante{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:26px;width:172px;height:76px;border:2px solid #efe6d366;border-radius:38px;background:#14110f4d;pointer-events:auto;touch-action:none}
 #volante i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:var(--osso);opacity:.85;transform:translateX(var(--x,0))}#volante.on i{background:var(--ambar)}
 #setas{display:none}#setas button{bottom:26px;width:80px;height:80px}#setas button:first-child{left:max(12px,env(safe-area-inset-left))}#setas button:last-child{left:calc(max(12px,env(safe-area-inset-left)) + 92px)}#setas svg{width:36px;fill:none;stroke:currentColor;stroke-width:3}
 .csetas #volante{display:none}.csetas #setas{display:block}
