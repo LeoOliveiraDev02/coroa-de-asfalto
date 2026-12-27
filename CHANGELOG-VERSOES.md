@@ -1,5 +1,27 @@
 # Versões
 
+## 0.7 — 27/12/2026 — Carros e motos modelados à mão, rali na neve e imagem mais nítida
+
+**O que foi feito**
+- Carros e motos: a lataria feita por código deu lugar a 40 carros e 15 motos modelados à mão, de licença livre (CC BY 4.0, biblioteca Objaverse). Cada um é ajustado às medidas dos modelos do jogo. Vale para o jogador, rivais, trânsito, polícia, garagem, portais e rali. Pintura, rodas, aerofólios, kits e escapes comprados continuam funcionando (`tools/carros/`, `src/jogo/malhas.js`, `carro3d.js`, `moto3d.js`, `gente.js`, `policia.js`)
+- Nitidez: cada imagem agora soma vários quadros seguidos, com movimento próprio para cada carro, em vez de só ampliar uma imagem pequena (`src/mundos/temporal.js`)
+- Suavidade: o tempo de cada quadro é arredondado para as trocas da tela e o aplicativo pede 60 trocas por segundo (`jogo.js`, `Jogo.java`)
+- Luz: sol mais alto que chega ao asfalto, céu azul de fim de tarde, menos borrão no chão. Serra, Charco, Fornalha e Metrópole deixaram de ser de uma cor só (`mundo.js`, `mundos.js`, `final.js`)
+- Rali da Serra Branca: três etapas na neve, com sulcos, bancos de neve, lago congelado e carro que se suja de neve, em Corridas > Rali e no Menu mod (`neve.js`)
+- Técnicas de cinema em todos os mapas: contorno de luz contra o sol, reflexo de lente, poeira, água, fogo do nitro que ilumina o carro (`cinema.js`)
+- Qualidade automática: celular com placa forte começa na qualidade máxima; se não der conta, o jogo volta sozinho
+- Tela de Créditos em Opções; botões do celular mais transparentes
+
+**Antes x Depois** (nível Equilibrado, servidor sem placa de vídeo)
+- Lataria: gerada por código -> 55 modelos feitos à mão
+- Triângulos por quadro na cidade: 0,99 -> 1,01 milhão
+- Processador por quadro: 1,2 -> 1,2 ms
+- Mapas: cidade e 13 portais -> cidade, 13 portais e 1 serra de rali com 3 etapas
+
+**Grau de evolução:** grande. É a maior mudança visual desde a passagem para 3D, com o mesmo peso de triângulos no nível Equilibrado.
+
+**Pendente:** medir FPS e memória no celular do Leonardo; pilotos das motos mais detalhados; viadutos.
+
 ## 0.6.1 — 26/12/2026 — Tudo num aplicativo só
 
 **O que foi feito**

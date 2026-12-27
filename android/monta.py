@@ -1,7 +1,7 @@
 # monta o APK sem Android Studio: python3 android/monta.py <pasta das ferramentas> <saida.apk>
 # ferramentas livres: aapt2, r8 e apksig (Google Maven), android-all (Maven Central, código aberto do Android), fontes Saira (npm, OFL)
 import sys,os,re,shutil,subprocess,zipfile,secrets,glob
-A=os.path.dirname(os.path.abspath(__file__));J=os.path.dirname(A);K=os.path.abspath(sys.argv[1]);S=os.path.abspath(sys.argv[2]);T=K+'/obra';VC,VN='7','0.6.1'
+A=os.path.dirname(os.path.abspath(__file__));J=os.path.dirname(A);K=os.path.abspath(sys.argv[1]);S=os.path.abspath(sys.argv[2]);T=K+'/obra';VC,VN='8','0.7'
 def roda(*c):
   r=subprocess.run(c,capture_output=True,text=True)
   if r.returncode: sys.exit(r.stdout+r.stderr)

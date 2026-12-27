@@ -1,6 +1,6 @@
-COROA DE ASFALTO — ONDE PARAMOS (26/12/2026)
+COROA DE ASFALTO — ONDE PARAMOS (27/12/2026)
 
-Versão 0.6.1 (0.6 num APK só): imagem nítida (Snapdragon GSR), pacote HD de 1,5 GB em 4K, separado do aplicativo em 4 arquivos, serra com túneis no fim do mapa, motoboy detalhado e medição de desempenho em Opções. A 0.4 rodou liso no POCO F4 GT; a 0.5 estava com a nitidez em 1/3 da tela.
+Versão 0.7: 40 carros e 15 motos modelados à mão (Objaverse, CC BY 4.0) no lugar da lataria por código, imagem que soma vários quadros, sol na rua, rali da Serra Branca com 3 etapas, técnicas de cinema em todos os mapas e ritmo firme de quadros. A 0.4 rodou liso no POCO F4 GT; as seguintes ainda sem retorno dele.
 
 Estilo: tinta preta, cobre e marfim; letras Saira; faixa xadrez de táxi; quadrinhos de poucos tons; luz dourada inspirada em jogos de 2005.
 
@@ -14,7 +14,7 @@ Regras do Leonardo:
 Próximos passos sugeridos:
 1. Leonardo roda Opções > Medir desempenho no POCO e manda o print: decide o que cortar ou aumentar
 2. Viadutos e túneis na cidade, mais tipos de prédio
-3. Mais detalhe por modelo de carro (interior, frisos próprios)
+3. Pilotos das motos mais detalhados; mais bases de carro para famílias que ainda dividem a mesma
 4. Garagem com mais vagas e casa do Nilo
 5. Rivais com personalidade nas corridas de rua
 
@@ -32,3 +32,6 @@ Pacote HD (não vai no git, é grande): python3 tools/hd/baixa.py baixa as fotos
 Repositório: https://github.com/LeoOliveiraDev02/coroa-de-asfalto (público, ramo main). Leonardo prefere baixar UM arquivo só.
 Entrega de cada versão: montar o APK completo com HD=<pasta do pacote> python3 android/monta.py ... e rodar tools/envio/envia.sh <apk> v0.X. Link que não muda: https://github.com/LeoOliveiraDev02/coroa-de-asfalto/releases/latest/download/coroa-de-asfalto-completo.apk
 A chave de assinatura (android/chave.p12 e chave-senha.txt) nunca vai para o GitHub; está só no zip que Leonardo guardou.
+
+Carros e motos: tools/carros. bases.mjs e motos.mjs dizem que modelo serve a cada família; cd tools/carros && node prepara.mjs <pasta com glb/ e node_modules> refaz TODAS as bases (motos: motos.mjs). creditos.mjs refaz a lista de autores. Foto de estúdio: python3 tools/carros/estudio.py. Trocar ou somar modelo exige crédito em recursos/CREDITOS.md e creditos.json.
+Rali: src/mundos/neve.js; ferramentas em tools/rali.
