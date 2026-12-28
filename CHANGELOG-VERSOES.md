@@ -29,6 +29,8 @@
 **Testes**
 - Cidade de dia, no pôr do sol, à noite e na chuva, portal, câmera alta, câmera de dentro em seis tipos de carro e modo Extremo, com o pacote em alta, sem erro. No computador de teste as texturas entram reduzidas, por falta de memória: o tamanho cheio só dá para ver no celular
 - Engasgo: 13 s dirigindo sem desenhar, e o pior pedaço do jogo custou 12,7 ms. Então os mínimos de 10 a 12 FPS do print não vêm da lógica do jogo; o contador agora diz de onde vêm
+- Atualização simulada de verdade: da 0.13 instalada para a 0.14, baixando do GitHub, com os 3.053 arquivos conferidos e o jogo aberto a partir deles
+- Windows: montada, aberta e testada no Leve e no Máximo, sem erro (máquina sem placa de vídeo). Lá as texturas continuam sendo as leves
 - FPS no POCO: não medido
 
 **Grau de evolução:** grande em gráfico e nas câmeras; em desempenho, um passo atrás de cerca de 14% no computador.
