@@ -1,5 +1,8 @@
 COROA DE ASFALTO — ONDE PARAMOS (28/12/2026)
 
+Versão 0.14 (28/12/2026): cidade nova com 47 prédios por peças e parede em foto 4K, salas de verdade nas vitrines, sombra na avenida inteira, câmera de dentro com cabine e volante, câmera alta, modo Extremo a 30 quadros. Falta o Leonardo medir no POCO.
+PRÉDIOS (tools/kit): kit.py + tipos.py fazem as malhas (python3 tools/kit/kit.py <saida>), pacote.py calcula a sombra e grava recursos/kit, foto.py longe tira as fotos de longe, foto.py saida.jpg '{"ks":[0,1]}' mostra. Mudou um prédio: rodar os quatro e tools/hd/v14.py <tx-fonte> <hd> longe. Paredes: tools/kit/materiais.py. A pasta HD atual é hd14. src/jogo/kit3d.js desenha tudo com um material só.
+CABINE: src/dados/cabines.js tem o volante e o olho de cada carro com painel bom (tools/real/volante.py mede, dentro.py fotografa todos por dentro).
 Versão 0.13 (28/12/2026): 13% mais leve no computador no pôr do sol, sombra com um terço dos triângulos, contador com cpu e gpu, ajuste automático que sabe de quem é a culpa, versão de Windows (release "windows"). Falta o print do Leonardo no POCO. Sons aprovados: não mexer.
 WINDOWS: tools/envio/windows.sh <sim|nao> <nota.md> monta a partir do main no GitHub Actions, abre o jogo, mede a memória e guarda a prova no ramo janela. Nunca deixar o release "windows" virar o mais recente: o link fixo do APK depende disso.
 Versão 0.12 (28/12/2026): conserta os prédios rosa da 0.11, desenho 3 vezes mais leve no computador, câmera gira com o dedo, motorista escondido em carro com teto. Falta o Leonardo confirmar no celular.
@@ -47,7 +50,7 @@ Texturas da cidade: python3 tools/fachadas2.py, lojas.py e calcada.py <pasta com
 
 Pacote HD (não vai no git, é grande): python3 tools/hd/baixa.py baixa as fotos livres; python3 tools/hd/hd.py <tx-fonte> <saida> codifica (cerca de 1 hora com 2 núcleos). Entra no jogo pelo HD= do monta.py.
 
-Texturas da 0.11: tools/predios/pred4.py (prédio em 4096, usa sr.py com Real-ESRGAN) -> tools/hd/v11.py <tx-fonte> <hd> calc parede predios. A pasta HD atual é hd12 (0.12). Textura em blocos de 6: largura múltipla de 6 (3072). Mudou a malha de um prédio? pred.py, buracos.py, janelas.py, pred4.py, pacote.py e v11.py, nessa ordem.
+Texturas da 0.11 a 0.14: tools/hd/v11.py (calc) e tools/hd/v14.py. Textura do prédio antigo não existe mais.
 Carros: depois de auto.py rodar marcas.py, tira.py (se estiver em tira.json) e niveis.py; conferir com revisa.py. Simulações: node tools/sim_policia.mjs e tools/sim_rivais.mjs.
 
 Repositório: https://github.com/LeoOliveiraDev02/coroa-de-asfalto (público, ramo main). Leonardo prefere baixar UM arquivo só.

@@ -273,47 +273,13 @@ Achados na biblioteca Objaverse (Sketchfab). **Todos foram modificados:** separa
 - [Bus PAZ](https://sketchfab.com/3d-models/e36f7c642f344eaa849db4c0312ef7e2), de slavashatrovoy, CC BY 4.0
 
 ### Prédios
-- [Building Game-Ready!](https://sketchfab.com/3d-models/ccee05071ce64524adf1c28648e90ac3), de Ali haghshenas, CC BY 4.0
-- [Building Optimize Game-Ready](https://sketchfab.com/3d-models/ba3769744767463f89d9fc2737c35944), de Ali haghshenas, CC BY 4.0
-- [old building](https://sketchfab.com/3d-models/5a5defb86867408883f83e99c53f2a01), de Helindu, CC BY 4.0
-- [HQ building](https://sketchfab.com/3d-models/c8117f9d03b145b6ae9d9a1e966b33c7), de Daniyal Malik, CC BY 4.0
-- [Low-poly Old American brick building with shop.](https://sketchfab.com/3d-models/3170993b67ee4e58b27d69d5877f71bd), de Orzechu, CC BY 4.0
-- [Adam Bros. Grocery Store](https://sketchfab.com/3d-models/92202f6c70d0473bad9a09d1418a3436), de hamma085, CC BY 4.0
-- [Edificio 3](https://sketchfab.com/3d-models/089d8e3e06fc4d27b9871abe3afc96fa), de Elbolillo, CC BY 4.0
-- [New York Apartment](https://sketchfab.com/3d-models/a6ea9f1bba3d47febecba02e7c01ec0d), de SmolShadyStudios, CC BY 4.0
-- [Building](https://sketchfab.com/3d-models/f3e29e7a195e4b55a965292dd85359eb), de Js_TuruokaJunpei, CC BY 4.0
-- [Bordeaux Flat 2 corner France](https://sketchfab.com/3d-models/d390f8d7c3064060b03a753ec02c1da1), de Lost Gecko, CC BY 4.0
-- [Bordeaux Flat 1 corner France](https://sketchfab.com/3d-models/cde0ef76b4ab482bad79d29fe5fb7a88), de Lost Gecko, CC BY 4.0
-- [Mons Shop 2 Belgium](https://sketchfab.com/3d-models/7397096856d3452fa15ae074f460ad36), de Lost Gecko, CC BY 4.0
-- [Low rise wall to wall office building](https://sketchfab.com/3d-models/dcf171dca9174000a0fa8d44660253d0), de aitortilla01, CC BY 4.0
-- [Low rise wall to wall office building](https://sketchfab.com/3d-models/be7583ca46f5411d8921ac85d8c33f3f), de aitortilla01, CC BY 4.0
-- [Low rise wall to wall office building](https://sketchfab.com/3d-models/6488ad5edd1d454884b3fe030f5f04b1), de aitortilla01, CC BY 4.0
-- [industrial building](https://sketchfab.com/3d-models/770acf6b0da74af397f748d95141f8be), de spicybamer, CC BY 4.0
-- [Mid rise wall to wall office building](https://sketchfab.com/3d-models/4d2c3f3450ef4e849056b88b49873ce2), de aitortilla01, CC BY 4.0
-- [Hi rise apartment building](https://sketchfab.com/3d-models/f8c0a550cd1e441f85b46caeba6632f3), de aitortilla01, CC BY 4.0
-- [New York styled hi rise apartment building](https://sketchfab.com/3d-models/14e3d5743f7546d5bb7f3befc72c9057), de aitortilla01, CC BY 4.0
-- [Monaco Building 3](https://sketchfab.com/3d-models/ca9a6536f401437abc34103e6c8f07bd), de Aleksandr Shevchenko, CC BY 4.0
-- [New York Annex Building](https://sketchfab.com/3d-models/73c77981dbe94dea95d9ba8de42b900e), de novusod, CC BY 4.0
-- [Edificio 5](https://sketchfab.com/3d-models/3aa4895820e648e9b05d7630e3b787ae), de Elbolillo, CC BY 4.0
-- [Whitehall Building](https://sketchfab.com/3d-models/d0db0e12b3484594a1c9eb35186b7c0f), de novusod, CC BY 4.0
-- [The Flour Exchange Building](https://sketchfab.com/3d-models/b4458d60292b4ecdaeba97f04e70c13d), de hamma085, CC BY 4.0
-- [Free Building](https://sketchfab.com/3d-models/333910f2d3fa44f0958a2b3b598a4bfa), de 3DHorse, CC BY 4.0
-- [Loring Medical Building](https://sketchfab.com/3d-models/9f4938b0477d4facbeea44a311f37a4f), de hamma085, CC BY 4.0
-- [PBR Textured Building](https://sketchfab.com/3d-models/94fe67ee5aeb435d8ecfdb5bb29b9847), de volkanongun, CC BY 4.0
-- [Derelict Building](https://sketchfab.com/3d-models/d8c2ce370c4d43c5956a716b48c0fbab), de CN Entertainment, CC BY 4.0
-- [MG Building asset](https://sketchfab.com/3d-models/2992eb17776d4f43884a481cc0c22633), de Artise1, CC BY 4.0
-- [City Apartment Building](https://sketchfab.com/3d-models/7f77793a848643e4818280f17f1629a0), de fredbear1211, CC BY 4.0
-- [Bar Salieri's](https://sketchfab.com/3d-models/13283ca82a474474ad0e383542d4f9c1), de EnixPro, CC BY 4.0
-- [Edificio 2](https://sketchfab.com/3d-models/18c05644fb1f4c6d8939b106f8e73f5d), de Elbolillo, CC BY 4.0
-- [Building](https://sketchfab.com/3d-models/81ce14970c064ace841e5c883089d17d), de INinja, CC BY 4.0
-- [New York building](https://sketchfab.com/3d-models/0ff23934346343838d56f76637a76cc7), de Harry van Alst, CC BY 4.0
-- [Troyes Shop 7 France](https://sketchfab.com/3d-models/8fb84880b9234a8a8cbc8b92b46e38a6), de Lost Gecko, CC BY 4.0
-- [W2W building 135º degree German style](https://sketchfab.com/3d-models/ee64e1e29c0142eb946bd9e28a52473f), de aitortilla01, CC BY 4.0
-- [Low rise wall to wall office building](https://sketchfab.com/3d-models/2dd3bdd5e0724eb1b1025a922fa754cf), de aitortilla01, CC BY 4.0
+Desde a versão 0.14 os prédios são modelos próprios, montados por peças em `tools/kit`. As fotos das paredes são livres (CC0):
+- Poly Haven: painted_plaster_wall, white_plaster_02, white_rough_plaster, blue_plaster_weathered, concrete_wall_008, concrete_wall_009, concrete_layers_02, concrete_slab_wall, red_brick, brick_wall_11, whitewashed_brick, exterior_wall_cladding_02, rounded_square_tiled_wall, stone_tile_wall, rectangular_facade_tiles, large_sandstone_blocks_01, painted_metal_shutter, box_profile_metal_sheet, wood_plank_wall, clay_roof_tiles_02, bitumen
+- ambientCG: Tiles133A, Tiles140, Tiles142, Granite005A
+- Salas das lojas e dos apartamentos: 48 interiores do Poly Haven
 
 ### Capacete
 - [Elementza Bike Helmet](https://sketchfab.com/3d-models/02cc6c3b10d14048b06a518bb6870c40), de BasedOptimal, CC BY 4.0
 
 Versão 0.11
 - Calçadas e pátios em 4096: `cobblestone_03`, `concrete_pavement`, `hexagonal_concrete_paving`, `concrete_pavers_02`, `granite_tile_02`, `large_grey_tiles`, `concrete_floor_damaged_01` e `precast_stone_paving`; grão das paredes: `beige_wall_001`, `grey_plaster_02`, `concrete_wall_006` e `concrete_wall_008`. Poly Haven, CC0
-- Fotos dos prédios ampliadas com Real-ESRGAN (rede `realesr-general-x4v3`, Xintao Wang e colaboradores, licença BSD de 3 cláusulas). A rede foi usada só para preparar as imagens; não vai dentro do jogo

@@ -1,5 +1,42 @@
 # Versões
 
+## 0.14 — 28/12/2026 — cidade nova em 4K, câmera de dentro de verdade, câmera alta e modo Extremo
+
+**Pedido do Leonardo (POCO F4 GT, 51 FPS com 100% de nitidez na 0.13):** câmera alta como a do print, câmera de dentro com o vidro preto, e gráfico de Xbox Series X e Forza Horizon, com até 2 GB de atualização.
+
+**O que foi feito**
+- Prédios: saíram os 38 modelos prontos, borrados de perto. Entraram 47 feitos por peças (`tools/kit`): sobrado, loja, galpão, prédio antigo do centro, comercial com brise, residencial com sacada, torre de vidro e brutalista. Janela com moldura, peitoril, grade e ar-condicionado; vitrine e porta de enrolar; letreiro; toldo; caixa d'água e antena
+- Paredes: 25 materiais de fotos 4K que se repetem em metros (reboco, tijolo, pastilha, pedra, concreto), com relevo. Cada prédio ganha a própria cor, igual de perto e de longe
+- Vidro: dentro de cada loja e janela há uma sala com foto de verdade e profundidade; de noite ela acende. O vidro reflete o céu acima dos prédios da frente
+- Base dos lotes: era um bloco cinza liso; agora é muro de pedra, concreto ou tijolo, com pingadeira e piso de placas
+- Sombra: a avenida inteira tem a sombra dos prédios (460 m), e não só os 58 m em volta do carro (`sombralonge.js`)
+- Câmera de dentro: dos 199 carros, 99 têm interior no modelo; os outros só têm a casca, com o vidro preto por dentro. Era esse o defeito do print. Agora os 19 com painel mais bonito usam o próprio, e os outros usam uma cabine da mesma época e tipo, pintada na cor do carro. O volante gira (`cabine.js`)
+- Câmera alta no botão Câmera, na cidade e nas pistas. O jogo lembra a câmera escolhida
+- Velocímetro do celular saiu da frente do carro
+- Texturas: salas em 4096, calçadas em 4096, chão e rocha dos portais em 4096, letreiros quase três vezes maiores
+- Opções > Gráficos > Extremo: tudo no tamanho cheio, sombra de 4096, reflexo da lataria com o dobro da definição, mais trânsito, travado em 30 quadros por segundo
+- O contador diz quem causou o pior quadro: placa, prédios, região ou jogo
+- Troca de textura dos prédios enquanto se dirige acabou: era uma das causas de engasgo
+
+**Antes x Depois** (0.13 -> 0.14; computador, sem placa de vídeo, pôr do sol, qualidade Máximo, mesma nitidez, duas medições de cada)
+- Tempo por quadro: 1.213 e 1.246 -> 1.384 e 1.402 ms. Ficou cerca de 14% mais pesado, em troca da cidade nova
+- Prédios: 38 modelos prontos -> 47 feitos por peças
+- Paredes: uma foto esticada por prédio -> 25 materiais em 4K que se repetem em metros
+- Sombra dos prédios: 58 m -> 460 m
+- Carros com câmera de dentro boa: só os de vidro aberto no modelo -> os 199
+- Jogo inteiro: 3,14 GB. Esta atualização baixa 1,51 GB, em 18 pacotes
+
+**Testes**
+- Cidade de dia, no pôr do sol, à noite e na chuva, portal, câmera alta, câmera de dentro em seis tipos de carro e modo Extremo, com o pacote em alta, sem erro. No computador de teste as texturas entram reduzidas, por falta de memória: o tamanho cheio só dá para ver no celular
+- Engasgo: 13 s dirigindo sem desenhar, e o pior pedaço do jogo custou 12,7 ms. Então os mínimos de 10 a 12 FPS do print não vêm da lógica do jogo; o contador agora diz de onde vêm
+- FPS no POCO: não medido
+
+**Grau de evolução:** grande em gráfico e nas câmeras; em desempenho, um passo atrás de cerca de 14% no computador.
+
+**Pendente**
+- Leonardo medir no POCO: Máximo e Extremo, com o contador
+- Depois do desempenho aprovado: expandir o mapa
+
 ## 0.13 — 28/12/2026 — mais leve no pôr do sol e na sombra, contador com processador e placa, versão de Windows
 
 **Retorno do Leonardo na 0.12 (POCO F4 GT):** "tá melhor", sem prédio rosa no print; 36 FPS, mínimo de 15, com 80% de nitidez, no pôr do sol. Sons de carro e moto aprovados: não mexer.
