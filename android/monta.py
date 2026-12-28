@@ -25,6 +25,7 @@ for fam,pas,ps in(('Saira','f1',(400,500,600,700)),('Saira Extra Condensed','f2'
 open(W+'/estilo.css','w').write(css+open(J+'/estilo.css').read())
 h=open(J+'/index.html').read();h=re.sub(r'<link rel="stylesheet" href="https://fonts[^>]*>\n?','',h);h=re.sub(r'https://cdn\.jsdelivr\.net/npm/three@[\d.]+/build/three\.module\.js','./three/build/three.module.min.js',h);h=re.sub(r'https://cdn\.jsdelivr\.net/npm/three@[\d.]+/examples/jsm/','./three/jsm/',h)
 assert 'https://' not in h;open(W+'/index.html','w').write(h)
+if '--leve' in sys.argv: sys.exit(print('arquivos do jogo, sem o pacote HD, em',W)) # versão de Windows
 if '--www' in sys.argv: assert os.path.isdir(W+'/hd'),'faltou HD=<pasta do pacote HD>';sys.exit(print('arquivos do jogo em',W))
 # 2. aplicativo: tela de download, lista, recursos e código
 P=T+'/assets/app';shutil.copytree(A+'/app',P);os.makedirs(P+'/fontes')

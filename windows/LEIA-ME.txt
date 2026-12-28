@@ -1,0 +1,23 @@
+COROA DE ASFALTO PARA WINDOWS
+
+1. Extraia a pasta inteira (botão direito no .zip, "Extrair tudo").
+2. Abra "Coroa de Asfalto.exe". Não instala nada.
+   Se o Windows mostrar um aviso azul, é porque o programa não tem assinatura paga: "Mais informações" e "Executar assim mesmo".
+
+Teclas
+  Setas ou W A S D   dirigir
+  Espaço             freio de mão
+  Shift ou N         nitro
+  F ou Ctrl          foco
+  C                  trocar a câmera
+  B                  olhar para trás
+  H                  buzina
+  E                  entrar no lugar
+  R                  voltar à pista
+  Esc ou P           pausa
+  F11                tela cheia ou janela
+  Alt+F4             sair
+Controle de Xbox também funciona.
+
+O jogo salva a carreira na pasta "dados", aqui do lado. Para não deixar nada no computador, apague a pasta do jogo e o .zip.
+O jogo está travando? Garagem, Opções, Gráficos, Leve.

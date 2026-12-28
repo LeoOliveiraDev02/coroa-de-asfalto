@@ -1,0 +1,8 @@
+// prova automática no GitHub: abre o jogo no Windows, entra na cidade, tira foto e mede a memória (a máquina não tem placa de vídeo, então o FPS daqui não vale)
+const fs = require('fs'), path = require('path');
+module.exports = async (j, app, base) => {
+  const roda = c => j.webContents.executeJavaScript(`(async()=>{ const esp=ms=>new Promise(r=>setTimeout(r,ms)); const ate=async(f,t)=>{ const a=performance.now(); while(!f()){ if(performance.now()-a>t) throw new Error('demorou: '+f); await esp(250); } }; ${c} })()`), mede = () => { const m = app.getAppMetrics().map(x => [x.type, Math.round((x.memory.privateBytes || x.memory.workingSetSize) / 1024)]); return { total: m.reduce((a, x) => a + x[1], 0), partes: m }; }, foto = async n => fs.writeFileSync(path.join(base, n), (await j.webContents.capturePage()).toPNG()), S = {};
+  await roda(`await ate(()=>window.j&&j.ok,120000);`); S.placa = await roda('return j.placa'); S.titulo = mede(); await foto('prova-titulo.png');
+  for (const n of [0, 2]) { await roda(`j.op.nivel=${n}; j.op.fps=1; j.A.modo(); await esp(1500); await j.entrarCidade('livre','dia'); j.auto=()=>({gas:.35}); await esp(45000);`); S['nivel' + n] = { mem: mede(), jogo: await roda(`const i=j.w.r?.info||{}; return { estado:j.estado, res:j.res, cpu:j.cpu, gpu:j.gpu, heap:Math.round((performance.memory?.usedJSHeapSize||0)/1048576), tris:i.render?.triangles, desenhos:i.render?.calls, texturas:i.memory?.textures, geos:i.memory?.geometries, km:Math.round(j.w.v.v*3.6) };`) }; await foto(`prova-${n}.png`); fs.writeFileSync(path.join(base, 'prova.json'), JSON.stringify(S, null, 1)); }
+  return S;
+};
