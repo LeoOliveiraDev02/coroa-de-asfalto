@@ -1,7 +1,7 @@
 COROA DE ASFALTO — ONDE PARAMOS (28/12/2026)
 
-Versão 0.9 prévia (só na página, sem APK): Volvar S-Noventa e Yamara MT-Zero Nove em nível de foto. AGUARDANDO APROVAÇÃO. Não cortar nem trocar outros veículos antes disso.
-Pedido do Leonardo: se aprovar, fazer o mesmo com os outros, 1 por 1, com foto real ao lado, e reduzir para 300 carros e menos motos (sugeri 60). Só entra veículo com lataria própria, sem esticar. O teto de 2 GB do jogo acabou, mas o GitHub não aceita arquivo de 2 GB ou mais: acima disso o jogo baixa o resto ao abrir.
+Versão 0.9 prévia (só na página, sem APK): Volvar S-Noventa e Yamara MT-Zero Nove em nível de foto. APROVADOS em 28/12 às 02:23.
+Pedido do Leonardo (autorizado às 02:29): fazer o mesmo com os outros até cerca de 300 carros e 60 motos, tirar os que não chegarem ao nível, depois melhorar cidade, pessoas e clima, nessa ordem. Subir versão 0.9 no mesmo link. Só entra veículo com lataria própria, sem esticar. O teto de 2 GB do jogo acabou, mas o GitHub não aceita arquivo de 2 GB ou mais: acima disso o jogo baixa o resto ao abrir.
 Versão 0.8: simulador de motores em tempo real com ficha própria para cada carro e moto, sons reais de pneu e batida, eco nas paredes, modo foto e asfalto com marcas de uso.
 Versão 0.7: 42 carros e 15 motos modelados à mão (Objaverse, CC BY 4.0) no lugar da lataria por código, imagem que soma vários quadros, sol na rua, rali da Serra Branca com 3 etapas, técnicas de cinema em todos os mapas e ritmo firme de quadros. A 0.4 rodou liso no POCO F4 GT; as seguintes ainda sem retorno dele.
 
