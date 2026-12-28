@@ -4,7 +4,7 @@ Jogo de corrida com história, em cidade aberta, que roda no navegador (celular 
 
 ## Baixar
 
-**[coroa-de-asfalto-completo.apk](https://github.com/LeoOliveiraDev02/coroa-de-asfalto/releases/latest/download/coroa-de-asfalto-completo.apk)** (Android, 1,56 GB, já com o pacote HD). Instale por cima da versão antiga para manter o progresso.
+**[coroa-de-asfalto-completo.apk](https://github.com/LeoOliveiraDev02/coroa-de-asfalto/releases/latest/download/coroa-de-asfalto-completo.apk)** (Android, 1,94 GB, já com o pacote HD). Instale por cima da versão antiga para manter o progresso.
 
 ## Rodar
 

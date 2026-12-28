@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { U, GL, tex, soltaCeu } from './materiais.js';
 
-export const CEUS = { tarde: { u: .6426, alt: 4.2 }, rosa: { u: .6487, alt: 4.2 }, chuva: { u: .5884, alt: 22.6 }, noite: { u: .5994, alt: 17.3 }, azul: { u: .5996, alt: 6 }, neve: { u: .5992, alt: 11.2 } };
+export const CEUS = { tarde: { u: .6426, alt: 4.2 }, rosa: { u: .6487, alt: 4.2 }, chuva: { u: .5884, alt: 22.6 }, noite: { u: .5994, alt: 17.3 }, azul: { u: .5996, alt: 6 }, neve: { u: .5992, alt: 11.2 }, dia: { u: .6001, alt: 37.8 }, sol: { u: .6372, alt: 12.8 }, cirros: { u: .6392, alt: 5.8 }, nevoa: { u: .4702, alt: 28.7 }, pesado: { u: .4683, alt: 35 }, garoa: { u: .6011, alt: 38.5 }, ouro: { u: .6001, alt: 5.8 } };
 const uC = () => { const o = {}; for (const [k, v] of Object.entries(U)) o['u' + k[0].toUpperCase() + k.slice(1)] = v; return o; };
 export class Ceu {
   constructor() {

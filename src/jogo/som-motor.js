@@ -1,6 +1,6 @@
 // som-motor.js: liga o simulador de motores ao jogo. Voz 0 é o seu carro; as outras quatro ficam com os veículos mais perto, com distância,
 // lado e efeito de passagem. O som também bate nas paredes: raios medem prédios e túnel em volta, como os criadores do Forza Horizon 5 contaram que fazem
-import { MotorDSP } from './motor-dsp.js'; import { fichaSom } from './motores-som.js'; import { TODOS } from './carreira.js';
+import { MotorDSP } from './motor-dsp.js'; import { fichaSom } from './motores-som.js'; import { TUDO } from '../dados/carros.js'; import { TUDO_MOTO } from '../dados/motos.js'; const TODOS = [...TUDO, ...TUDO_MOTO];
 const V = 5, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), porId = new Map(), acha = id => { if (!porId.size) for (const m of TODOS) porId.set(m.id, m); return porId.get(id); }, cache = new Map();
 const TIPO = { hatchM: 'corsinha', hatchA: 'golaço', seda: 'corolão', seda80: 'monzaico', suv: 'creta azul', picapeP: 'saveirinho', kombi: 'combinada', van: 'furgãozão', besouro: 'besouro', taxi: 'corolão', onibus: 'busão escolar', moto: 'cêgê 125' }, VIAT = [0, 'ômegalo', 'corolão', 'caiena', 'jota gli', 'carregador hell', 'agora rs'];
 const deTipo = {}; const modeloDe = nome => deTipo[nome] ??= TODOS.find(m => m.nome.toLowerCase() === nome) || TODOS[0];

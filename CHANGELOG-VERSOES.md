@@ -1,5 +1,33 @@
 # Versões
 
+## 0.9 — 28/12/2026 — 300 carros e 60 motos em nível de foto, cidade, pessoas, polícia e clima novos
+
+**O que foi feito**
+- Carros e motos: o tratamento aprovado no Volvar e na Yamara foi levado, um por um, a 198 carrocerias de carro e 23 de moto, cada uma com lataria própria, interior, vidros, faróis, rodas e sombra de contato. Com as versões de motor e acabamento são 300 carros e 60 motos. Os antigos saíram do catálogo (`tools/real/auto.py`, `src/dados/reais.js`)
+- Quem tinha um carro antigo salvo recebe o modelo novo mais parecido, sem perder peças nem dinheiro (`carreira.js`)
+- Marcas de verdade cobertas ou tiradas; onde sobrou o lugar do emblema entrou a coroa do jogo (`tools/real/marcas.py`)
+- Cidade: 37 prédios completos no lugar das caixas, salas com profundidade atrás das janelas, calçada portuguesa e mais três pisos, asfalto mais claro e lixeiras, bancos, hidrantes, caçambas, quadros de luz, bicicletas e pontos de ônibus (`predios3d.js`, `cidade.js`, `rua3d.js`)
+- Trânsito: 35 veículos iguais aos da garagem, em versão leve, incluindo 5 motos com piloto (`trafego3d.js`)
+- Pessoas: 33 pessoas diferentes com captura de movimento, andando, correndo, paradas e no celular. O jogador e os rivais agora têm motorista no banco e, na moto, piloto de capacete com as mãos nas manoplas (`gente3d.js`, `piloto3d.js`)
+- Polícia: seis viaturas de verdade, com faixa na porta e giroflex (`policia.js`)
+- Clima: de 5 para 10. Entraram dia claro, pôr do sol, anoitecer, neblina e tempestade com raio e trovão; os outros ganharam céu e sol novos. Pingos fazem anéis no chão molhado (`mundo.js`, `clima.js`, `tools/ceu`)
+- Conserto: na contagem 3, 2, 1 da corrida de rua o carro andava para trás. Agora fica parado
+
+**Antes x Depois**
+- Carrocerias próprias de carro: 1 -> 198 (as outras dividiam 42 moldes esticados). De moto: 1 -> 23 (dividiam 15)
+- Modelos no catálogo: 2.506 -> 360, todos no mesmo nível
+- Prédios: só caixas com fachada de foto -> 37 modelos completos; as caixas ficam onde nenhum modelo cabe
+- Pessoas: bonecos de poucas peças -> 33 pessoas de corpo inteiro
+- Climas: 5 -> 10. Motorista visível: nenhum -> em 115 das 198 carrocerias; nas outras o vidro é escuro
+- Cena de corrida com 5 rivais no computador de testes: 1,3 milhão de triângulos e 331 desenhos por quadro
+- Aplicativo: 1,65 GB -> 1,94 GB
+
+**Grau de evolução:** grande em tudo que aparece na tela; pequeno na física e nas regras.
+
+**Conferido:** só no computador, em tela de celular deitado: garagem, lojas, corrida de rua, polícia, portal, rali, os 10 climas e o jogo lendo apenas os arquivos de dentro do APK.
+
+**Pendente:** medir no POCO F4 GT (quadros por segundo, memória e texturas do celular, que o computador não consegue testar); peças visuais, adesivos e teto pintado ainda não aparecem nos carros novos.
+
 ## 0.9 prévia — 28/12/2026 — Um carro e uma moto em nível de foto, esperando aprovação
 
 **O que foi feito**

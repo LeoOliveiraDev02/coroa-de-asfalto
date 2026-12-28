@@ -1,0 +1,22 @@
+2205f4e6|Yamara|Neozinha|01
+7ca014ea|Vespúcia|Pê-Xis|012
+4210c0c2|Vespúcia|Sprinto|012
+1929d76e|Vespúcia|Rally Duzentos|01
+732b948d|Índia|Chefe|01
+c530d12c|Yamara|XT Quinhentos;trail;1979;499;32;150;46;1|012
+efdf8ed2|Harlem|Menino Gordo|012
+7e6a98a8|Suzunaga|RM Lama;cross;2004;249;50;98;34;1|01
+735aa885|Hondori|CR Barro;cross;2003;249;54;97;36;1|01
+fe8cd726|Harlem|Vara Noturna|012
+b05f485e|Hondori|Valquíria Rúnica;custom;2014;1832;118;341;140;4|012
+0d0aee26|Energética|Bala Perdida;eletrica;2023;0;190;210;420;0|012
+dddd830a|Real Infield|Continental GT|012
+a4610817|Harlem|XR Mil e Duzentos;naked;2010;1202;91;250;72;2|012
+4a97f0f8|Kavasáqui|Ninjinha 300|0123
+158b48d5|Kaêtemê|RC-Oito|013
+30be28bf|Triunfal|Boneville|01
+e9aa8595|Voltz Trovão|EVS|01
+d607e800|Hondori|Bis Bisonha|01
+4a5be6d1|BWM|F-800 R;naked;2011;798;87;199;46;2|01
+46978b70|Ducatti|Diavola|013
+79dc0029|Harlem|Rei da Estrada|01

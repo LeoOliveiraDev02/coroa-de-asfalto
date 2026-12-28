@@ -1,0 +1,198 @@
+# id | marca | nome já existente no catálogo, ou linha nova: nome;família;ano;motor;cv;kg;tração;preço mil;farol,grade,lanterna | versões (0 a 3)
+5ef9b845|Voltra|Modelo Três|02
+26ef15ad|Voltra|Modelo Esse|03
+f7058c61|Voltra|Modelo Xis|0
+6a5469a1|Voltra|Modelo Ípsilon;suv;2022;E 2;514;1990;4;330;7,0,8|02
+3a602469|Voltra|Modelo Três Novo;eletrico;2024;E 2;498;1830;4;290;7,0,8|0
+334053c2|Citrino|C-Unzinho;mini;2008;L3 1.0;68;800;D;26;5,1,4|0
+6721ccde|Citrino|Furgão Agá;van;1974;L4 1.9;58;1400;D;85;0,1,10|0
+0f18d5dc|Citrino|DS Sapo|0
+d2e060f0|Citrino|Dois Cavalos|02
+7d859878|Citrino|Amí Oito;perua;1971;B2 0.6;35;725;D;24;4,1,3|0
+2fbf653e|Citrino|Picassinho;hatchM;2012;L4 1.6;122;1280;D;42;5,1,4|0
+3fa78b01|Forde|Caprí;cupe;1974;V6 3.0;138;1170;T;96;3,1,3|02
+0a71cb1e|Forde|Pássaro Trovão 66;classico;1966;V8 6.4;315;2050;T;190;2,1,2|0
+fd8d342b|Forde|Mustango Mach Um;muscle;1971;V8 5.8;285;1500;T;380;2,6,6|02
+4223fcc8|Forde|Mustango Elegância|0
+088be55d|Forde|GT Moderno|0
+c3f32668|Forde|GT Quarenta e Um|02
+3056808f|Forde|Escolta XR3|012
+24a6c74a|Forde|Cobrinha 427;roadster;1966;V8 7.0;425;1070;T;5200;0,10,0|02
+e2b5c8cd|BWM|N4 Cupê;cupe;2016;L6 3.0;326;1535;T;210;13,2,5|02
+6d67d12a|BWM|N3 E30|023
+394feedd|BWM|M-Dois Listrado;cupe;2017;L6 3.0;410;1495;T;420;13,2,5|0
+f6babada|BWM|M-Dois;cupe;2016;L6 3.0;370;1495;T;360;13,2,5|02
+981462d1|BWM|N3 F80;seda;2016;L6 3.0;431;1520;T;420;13,2,5|02
+93fce305|BWM|N3 Perua;perua;2014;L4 2.0;184;1540;T;140;13,2,5|02
+be86c115|BWM|i-Oito|0
+f5e9b76a|Bugassi|Veronne|02
+b713f2e7|Bugassi|Carruagem Negra;hiper;2019;W16 8.0;1500;1995;4;58000;8,0,2|0
+3ba132ed|Bugassi|Atlântica|0
+8c98810c|Renoir|Alpina Visão;superc;2016;L4 1.8;300;1100;T;1600;8,0,8|0
+564fc370|Renoir|Doze;seda80;1974;L4 1.3;54;900;D;12;0,1,3|02
+2be4c41c|Auri|A-Sete;gt;2018;V6 3.0;340;1890;4;340;13,3,2|0
+cc5ceda3|Auri|R-Oito|02
+d999506c|Auri|R-Oito Primeiro;superc;2008;V8 4.2;420;1560;4;680;13,3,5|0
+0b5f1ace|Auri|R-Oito Vê-Dez;superc;2011;V10 5.2;525;1545;4;980;13,3,5|0
+06392fcd|Auri|R-Oito Mais;superc;2016;V10 5.2;610;1555;4;1400;13,3,5|0
+384931e3|Auri|RS-Sete|02
+98ac6a4f|Nizan|Cento e Oitenta;cupe;1994;L4 2.0;205;1230;T;140;11,5,8|012
+8c653e23|Nizan|Selma S13|02
+4e261bd2|Nizan|Sentrinha;seda;2015;L4 2.0;140;1290;D;62;13,9,3|0
+ff8fb225|Nizan|Horizonte R34|0
+aeed89c9|Nizan|Horizonte R34 Vê-Espec;cupe;2001;L6 2.6;320;1560;4;2900;16,8,0|0
+0db3bfdc|Nizan|Horizonte R34 Zê-Tuno;cupe;2005;L6 2.8;500;1600;4;6800;16,8,0|0
+f040d64e|Nizan|Horizonte R34 da Rua;cupe;2000;L6 2.6;450;1530;4;3200;16,8,0|0
+b94e0080|Nizan|Horizonte Caixote;seda80;1971;L6 2.0;160;1100;T;1900;4,8,0|02
+1a950b81|Nizan|Horizonte Quenmeri;cupe;1973;L6 2.0;160;1145;T;1200;4,8,0|02
+e595ef86|Nizan|GT-R Trinta e Cinco|02
+c8cd27c3|Nizan|GT-R Trinta e Cinco 08;gt;2008;V6 3.8;480;1740;4;520;12,5,0|0
+0789ab2e|Nizan|Fairzê 240|02
+ff844e29|Hondori|Cívico Dez;seda;2018;L4 1.5;174;1300;D;120;18,3,5|02
+fa6c6113|Hondori|S-Oitocentos;roadster;1967;L4 0.8;70;755;T;290;0,1,0|0
+120ba21b|Hondori|S-Oitocentos Cupê;classico;1968;L4 0.8;70;770;T;310;0,1,0|0
+1cc15628|Hondori|NXS|02
+7df4c677|Hondori|NXS Aberto;superc;2014;V6 3.5;480;1650;4;860;18,3,12|0
+240e909a|Hondori|Fitinha|02
+c4d66d21|Tayoka|Corolão E-70;seda80;1980;L4 1.3;65;890;T;18;3,1,3|02
+a5737bf3|Tayoka|HR-86 Tofu|02
+a0feb719|Tayoka|Coroa Noventa;seda;1995;L6 2.5;180;1480;T;58;5,1,3|02
+b4e5ecc0|Tayoka|Coroa Táxi;seda80;1998;L4 2.0;79;1400;T;32;5,1,3|0
+27aa106c|Tayoka|GT-86|02
+849e72e2|Tayoka|Suprema Fractal;esportivoF;2015;L6 3.0;450;1500;T;880;5,5,8|0
+6cf7f742|Tayoka|Suprema Mk4|023
+dea3a34d|Tayoka|Marca Dois;seda;1998;L6 2.5;280;1450;T;150;3,1,3|02
+b2df8ec4|Tayoka|Bandeira|02
+6e29dc0e|Tayoka|Corolão Perua;perua;1995;L4 1.6;105;1080;D;26;5,9,3|02
+166f04cc|Tayoka|2000 GT|0
+3f6118da|Tayoka|LC-Quinhentos;gt;2018;V8 5.0;477;1935;T;680;12,9,8|02
+83276f21|Vagen|Besouro|012
+4e19f98e|Vagen|Combinada|02
+d34fd744|Vagen|Combinada Corujinha;kombi;1962;B4 1.5;44;1070;T;140;1,0,4|0
+8171332b|Vagen|Golfe R32;hatchM;2003;V6 3.2;241;1477;4;140;13,8,5|02
+14792349|Pörsen|Jacaré|02
+8568d9d1|Pörsen|Nove-Onze Turbo|02
+d7922130|Pörsen|Nove-Onze Turbo Preta;esportivoT;1980;B6 3.3;300;1300;T;1500;0,0,2|0
+6048744a|Pörsen|356 Vovô;classico;1963;B4 1.6;90;935;T;980;0,0,2|0
+3ec7254a|Pörsen|Nove-Onze 73|0
+31f1914e|Chevalier|Caimã|02
+b783385b|Chevalier|Caimã Inferno;muscle;2010;V8 6.2;426;1780;T;230;17,8,14|0
+9fa6d9b0|Chevalier|Caimã Vê-Seis;muscle;2010;V6 3.6;304;1710;T;150;17,8,14|0
+d86beefb|Chevalier|Caimã Z28|02
+dfad2dbf|Chevalier|Caimã 70;muscle;1970;V8 5.7;360;1560;T;390;0,6,3|02
+82706b49|Chevalier|Corveta C7 Raia;esportivo;2014;V8 6.2;460;1495;T;480;12,8,14|0
+2b509d1b|Chevalier|Corveta C7|02
+1fca5198|Chevalier|Corveta C7 Zê Cinquenta;esportivo;2016;V8 6.2;466;1500;T;540;12,8,14|0
+4b80ae33|Chevalier|Corveta C7 Grã Esporte;esportivo;2017;V8 6.2;466;1550;T;640;12,8,14|0
+790c40cc|Chevalier|Corveta C8|02
+1f805cf2|Chevalier|Corveta C8 Zê;superc;2023;V8 5.5;670;1560;T;1250;12,0,14|0
+90ec23ca|Chevalier|Corveta C6;esportivo;2008;V8 7.0;505;1420;T;420;12,8,14|02
+35a1d4c5|Chevalier|Impalla;seda;2009;V6 3.9;233;1660;D;58;5,1,3|02
+2c2fcccd|Chevalier|S-Dez|02
+7e91fa4f|Chevalier|Subúrbia;suv;2010;V8 5.3;320;2600;4;190;13,9,3|0
+18668777|Chevalier|Nômada 56;perua;1956;V8 4.3;205;1580;T;380;0,1,3|0
+2b734bf7|Chevalier|Topázio Furgão;perua;1974;L6 4.1;140;1380;T;72;0,1,0|0
+2c60afeb|Buíque|Skylarque 53;classico;1953;V8 5.3;188;1950;T;620;0,1,3|0
+915d29c2|Dogue|Desafiante 70|02
+94208b77|Dogue|Desafiante|02
+2c1f18d2|Dogue|Desafiante SXT;muscle;2015;V6 3.6;305;1735;T;190;2,8,2|0
+c07a4f95|Dogue|Desafiante Olho Vermelho;muscle;2019;V8 6.2;797;2018;T;690;2,8,2|0
+feb6d715|Dogue|Víbora|02
+6dacb03f|Ferrazzi|348 Trilha;esportivoM;1991;V8 3.4;300;1393;T;780;11,16,0|02
+96c16ea6|Ferrazzi|Commendatore|0
+f94a48ce|Ferrazzi|La Ferrazza|0
+c5137292|Ferrazzi|Testacalda|02
+9db97175|Ferrazzi|488 Gê-Tê-Bê;superc;2016;V8 3.9;670;1475;T;1850;10,5,1|02
+abc3df4f|Ferrazzi|488 Pista;superc;2019;V8 3.9;720;1385;T;3100;10,5,1|0
+aaedcd7c|Ferrazzi|250 GTÔ|0
+ff0eb224|Lambardi|Galhardo|02
+f59fafa2|Lambardi|Sião;hiper;2020;V12 6.5;819;1595;4;19500;12,17,13|0
+fec3fec2|Lambardi|Aventureiro|02
+2f88b85e|Lambardi|Aventureiro Último;hiper;2022;V12 6.5;780;1550;4;6200;12,17,13|0
+ecf4cffe|Lambardi|Morcego|02
+13e3590d|Lambardi|Venenoso;hiper;2013;V12 6.5;750;1490;4;26000;12,17,13|0
+7132ff42|Lambardi|Furacán|02
+32964087|Lambardi|Ursão|02
+d233380e|Lambardi|Centenária|0
+12400246|Lambardi|Noturno;hiper;2022;V12 6.5;800;1560;4;12500;12,17,13|0
+ee88ad94|Mitsubara|Evolução IX|023
+8d23e1aa|Mitsubara|Evolução X|03
+0f46c24f|Morgana|Mais Seis;roadster;2020;L6 3.0;335;1075;T;720;0,1,10|02
+a1164975|Cadilho|XT-Quatro;suv;2019;L4 2.0;237;1720;4;240;13,1,5|0
+331a5931|Cadilho|CT-Seis;luxo;2018;V6 3.0;404;1850;4;380;13,1,5|0
+765ebda6|Cadilho|Escalada|02
+db370380|Cadilho|Convergê;cupe;2014;E 1;207;1850;D;420;13,1,5|0
+e4087350|Willis|Compasso;suv;2022;L4 1.3;185;1560;D;150;13,1,5|02
+b1e9bf1a|Willis|Gladiador;picape;2020;V6 3.6;285;2200;4;420;1,1,3|0
+606da1c9|Willis|Jipão CJ|02
+192ee303|Pontes|Trans Erre 70;muscle;1970;V8 6.6;345;1650;T;420;2,1,3|02
+7ec4815d|Pontes|Fieiro GT;esportivoM;1987;V6 2.8;140;1240;T;64;11,0,3|02
+9bafc1d9|Pontes|Bonevila 66;classico;1966;V8 6.4;325;1980;T;180;2,1,3|0
+4b8ca4f0|Onça|XJ-Doze;luxo;1995;V12 6.0;318;1985;T;120;2,7,3|0
+32aa25ea|Onça|Tipo-É|02
+9fa46080|Rimak|Afsônia;hiper;2023;E 3;1000;1700;4;7800;12,5,8|0
+936854ba|Astor Merlin|DB-Onze|02
+1633d197|Astor Merlin|DBS Sombra;gt;2010;V12 5.9;517;1800;T;720;5,10,8|0
+137e5de5|Astor Merlin|DBS Aberto;gt;2009;V12 5.9;517;1810;T;690;5,10,8|0
+95d32cdd|Astor Merlin|Velocista V12;roadster;2021;V12 5.2;700;1765;T;6500;5,10,8|0
+c5f6b96a|Astor Merlin|Vulcão;hiper;2016;V12 7.0;831;1350;T;14500;18,0,17|0
+bba699ac|Königsberg|Jésco|0
+02232792|Königsberg|Um Pra Um;hiper;2015;V8 5.0;1360;1360;T;19500;8,5,1|0
+ac20678e|MacLauren|720 Esse|02
+ee6f75af|MacLauren|Aírton|0
+1e51c38b|MacLauren|570 Gê|02
+de954b33|Pagano|Zônia|0
+94591441|Pagano|Uaíra|02
+378c7f32|Merzedes|SLR Prata|0
+0e105d03|Merzedes|170 Vovô;classico;1950;L4 1.8;52;1240;T;140;0,10,11|0
+505241c8|Merzedes|Asa de Gaivota|0
+5a387c25|Merzedes|300 Esse-Éle;classico;1957;L6 3.0;225;1380;T;9200;0,10,11|0
+2c21b97f|Merzedes|GT-Erre|02
+060387fa|Merzedes|GT Prata;gt;2016;V8 4.0;462;1540;T;780;5,7,8|0
+661dcab9|Merzedes|GT Esse;gt;2016;V8 4.0;510;1570;T;880;5,7,8|0
+a100d545|Merzedes|GT-Erre Pró;gt;2019;V8 4.0;610;1560;T;2200;5,7,8|0
+45bf2070|Merzedes|SSKá 1929;classico;1929;L6 7.1;225;1700;T;38000;0,10,11|0
+119c5e10|Merzedes|Classe É;seda;2014;L4 2.0;211;1655;T;160;13,6,7|0
+8095e37c|Merzedes|Classe Esse|0
+d9dc4af4|Merzedes|SLS Asa|0
+1827be72|Merzedes|GLS Tanque;suv;2020;V6 3.0;367;2370;4;760;13,6,7|0
+ae025c38|Merzedes|Esprintão;van;2013;L4 2.1;146;2450;T;150;13,1,4|0
+31ac73f5|Merzedes|G-Caixa|02
+7001f739|Delória|DMC-Doze;cupe;1981;V6 2.8;130;1230;T;480;11,0,3|02
+f045413d|Mahendra|Tar 4x4;jipe;2021;L4 2.0;150;1750;4;130;1,1,4|0
+1f614e80|Rolls-Noyce|Fantasma|02
+f866f83f|Beta Romeu|Oito-Cê;gt;2008;V8 4.7;450;1585;T;1900;0,1,1|02
+32a03e40|Beta Romeu|Julieta;hatchM;2011;L4 1.7;235;1320;D;78;5,1,1|0
+e8c5e6c1|Maserino|Bumerangue;superc;1972;V8 4.7;310;1400;T;12000;11,0,3|0
+c5f0c7c1|Nenúfar|Sete Leve|02
+540d6efc|Ópelo|Velocista Turbo;esportivoM;2003;L4 2.0;200;930;T;190;5,0,1|02
+0ca0354c|Matsu|CX-Cinco;suv;2016;L4 2.5;192;1570;4;120;7,3,1|02
+4a169a5d|Matsu|M-Três|0
+9b06522c|Matsu|RZ-Sete|023
+32c0f7ce|Fiatto|Cento e Um;hatchA;1978;L4 1.1;55;835;D;10;0,1,3|0
+774522f0|Fiatto|1300 Caixinha;seda80;1963;L4 1.3;65;960;T;34;2,1,3|0
+98081505|Fiatto|125 Polonês;seda80;1975;L4 1.5;75;1030;T;18;2,1,3|02
+cf685e42|Fiatto|Únicão|012
+9ba27f99|Fiatto|Maluquinho 126;mini;1979;L2 0.7;24;600;T;10;3,0,3|0
+148e5d74|Fiatto|Quinhento Velho|02
+c14dac53|Fiatto|Quinhentinho|02
+218c3c0c|Suzunaga|Suíftinho;hatchM;2021;L3 1.0;110;880;D;78;5,3,4|02
+d0ef6528|Suzunaga|Estimado 98;seda;1998;L4 1.6;95;950;D;14;5,1,3|02
+5c0007c0|Suzunaga|Carregadinho;van;1995;L4 1.0;44;800;T;12;1,1,4|0
+bbcbdc69|BDY|H-Nove;luxo;2021;V6 3.0;283;1995;T;360;8,5,17|0
+7f14689f|Volvar|740 Picape;picapeP;1988;L4 2.3;165;1400;T;46;3,1,3|0
+a6136aca|Triunfal|Cospe-Fogo;roadster;1968;L4 1.3;75;710;T;62;0,1,3|0
+f809616e|Triunfal|Dolomita;seda80;1976;L4 2.0;127;1020;T;44;2,1,3|02
+4db0bcbc|Saabá|Nove-Cinco;seda;2000;L4 2.3;230;1590;D;48;5,1,3|0
+1ecc16b3|Rôver|Esporte SVR;suv;2022;V8 5.0;575;2300;4;980;13,1,5|02
+f4eaecb5|Mínimo|Mínimo 65|02
+e7867fbd|Mínimo|Moque;jipe;1968;L4 1.1;40;580;D;78;1,0,10|0
+7b882dc2|Kaipira|Rato de Rua 32|0
+d97a9e64|Volgá|Moscovita 400;classico;1950;L4 1.1;26;855;T;38;0,1,10|0
+a73b3cde|Volgá|Ladinha 2106;seda80;1980;L4 1.6;78;1045;T;14;2,1,3|02
+156d3329|Volgá|Trinta e Um Zero Dois;seda80;1985;L4 2.4;105;1450;T;26;3,1,3|0
+8fbee4a4|Volgá|Vinte e Quatro Aberto;classico;1970;L4 2.4;95;1420;T;64;0,1,3|0
+a361c0f7|Volgá|Cento e Um Esporte;classico;1938;L8 6.1;141;1987;T;2600;0,1,10|0
+41ac406a|Volgá|Nívea 4x4;jipe;1995;L4 1.7;83;1150;4;32;1,1,3|02
+6f5f115c|Volgá|Gazela Furgão;van;2016;L4 2.8;120;2200;T;88;13,1,4|0
+e2b15244|Emigê|B-GT;classico;1969;L4 1.8;95;1050;T;120;0,1,3|0

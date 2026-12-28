@@ -1,7 +1,7 @@
 # monta o APK sem Android Studio: python3 android/monta.py <pasta das ferramentas> <saida.apk>
 # ferramentas livres: aapt2, r8 e apksig (Google Maven), android-all (Maven Central, código aberto do Android), fontes Saira (npm, OFL)
 import sys,os,re,shutil,subprocess,zipfile,secrets,glob
-A=os.path.dirname(os.path.abspath(__file__));J=os.path.dirname(A);K=os.path.abspath(sys.argv[1]);S=os.path.abspath(sys.argv[2]);T=K+'/obra';VC,VN='9','0.8'
+A=os.path.dirname(os.path.abspath(__file__));J=os.path.dirname(A);K=os.path.abspath(sys.argv[1]);S=os.path.abspath(sys.argv[2]);T=K+'/obra';VC,VN='10','0.9'
 def roda(*c):
   r=subprocess.run(c,capture_output=True,text=True)
   if r.returncode: sys.exit(r.stdout+r.stderr)
@@ -26,7 +26,7 @@ assert 'https://' not in h;open(W+'/index.html','w').write(h)
 # 2. recursos, código e pacote
 jar=g('android-all*.jar');aapt=K+'/aapt2/aapt2'
 roda(aapt,'compile','--dir',A+'/res','-o',T+'/res.zip')
-roda(aapt,'link','-I',jar,'--manifest',A+'/AndroidManifest.xml','-A',T+'/assets','--min-sdk-version','26','--target-sdk-version','34','--version-code',VC,'--version-name',VN,'-0','webp','-0','woff2','-0','png','-0','jpg','-0','bin','-o',T+'/base.apk',T+'/res.zip')
+roda(aapt,'link','-I',jar,'--manifest',A+'/AndroidManifest.xml','-A',T+'/assets','--min-sdk-version','26','--target-sdk-version','34','--version-code',VC,'--version-name',VN,'-0','webp','-0','woff2','-0','png','-0','jpg','-0','bin','-0','astc','-o',T+'/base.apk',T+'/res.zip')
 roda('javac','-Xlint:-options','-encoding','utf-8','--release','8','-cp',jar,'-d',T+'/cls',*glob.glob(A+'/java/**/*.java',recursive=True))
 roda('java','-cp',g('r8-*.jar'),'com.android.tools.r8.D8','--release','--min-api','26','--lib',jar,'--output',T,*glob.glob(T+'/cls/**/*.class',recursive=True))
 with zipfile.ZipFile(T+'/base.apk') as e,zipfile.ZipFile(T+'/junto.apk','w') as s:
