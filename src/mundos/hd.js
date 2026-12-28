@@ -1,6 +1,7 @@
 // hd.js: pacote de texturas em alta (só no aplicativo). Lê ASTC pronto para a placa; se algo falhar, o jogo segue com as texturas leves.
 import * as THREE from 'three';
 const RAIZ = new URL('../../hd/', import.meta.url).href, FMT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format, 8: THREE.RGBA_ASTC_8x8_Format };
+export const EXT = { v: false }; // Gráficos no Extremo: tudo no tamanho cheio, 30 quadros por segundo
 export const HD = { on: false, existe: false, modo: '0', lista: null, lidos: 0, total: 0, falhas: 0, teste: null, abertos: 0, r: null };
 const guarda = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* sem memória no navegador */ } }, le = k => { try { return localStorage.getItem(k); } catch { return null; } };
 // modo: '4k', '2k' ou '0'. Se a última tentativa derrubou o jogo, desce um degrau sozinho
@@ -8,11 +9,11 @@ export async function abreHD(r, pedido) { HD.r = r; try { const q = await fetch(
   HD.teste = window.hdTeste || null; HD.existe = !!(r.extensions.has('WEBGL_compressed_texture_astc') || HD.teste); if (!HD.existe) return HD;
   const mem = navigator.deviceMemory || 4; let m = pedido === 'auto' || pedido == null ? (mem >= 8 ? '4k' : mem >= 6 ? '2k' : '0') : String(pedido); const caiu = le('coroa-hd-tenta'); let teto = le('coroa-hd-teto'); if (caiu) { teto = caiu === '4k' ? '2k' : '0'; guarda('coroa-hd-teto', teto); guarda('coroa-hd-tenta', null); HD.caiu = caiu; } if (teto === '0' || (teto === '2k' && m === '4k')) m = teto; HD.modo = m; HD.on = m !== '0'; return HD; }
 export const tentando = () => { if (HD.on) guarda('coroa-hd-tenta', HD.modo); }, deuCerto = () => guarda('coroa-hd-tenta', null), liberaTeto = () => { guarda('coroa-hd-teto', null); guarda('coroa-hd-tenta', null); };
-const pula = q => { let s = 0; const lim = HD.teste ? (window.hdLim?.(q) || 1024) : HD.modo === '4k' ? (/^(vidro|dentro)_/.test(q.f[0]) ? 2048 : 8192) : 2048; while (Math.max(q.w, q.h) >> s > lim) s++; if (HD.modo === '2k' && !HD.teste && s === 0 && q.n > 4) s = 1; return s; };
+const pula = q => { let s = 0; const lim = HD.teste ? (window.hdLim?.(q) || 1024) : HD.modo === '4k' ? (/^(vidro|fachada|loja)_/.test(q.f[0]) ? 1024 : /^(kit_d|calc)/.test(q.f[0]) && !EXT.v ? 2048 : 8192) : /^(vidro|fachada|loja)_/.test(q.f[0]) ? 1024 : 2048; while (Math.max(q.w, q.h) >> s > lim) s++; if (HD.modo === '2k' && !HD.teste && s === 0 && q.n > 4) s = 1; return s; };
 // devolve os níveis da imagem a partir do tamanho escolhido
 async function niveis(q, f) { const s = pula(q), L = []; try { if (HD.teste) return await HD.teste(f, q, s); const a = await fetch(RAIZ + f); if (!a.ok) throw new Error(f); const b = new Uint8Array(await a.arrayBuffer()); let o = 0; for (let i = 0; i < q.m; i++) { const w = Math.max(1, q.w >> i), h = Math.max(1, q.h >> i), n = Math.ceil(w / q.b) * Math.ceil(h / q.b) * 16; if (i >= s) L.push({ data: b.subarray(o, o + n), width: w, height: h }); o += n; } if (o !== b.length) throw new Error('tamanho ' + f); return L; } finally { HD.lidos++; } }
 export function texNiveis(q, L, an) { const t = new THREE.CompressedTexture([], 1, 1, FMT[q.b]); t.image = null; t.hd = 1; t.generateMipmaps = false; t.flipY = false; t.unpackAlignment = 4; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = an; if (q.s) t.colorSpace = THREE.SRGBColorSpace; monta(q, L, t); return t; }
-HD.pula = pula; export const lerHD = (q, f) => niveis(q, f);
+HD.pula = pula; export const larguraHD = k => HD.lista[k].w >> pula(HD.lista[k]); export const lerHD = (q, f) => niveis(q, f);
 // fila curta: poucos arquivos grandes por vez, para não encher a memória
 let vez = 0; const espera = []; const entra = async () => { if (vez >= 3) await new Promise(k => espera.push(k)); vez++; }, sai = () => { vez--; espera.shift()?.(); };
 export const temHD = k => HD.on && !!HD.lista?.[k];

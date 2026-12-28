@@ -1,6 +1,6 @@
 import re,glob,random
 from playwright.sync_api import sync_playwright
-src=open('/home/claude/coroa/src/jogo/cidade.js').read();N=re.search(r"const N = '([^']+)'\.split",src).group(1).split(';');random.seed(7);print(len(N))
+src=open('/home/claude/coroa/tools/letreiros-nomes.txt').read();N=re.search(r"const N = '([^']+)'\.split",src).group(1).split(';');random.seed(7);print(len(N))
 F={'anton':'Anton','bebas-neue':'Bebas','lobster':'Lobster','archivo-black':'ArchivoB','bangers':'Bangers','titan-one':'Titan','oswald':'Oswald','pacifico':'Pacifico','righteous':'Righteous','alfa-slab-one':'Alfa','permanent-marker':'Marker','staatliches':'Staat'}
 R='/home/claude/tx-fonte/fontes/';css=''
 for k,v in F.items():
