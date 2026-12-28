@@ -85,3 +85,9 @@ Licença CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Achados na bi
 - "Z1000 2014", de e-restrepo1114, CC BY 4.0: https://sketchfab.com/3d-models/70cecfa5568347428c5ad72e9a156be9
 - "Cafe Racer", de Milin Andrei, CC BY 4.0: https://sketchfab.com/3d-models/c02dec85ac0541b8ab6dd56098706b50
 - "Honda squash", de Artyom, CC BY 4.0: https://sketchfab.com/3d-models/70c5fe31e48743e5b36d739d6789ce2c
+
+### Veículos fotorrealistas (0.9 prévia)
+- Volvar S-Noventa: feito a partir de "Volvo S90 Recharge (Free)", de lazercar, CC BY 4.0: https://sketchfab.com/3d-models/9462b07c10244fd4a28d86846dc9e3a9. Mudanças: marca e nome retirados, emblema V e placa próprios, materiais refeitos, sombra traçada e três níveis de detalhe
+- Yamara MT-Zero Nove: feita a partir de "Three Cylinder Naked Street Bike", de Jamie Hamel-Smith, CC BY 4.0: https://sketchfab.com/3d-models/0897a975845647919728095d117a6255. Mudanças: retrovisores, friso das rodas, placa e descanso próprios, materiais refeitos, sombra traçada e três níveis de detalhe
+- Lugares da concessionária: Poly Haven, CC0 (urban_street_03 e park_parking)
+- As fotos usadas só para comparar vieram do Wikimedia Commons e não fazem parte do jogo

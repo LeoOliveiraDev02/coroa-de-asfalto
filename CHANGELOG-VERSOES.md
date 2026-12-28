@@ -1,5 +1,28 @@
 # Versões
 
+## 0.9 prévia — 28/12/2026 — Um carro e uma moto em nível de foto, esperando aprovação
+
+**O que foi feito**
+- Volvar S-Noventa e Yamara MT-Zero Nove refeitos a partir de modelos completos, cada um com a própria lataria, sem esticar e sem peça encaixada por cálculo. É o que causava traseira aberta, saia solta e buraco nos carros antigos
+- Comparação lado a lado com foto real, no mesmo ângulo
+- Carro com interior de verdade atrás de vidro transparente, faróis e lanternas em camadas, freios e emblema próprio. Moto com motor, corrente, radiador, escapamento e descanso
+- Sombra de contato calculada por raios em cada ponto da lataria e no chão (`tools/real/ao.cpp`)
+- Concessionária e garagem mostram os dois num lugar fotografado, com o sol daquele lugar, e somam 48 quadros parados para limpar a imagem (`src/jogo/cenario.js`)
+- Três níveis de detalhe: vitrine e modo foto, dirigindo, e de longe
+- Menu mod: seção "Teste: qualidade de foto" com um botão para cada um
+
+**Antes x Depois**
+- Carro na vitrine: cerca de 12 mil triângulos -> 570 mil. Dirigindo: 219 mil
+- Moto na vitrine: cerca de 33 mil -> 369 mil. Dirigindo: 152 mil
+- Lataria: 1 molde dividido por vários modelos -> 1 molde para cada veículo
+- Tamanho: 39 MB dos dois veículos e 13 MB dos dois lugares
+
+**Grau de evolução:** grande nos dois veículos; nenhum nos outros, que não foram tocados.
+
+**Conferido:** no computador, em tela de celular deitado: concessionária, garagem, pintura, cidade de dia e com chuva, modo foto e troca com veículos antigos.
+
+**Pendente:** aprovação do Leonardo; medir no celular; peças visuais, adesivos e teto pintado ainda não aparecem nesses dois; pilotos e motoristas seguem simples. Depois da aprovação: cerca de 300 carros e 60 motos, feitos um por um.
+
 ## 0.8 — 28/12/2026 — Cada motor com seu ronco, sons reais, modo foto e asfalto com marcas de uso
 
 **O que foi feito**

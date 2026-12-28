@@ -1,5 +1,7 @@
 COROA DE ASFALTO — ONDE PARAMOS (28/12/2026)
 
+Versão 0.9 prévia (só na página, sem APK): Volvar S-Noventa e Yamara MT-Zero Nove em nível de foto. AGUARDANDO APROVAÇÃO. Não cortar nem trocar outros veículos antes disso.
+Pedido do Leonardo: se aprovar, fazer o mesmo com os outros, 1 por 1, com foto real ao lado, e reduzir para 300 carros e menos motos (sugeri 60). Só entra veículo com lataria própria, sem esticar. O teto de 2 GB do jogo acabou, mas o GitHub não aceita arquivo de 2 GB ou mais: acima disso o jogo baixa o resto ao abrir.
 Versão 0.8: simulador de motores em tempo real com ficha própria para cada carro e moto, sons reais de pneu e batida, eco nas paredes, modo foto e asfalto com marcas de uso.
 Versão 0.7: 42 carros e 15 motos modelados à mão (Objaverse, CC BY 4.0) no lugar da lataria por código, imagem que soma vários quadros, sol na rua, rali da Serra Branca com 3 etapas, técnicas de cinema em todos os mapas e ritmo firme de quadros. A 0.4 rodou liso no POCO F4 GT; as seguintes ainda sem retorno dele.
 
@@ -39,3 +41,12 @@ Rali: src/mundos/neve.js; ferramentas em tools/rali.
 
 Som: src/jogo/motor-dsp.js é o simulador (sem importações, roda no AudioWorklet), motores-som.js faz a ficha de cada modelo e som-motor.js liga ao jogo. Ouvir um motor sem abrir o jogo: node tools/sons.mjs saida.wav <pedaço do id> [acelera|rev|sobe]. Volume alvo do jogo: perto de -16 LUFS.
 Modo foto: src/jogo/foto.js. No aplicativo a foto passa por App.foto (Jogo.java) e cai em Imagens/Coroa de Asfalto.
+
+Veículos fotorrealistas (tools/real), um por vez:
+1. Achar foto real e um modelo completo de licença livre (Objaverse, CC BY ou CC0). Crédito em recursos/CREDITOS.md e em recursos/carros/creditos.json (creditos.mjs refaz essa lista: somar os dois de novo).
+2. Escrever a receita em Python (exemplos s90.py e tri9.py: escala, eixos das rodas, material de cada peça, tirar marcas) e o .json com os níveis de detalhe.
+3. python3 passo1.py -- receita.py ; node passo2.mjs pasta receita.json saida ; copiar para recursos/real/<nome>. Precisa de bpy, meshoptimizer e sharp. ao.cpp calcula as sombras.
+4. Registrar em REAIS (src/jogo/real3d.js) e em src/dados/carros.js ou motos.js.
+5. Lugar novo: python3 hdr.py <nome no Poly Haven> recursos/cena/<nome>, e LUGARES em cenario.js.
+6. Foto para comparar: python3 tools/real/foto.py saida.png '{"id":"volvar.s-noventa","lugar":"rua","az":38,"el":4,"dist":5.5,"fov":25,"n":28}'
+Cuidado: no nível 1 a lataria precisa ficar na lista "firme" do .json, senão a redução abre rachaduras.
