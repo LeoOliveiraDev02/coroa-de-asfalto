@@ -1,5 +1,35 @@
 # Versões
 
+## 0.13 — 28/12/2026 — mais leve no pôr do sol e na sombra, contador com processador e placa, versão de Windows
+
+**Retorno do Leonardo na 0.12 (POCO F4 GT):** "tá melhor", sem prédio rosa no print; 36 FPS, mínimo de 15, com 80% de nitidez, no pôr do sol. Sons de carro e moto aprovados: não mexer.
+
+**O que foi feito**
+- Pôr do sol, manhã, neblina e nublado ainda faziam a conta da noite (postes, vitrines no chão, sala atrás de cada janela). Agora só a noite faz (`mundo.js`, `cidade.js`, `predios3d.js`)
+- Sombra: usa uma lista menor de triângulos, só para ela (`sombraleve.js`), e carro longe não entra mais. Mapa de sombra de 3072 para 2560 pontos, em 58 m
+- Trânsito: o modelo completo vale até 42 m; antes era até 58 m
+- Tela final: a imagem ampliada acompanha a nitidez, em vez de ir sempre a 2400×1080
+- Ajuste automático: lê o tempo da placa de vídeo. Se a culpa é da placa, baixa a nitidez de uma vez, na medida certa (piso de 1,3 ponto por ponto); se é do processador, corta trânsito e reflexo, sem estragar a imagem
+- Contador de FPS mostra cpu e gpu, em milésimos de segundo por quadro
+- Versão de Windows portátil (`windows/`), montada e aberta de verdade num Windows do GitHub Actions a cada publicação (`tools/envio/windows.sh`)
+
+**Antes x Depois** (computador, sem placa de vídeo, pôr do sol, mesma nitidez, duas medições de cada)
+- Tempo por quadro: 1.392 e 1.451 -> 1.234 e 1.241 ms (cerca de 13% a menos)
+- Triângulos na sombra, por quadro: 657 mil -> cerca de 217 mil
+- Atualização: 0,3 MB
+
+**Testes**
+- Pôr do sol, noite, chuva, dia e portal, sem erro. Sombra leve comparada lado a lado com a completa: não se vê diferença
+- O ajuste automático só foi testado em simulação; o ganho no POCO ainda não foi medido
+- Windows: abriu, entrou na cidade no Leve e no Máximo, sem erro. A máquina não tem placa de vídeo, então o FPS de lá não vale
+
+**Grau de evolução:** médio em desempenho; grande em alcance, porque agora existe versão de Windows.
+
+**Pendente**
+- Leonardo mandar o novo print do contador, com cpu e gpu
+- Windows usa as texturas leves: o pacote em 4K é de um formato que o Windows não abre. Dá para fazer um pacote próprio (BC7)
+- Depois do desempenho aprovado: expandir o mapa
+
 ## 0.12 — 28/12/2026 — sem prédios rosa, desenho três vezes mais leve e câmera no dedo
 
 **Retorno do Leonardo na 0.11 (POCO F4 GT):** entre 30 e 60 FPS, variando muito, com pior momento de 15; prédios rosa ao chegar perto; uma fachada borrada com pedaço faltando; motorista aparecendo de um jeito estranho; falta de girar a câmera.

@@ -6,6 +6,8 @@ Jogo de corrida com história, em cidade aberta, que roda no navegador (celular 
 
 **[coroa-de-asfalto-completo.apk](https://github.com/LeoOliveiraDev02/coroa-de-asfalto/releases/latest/download/coroa-de-asfalto-completo.apk)** (Android 8 ou mais novo, 0,3 MB). Instale por cima da versão antiga para manter o progresso. Na primeira vez o aplicativo baixa os arquivos do jogo, 1,9 GB; quem ainda tem o APK 0.9 no celular pode usar o que está dentro dele. Depois roda sem internet e cada atualização baixa só o que mudou.
 
+**[coroa-de-asfalto-windows.zip](https://github.com/LeoOliveiraDev02/coroa-de-asfalto/releases/download/windows/coroa-de-asfalto-windows.zip)** (Windows 10 ou 11, 64 bits). Extraia a pasta e abra o "Coroa de Asfalto.exe". Não instala nada; tudo que é salvo fica na pasta do jogo.
+
 ## Rodar
 
 ```

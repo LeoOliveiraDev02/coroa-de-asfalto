@@ -1,5 +1,7 @@
 COROA DE ASFALTO — ONDE PARAMOS (28/12/2026)
 
+Versão 0.13 (28/12/2026): 13% mais leve no computador no pôr do sol, sombra com um terço dos triângulos, contador com cpu e gpu, ajuste automático que sabe de quem é a culpa, versão de Windows (release "windows"). Falta o print do Leonardo no POCO. Sons aprovados: não mexer.
+WINDOWS: tools/envio/windows.sh <sim|nao> <nota.md> monta a partir do main no GitHub Actions, abre o jogo, mede a memória e guarda a prova no ramo janela. Nunca deixar o release "windows" virar o mais recente: o link fixo do APK depende disso.
 Versão 0.12 (28/12/2026): conserta os prédios rosa da 0.11, desenho 3 vezes mais leve no computador, câmera gira com o dedo, motorista escondido em carro com teto. Falta o Leonardo confirmar no celular.
 PRÓXIMO, SÓ DEPOIS DE ELE APROVAR O DESEMPENHO: expandir o mapa para fora da cidade: floresta, região seca, área rural com mato e estrada de terra para rali.
 Versão 0.11 (28/12/2026): prédios e calçadas em 4K, rua que quebra, colisão pela planta real, polícia e rivais novos, contador de FPS, carros consertados. O download da 0.10 funcionou no celular do Leonardo. Falta ele dizer o FPS da 0.11.
