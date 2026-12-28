@@ -1,5 +1,7 @@
 COROA DE ASFALTO — ONDE PARAMOS (28/12/2026)
 
+Versão 0.12 (28/12/2026): conserta os prédios rosa da 0.11, desenho 3 vezes mais leve no computador, câmera gira com o dedo, motorista escondido em carro com teto. Falta o Leonardo confirmar no celular.
+PRÓXIMO, SÓ DEPOIS DE ELE APROVAR O DESEMPENHO: expandir o mapa para fora da cidade: floresta, região seca, área rural com mato e estrada de terra para rali.
 Versão 0.11 (28/12/2026): prédios e calçadas em 4K, rua que quebra, colisão pela planta real, polícia e rivais novos, contador de FPS, carros consertados. O download da 0.10 funcionou no celular do Leonardo. Falta ele dizer o FPS da 0.11.
 Versão 0.10 (28/12/2026): o APK virou um aplicativo de 0,3 MB que baixa o jogo em pacotes e se atualiza sozinho; aproveita o APK 0.9 que já estiver no celular. Falta o Leonardo confirmar no celular.
 Versão 0.9 (28/12/2026): 300 carros e 60 motos em nível de foto (198 e 23 carrocerias próprias), 37 prédios, 33 pessoas, motoristas e pilotos, polícia com viaturas reais, 10 climas. No mesmo link de sempre. Falta o Leonardo medir no celular.
@@ -43,7 +45,7 @@ Texturas da cidade: python3 tools/fachadas2.py, lojas.py e calcada.py <pasta com
 
 Pacote HD (não vai no git, é grande): python3 tools/hd/baixa.py baixa as fotos livres; python3 tools/hd/hd.py <tx-fonte> <saida> codifica (cerca de 1 hora com 2 núcleos). Entra no jogo pelo HD= do monta.py.
 
-Texturas da 0.11: tools/predios/pred4.py (prédio em 4096, usa sr.py com Real-ESRGAN) -> tools/hd/v11.py <tx-fonte> <hd> calc parede predios. A pasta HD desta versão é hd11. Mudou a malha de um prédio? pred.py, buracos.py, janelas.py, pred4.py, pacote.py e v11.py, nessa ordem.
+Texturas da 0.11: tools/predios/pred4.py (prédio em 4096, usa sr.py com Real-ESRGAN) -> tools/hd/v11.py <tx-fonte> <hd> calc parede predios. A pasta HD atual é hd12 (0.12). Textura em blocos de 6: largura múltipla de 6 (3072). Mudou a malha de um prédio? pred.py, buracos.py, janelas.py, pred4.py, pacote.py e v11.py, nessa ordem.
 Carros: depois de auto.py rodar marcas.py, tira.py (se estiver em tira.json) e niveis.py; conferir com revisa.py. Simulações: node tools/sim_policia.mjs e tools/sim_rivais.mjs.
 
 Repositório: https://github.com/LeoOliveiraDev02/coroa-de-asfalto (público, ramo main). Leonardo prefere baixar UM arquivo só.

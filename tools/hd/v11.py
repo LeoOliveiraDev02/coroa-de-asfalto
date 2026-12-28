@@ -1,11 +1,11 @@
-# v11.py <tx-fonte> <hd> [calc parede predios]: texturas da versão 0.11. calc: calçadas e pátios em 4096; parede: grão de reboco, concreto e pedra;
-# predios: os prédios em 4096 (tools/predios/pred4.py), carregados só quando estão perto. Também grava as versões leves em recursos/pred
+# v11.py <tx-fonte> <hd> [calc parede predios]: texturas da versão 0.11. calc: calçadas e pátios em 3072; parede: grão de reboco, concreto e pedra;
+# predios: os prédios pintados em 4096 (tools/predios/pred4.py) e gravados em 3072, múltiplo do bloco de 6, carregados só quando estão perto. Também grava as versões leves em recursos/pred
 import sys,os; sys.argv=[sys.argv[0],sys.argv[1],sys.argv[2],'nada']+sys.argv[3:]; O_=os.path.dirname(os.path.abspath(__file__)); exec(open(O_+'/hd.py').read().split("if 'tx' in G")[0]); K=S+'/k4/'; R=O_+'/../../recursos/pred/'; Q=sys.argv[4:]
 f1=lambda a,t='d',T=4096:rd(f'{K}{a}_{t}.jpg',T).astype('f4')/255
 bl=lambda a,s:cv2.GaussianBlur(np.pad(a,((256,256),(256,256))+((0,0),)*(a.ndim-2),'wrap'),(0,0),s)[256:-256,256:-256]
 def guarda(i,c,a,n): # cor em RGBA (a = altura/aspereza), relevo com a aspereza no azul
     c=np.clip(c,0,1); c=np.clip(c+(c-bl(c,1.4))*.35,0,1); r=f1(a,'r')[...,0]; r=np.tile(cv2.resize(r,(2048,2048),interpolation=cv2.INTER_AREA),(2,2)) if i==0 else r; n=np.dstack([n[...,2],n[...,1],r]); n8=(n*255+.5).clip(0,255).astype(np.uint8); c8=(c[...,::-1]*255+.5).clip(0,255).astype(np.uint8)
-    salva('calc_d',c8,5,True,vira=False,camada=i,n=8); salva('calc_n',cv2.resize(n8,(2048,2048),interpolation=cv2.INTER_AREA),5,False,vira=False,camada=i,n=8)
+    salva('calc_d',cv2.resize(c8,(3072,3072),interpolation=cv2.INTER_AREA),6,True,vira=False,camada=i,n=8); salva('calc_n',cv2.resize(n8,(2048,2048),interpolation=cv2.INTER_AREA),5,False,vira=False,camada=i,n=8)
     if i>3: w=lambda x,k,q:cv2.imwrite(f'{R}calc{i}_{k}.webp',cv2.resize(x,(1024,1024),interpolation=cv2.INTER_AREA)[...,::-1],[cv2.IMWRITE_WEBP_QUALITY,q]); w(c8,'d',86); w(n8,'n',84)
 if 'calc' in Q:
     # mosaico português: cada pedrinha recebe uma cor inteira conforme a onda
@@ -25,5 +25,5 @@ if 'predios' in Q:
     P=list(json.load(open('/home/claude/pred/pred.json')))
     for i,u in enumerate(P):
         f=f'/home/claude/pred/saida4/{u}.png'
-        if not os.path.exists(f) or feito('predio4',i) and '-f' not in Q: continue
-        im=cv2.cvtColor(cv2.imread(f,-1),cv2.COLOR_BGRA2RGBA); im[...,3]=128+vidro(im[...,3])//2; salva('predio4',im,6,True,vira=False,camada=i,n=38)
+        if not os.path.exists(f) or feito('predio5',i) and '-f' not in Q: continue
+        im=cv2.cvtColor(cv2.imread(f,-1),cv2.COLOR_BGRA2RGBA); im[...,3]=128+vidro(im[...,3])//2; im=np.dstack([cv2.resize(im[...,:3],(3072,3072),interpolation=cv2.INTER_AREA),cv2.resize(im[...,3],(3072,3072),interpolation=cv2.INTER_AREA)]); salva('predio5',im,6,True,vira=False,camada=i,n=38)

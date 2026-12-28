@@ -1,5 +1,35 @@
 # Versões
 
+## 0.12 — 28/12/2026 — sem prédios rosa, desenho três vezes mais leve e câmera no dedo
+
+**Retorno do Leonardo na 0.11 (POCO F4 GT):** entre 30 e 60 FPS, variando muito, com pior momento de 15; prédios rosa ao chegar perto; uma fachada borrada com pedaço faltando; motorista aparecendo de um jeito estranho; falta de girar a câmera.
+
+**O que foi feito**
+- Prédio rosa: rosa é a cor que a placa mostra quando a textura chega inválida. A 0.11 gravava os prédios em fatias dentro de uma pilha, e a placa do celular não aceitou. Agora cada prédio sobe inteiro, pelo mesmo caminho do asfalto e das calçadas, que já funcionava. As três primeiras texturas são conferidas; se vierem rosa, o jogo volta sozinho à textura normal (`perto.js`)
+- Fachada bugada: era a versão de longe do prédio (uma foto numa caixa) vista de perto, porque os prédios completos só eram refeitos a cada 170 m. Agora é a cada 40 m (`predios3d.js`)
+- Desenho mais leve: as quatro luzes de rua e farol saem da conta de dia; parede escondida atrás de outra não é mais desenhada; o reflexo na lataria usa a versão de longe dos prédios; a sala atrás da janela só é calculada de noite ou de perto; saiu a suavização dupla de bordas, que a soma de quadros já faz
+- Engasgos: ao mudar de região, a cidade é trocada em pedaços menores (`cidade.js`, `quebra.js`)
+- Memória da placa: prédios de 4096 para 3072 (oito por vez), calçadas para 3072 e vitrines para 2048
+- Ajuste automático de nitidez reage em cerca de 2 segundos, na medida do atraso. O contador de FPS mostra também a nitidez
+- Câmera: arrastar o dedo em área livre da tela gira em volta do carro, na cidade e nas pistas. Volta sozinha quando o carro anda
+- Motorista escondido nos carros com teto. Conversível e moto continuam mostrando. Dá para mudar em Opções
+
+**Antes x Depois** (computador, sem placa de vídeo, 4 lugares, duas medições de cada)
+- Tempo de desenho por quadro: 2.878 -> 949 ms
+- Maior engasgo de um pedaço da troca de região: 19,5 -> entre 4 e 13 ms
+- Jogo inteiro: 2,46 -> 2,23 GB. Esta atualização baixa 258 MB
+
+**Testes**
+- Dia, noite, perseguição com helicóptero, troca de clima e portal, sem erro. A prova do rosa foi testada com uma textura rosa de propósito
+- O defeito do rosa não se repete no computador, então a correção só se confirma no celular. O ganho de FPS no POCO também
+
+**Grau de evolução:** grande em desempenho e correção; a imagem fica igual, sem os defeitos.
+
+**Pendente**
+- Leonardo confirmar no POCO: rosa, FPS e pior momento
+- Depois da otimização aprovada: expandir o mapa com floresta, região seca e área rural fora da cidade, com estradas de terra e rali
+- Conferência das motos
+
 ## 0.11 — 28/12/2026 — cidade em 4K, rua que quebra, polícia e rivais mais espertos
 
 **O que foi feito**
