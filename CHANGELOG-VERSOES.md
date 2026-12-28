@@ -12,6 +12,10 @@
 - Polícia: seis viaturas de verdade, com faixa na porta e giroflex (`policia.js`)
 - Clima: de 5 para 10. Entraram dia claro, pôr do sol, anoitecer, neblina e tempestade com raio e trovão; os outros ganharam céu e sol novos. Pingos fazem anéis no chão molhado (`mundo.js`, `clima.js`, `tools/ceu`)
 - Conserto: na contagem 3, 2, 1 da corrida de rua o carro andava para trás. Agora fica parado
+- Conserto: poste preto que flutuava em algumas ruas (era a pinça de freio dos carros do trânsito fora do lugar)
+- Conserto: um quadro a cada quatro pesava bem mais que os outros, por causa do reflexo do ambiente. O reflexo não desenha mais as peças miúdas da rua (`mundo.js`)
+- Os modelos da primeira geração saíram também dos arquivos do jogo, 37 MB (`recursos/carros`)
+- Página: cada veículo vai num arquivo só, com o nível de detalhe leve, para caber no limite de 256 MB. A versão completa é o APK (`tools/pagina.py`)
 
 **Antes x Depois**
 - Carrocerias próprias de carro: 1 -> 198 (as outras dividiam 42 moldes esticados). De moto: 1 -> 23 (dividiam 15)
@@ -20,11 +24,12 @@
 - Pessoas: bonecos de poucas peças -> 33 pessoas de corpo inteiro
 - Climas: 5 -> 10. Motorista visível: nenhum -> em 115 das 198 carrocerias; nas outras o vidro é escuro
 - Cena de corrida com 5 rivais no computador de testes: 1,3 milhão de triângulos e 331 desenhos por quadro
-- Aplicativo: 1,65 GB -> 1,94 GB
+- Quadro do reflexo do ambiente: 780 mil triângulos a mais -> cerca de 370 mil
+- Aplicativo: 1,65 GB -> 1,90 GB
 
 **Grau de evolução:** grande em tudo que aparece na tela; pequeno na física e nas regras.
 
-**Conferido:** só no computador, em tela de celular deitado: garagem, lojas, corrida de rua, polícia, portal, rali, os 10 climas e o jogo lendo apenas os arquivos de dentro do APK.
+**Conferido:** só no computador, em tela de celular deitado: garagem, lojas, corrida de rua, polícia, portal, rali, os 10 climas e uma carreira criada na 0.8 com 31 veículos (30 trocados pelo modelo mais parecido, peças e dinheiro iguais) e o jogo lendo apenas os arquivos de dentro do APK.
 
 **Pendente:** medir no POCO F4 GT (quadros por segundo, memória e texturas do celular, que o computador não consegue testar); peças visuais, adesivos e teto pintado ainda não aparecem nos carros novos.
 

@@ -64,7 +64,6 @@ def carro(id,capP=11000,capL=1500,rP=800,rL=90):
     # pinças têm origem no centro da roda
     ini=0
     for k,x in zip([k for k in G if not k.startswith('roda')],corpo):
-        if k.startswith('pinca'): j=['FL','FR','RL','RR'].index(k[5:]); C_[0][ini:ini+len(x[0])]+=R[j][:3]
         ini+=len(x[0])
     rod=[]
     for i,r in enumerate(R):

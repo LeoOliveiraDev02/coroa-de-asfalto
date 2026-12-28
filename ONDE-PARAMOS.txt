@@ -1,7 +1,7 @@
 COROA DE ASFALTO — ONDE PARAMOS (28/12/2026)
 
 Versão 0.9 (28/12/2026): 300 carros e 60 motos em nível de foto (198 e 23 carrocerias próprias), 37 prédios, 33 pessoas, motoristas e pilotos, polícia com viaturas reais, 10 climas. No mesmo link de sempre. Falta o Leonardo medir no celular.
-Limite que continua valendo: cada arquivo no GitHub precisa ter menos de 2 GB. O APK está em 1,94 GB; para crescer mais é preciso baixar parte dentro do jogo.
+Limite que continua valendo: cada arquivo no GitHub precisa ter menos de 2 GB. O APK está em 1,90 GB; para crescer mais é preciso baixar parte dentro do jogo.
 Versão 0.8: simulador de motores em tempo real com ficha própria para cada carro e moto, sons reais de pneu e batida, eco nas paredes, modo foto e asfalto com marcas de uso.
 Versão 0.7: 42 carros e 15 motos modelados à mão (Objaverse, CC BY 4.0) no lugar da lataria por código, imagem que soma vários quadros, sol na rua, rali da Serra Branca com 3 etapas, técnicas de cinema em todos os mapas e ritmo firme de quadros. A 0.4 rodou liso no POCO F4 GT; as seguintes ainda sem retorno dele.
 
@@ -25,6 +25,7 @@ Testes: python3 tools/joga.py saida.jpg 4 roteiro.js (celular) ou com 1280 720 p
 Física: node tools/medir_fisica.mjs    Quadrinhos: python3 tools/quadros.py
 APK: python3 android/monta.py <pasta das ferramentas> <saida.apk>. A cada versão, subir VC e VN no monta.py.
 A chave de assinatura (android/chave.p12 e chave-senha.txt) fica fora do git. Sem ela, o Android não aceita atualizar por cima e a carreira do aplicativo se perde.
+Página do jogo: python3 tools/pagina.py <saida> monta a cópia leve (limites da página: 256 MB, 512 arquivos, 64 MB por envio). Depois enviar só o que mudou.
 Conferir o APK: python3 tools/joga_apk.py jogo.apk saida.jpg 4 roteiro.js
 Texturas da cidade: python3 tools/fachadas2.py, lojas.py e calcada.py <pasta com ph/> <saida>; fotos de origem em recursos/CREDITOS.md.
 
