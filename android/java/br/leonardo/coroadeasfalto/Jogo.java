@@ -206,6 +206,26 @@ public class Jogo extends Activity {
     @JavascriptInterface public void copiar(final String t) {
       runOnUiThread(() -> { ClipboardManager c = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE); if (c != null) c.setPrimaryClip(ClipData.newPlainText("Carreira", t)); });
     }
+    /** Modo foto: guarda a imagem na galeria, em Imagens/Coroa de Asfalto. Não pede permissão. */
+    @JavascriptInterface public boolean foto(String dados) {
+      try {
+        byte[] b = android.util.Base64.decode(dados.substring(dados.indexOf(',') + 1), android.util.Base64.DEFAULT);
+        String nome = "coroa-" + System.currentTimeMillis() + ".jpg";
+        if (Build.VERSION.SDK_INT >= 29) {
+          android.content.ContentValues v = new android.content.ContentValues();
+          v.put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, nome);
+          v.put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "image/jpeg");
+          v.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, "Pictures/Coroa de Asfalto");
+          android.net.Uri u = getContentResolver().insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
+          if (u == null) return false;
+          try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(b); }
+        } else {
+          File d = new File(getExternalFilesDir(null), "Fotos"); d.mkdirs();
+          try (OutputStream o = new FileOutputStream(new File(d, nome))) { o.write(b); }
+        }
+        return true;
+      } catch (Exception e) { return false; }
+    }
     @JavascriptInterface public void tela(final String k) {
       runOnUiThread(() -> setRequestedOrientation("deitada".equals(k) ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : "empe".equals(k) ? ActivityInfo.SCREEN_ORIENTATION_PORTRAIT : ActivityInfo.SCREEN_ORIENTATION_FULL_USER));
     }

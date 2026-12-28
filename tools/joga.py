@@ -36,6 +36,7 @@ try:
     for bloco in open(sys.argv[3]).read().split('//FOTO'):
       if bloco.strip():
         d=g.evaluate('async()=>{'+bloco+'}')
+        if isinstance(d,dict) and 'b64' in d: open(d['arq'],'wb').write(base64.b64decode(d['b64'])); d=d.get('txt')
         if d is not None: print('>',str(d)[:4000])
       foto()
     c=int(sys.argv[2]);h=F[0].height;w=F[0].width;o=Image.new('RGB',(w*c,h*((len(F)+c-1)//c)))
