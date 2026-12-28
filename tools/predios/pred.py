@@ -15,16 +15,16 @@ for _ in range(3):
     if not ch.any(): break
     k=~ch[il]; I,M=I[k],M[k]
 # rampa de calçada: corta o que passa do corpo na base
-q=P[I]; a,b=q.reshape(-1,3).min(0),q.reshape(-1,3).max(0); H=R['H']; E=H/(b[1]-a[1]); up=q[(q[:,:,1].max(1)>a[1]+.25*(b[1]-a[1]))].reshape(-1,3); lo,hi=np.quantile(up,.004,0),np.quantile(up,.996,0); mg=(hi-lo)*R.get('mg',.05); k=(q[:,:,0].mean(1)>lo[0]-mg[0])&(q[:,:,0].mean(1)<hi[0]+mg[0])&(q[:,:,2].mean(1)>lo[2]-mg[2])&(q[:,:,2].mean(1)<hi[2]+mg[2]); I,M=I[k],M[k]
+q=P[I]; a,b=q.reshape(-1,3).min(0),q.reshape(-1,3).max(0); H=R['H']; E=H/(b[1]-a[1]); up=q.reshape(-1,3) if R.get('todo') else q[(q[:,:,1].max(1)>a[1]+.25*(b[1]-a[1]))].reshape(-1,3); lo,hi=np.quantile(up,.004,0),np.quantile(up,.996,0); mg=(hi-lo)*R.get('mg',.05); k=(q[:,:,0].mean(1)>lo[0]-mg[0])&(q[:,:,0].mean(1)<hi[0]+mg[0])&(q[:,:,2].mean(1)>lo[2]-mg[2])&(q[:,:,2].mean(1)<hi[2]+mg[2]); I,M=I[k],M[k]
 P=((P-[(lo[0]+hi[0])/2,a[1],(lo[2]+hi[2])/2])*E).astype('f4'); lar=float((hi-lo)[0]*E); pro=float((hi-lo)[2]*E); mt=sorted(set(M.tolist())); n0=len(I)
 def reduz(cap,e0,trava=1):
     e=e0
     for _ in range(12):
         r=[]
         for m in mt:
-            t=I[M==m]; v,inv=np.unique(t.reshape(-1),return_inverse=True); at=np.ascontiguousarray(U[v]); uv=MS[m]['tc'] is not None; ix=mo.simp(inv.reshape(-1).astype('u4'),np.ascontiguousarray(P[v]),at,np.array([.25*uv,.25*uv],'f4'),e); r.append((m,v[ix.reshape(-1,3)]))
+            t=I[M==m]; v,inv=np.unique(t.reshape(-1),return_inverse=True); at=np.ascontiguousarray(U[v]); uv=MS[m]['tc'] is not None; ix=mo.simp(inv.reshape(-1).astype('u4'),np.ascontiguousarray(P[v]),at,np.array([.25*uv,.25*uv],'f4'),e,4 if R.get('semp') else 12); r.append((m,v[ix.reshape(-1,3)]))
         n=sum(len(x[1]) for x in r)
-        if n<=cap: break
+        if n<=cap or e*1.6>R.get('emax',.3): break # erro com teto: acima disso a redução abre buraco na parede
         e*=1.6
     return r,e
 r,e=reduz(R.get('n',5200),.01); I2=np.concatenate([x[1] for x in r]); M2=np.concatenate([np.full(len(x[1]),x[0]) for x in r])
@@ -33,7 +33,7 @@ q=P[I2]; nf=np.cross(q[:,1]-q[:,0],q[:,2]-q[:,0]); ar=np.linalg.norm(nf,axis=1);
 _,i1,w=np.unique(np.round(q.reshape(-1,3)*500).astype('i8')@np.array([1,1<<20,1<<40]),return_index=True,return_inverse=True); at=xatlas.Atlas(); at.add_mesh(q.reshape(-1,3)[i1],w.reshape(-1,3).astype('u4')); co=xatlas.ChartOptions(); co.max_cost=3.; po=xatlas.PackOptions(); S=2048; po.resolution=S; po.padding=3; po.bilinear=True; po.create_image=False; at.generate(co,po); vm,ix,uvn=at[0]; esc=1.
 if at.atlas_count>1 or max(at.width,at.height)>S:   # não coube numa folha: diminui a densidade até caber
     tpu=at.texels_per_unit
-    for _ in range(12):
+    for _ in range(60):
         tpu*=.93; at=xatlas.Atlas(); at.add_mesh(q.reshape(-1,3)[i1],w.reshape(-1,3).astype('u4')); po.texels_per_unit=tpu; at.generate(co,po); 
         if at.atlas_count==1 and max(at.width,at.height)<=S: break
     vm,ix,uvn=at[0]

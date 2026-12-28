@@ -1,5 +1,38 @@
 # Versões
 
+## 0.11 — 28/12/2026 — cidade em 4K, rua que quebra, polícia e rivais mais espertos
+
+**O que foi feito**
+- Carros: conferidos um por um em três versões de distância. O Matsu M-Três branco voltou a ter farol (a lente tinha virado plástico branco) e outras 21 carrocerias tiveram textura ou peça consertada. As faixas pretas vinham da versão leve, simplificada demais: ela foi refeita nas 198 carrocerias, com limite de erro na lataria (`tools/real/niveis.py`, `revisa.py`)
+- Paredes invisíveis: a colisão de cada prédio agora segue a planta real do modelo na altura do carro, e não a caixa do terreno (`pegada.js`)
+- Prédios: 10 modelos tinham perdido pedaços de parede na redução, e duas torres estavam sem o térreo, flutuando. Refeitos. Saiu o bloco cinza que tapava a loja em rua inclinada (`tools/predios/buracos.py`)
+- Pedestres não atravessam mais parede: escorregam por ela ou correm rente ao muro (`gente.js`)
+- Rua que quebra: lixeira, saco, cone, banco, hidrante (jorra água), quadro de luz, caçamba, paraciclo, bicicleta, orelhão, barraca, ponto de ônibus, poste, semáforo e árvore, cada um com peso, som, cacos e faísca. Poste de concreto, pórtico e passarela continuam firmes (`quebra.js`)
+- Polícia: cada viatura tem um papel. Uma cola atrás e tenta rodar o carro pela roda de trás, duas fecham os lados e o resto corta caminho pela rua da frente. Todas desviam de parede, trânsito e colega, freiam para a curva e saem sozinhas quando empacam (`policia.js`)
+- Rivais: traçado de corrida de verdade, vácuo, ultrapassagem escolhendo o lado livre, fecham a porta e erram freada de vez em quando (`veiculo.js`)
+- Texturas: prédios em 4096 com grão de reboco, concreto e pedra de perto; calçadas em 4096; quatro pisos novos nos pátios, que eram cinza liso (`perto.js`, `tools/hd/v11.py`)
+- Otimização: só os 10 prédios mais próximos ficam em 4K na placa de vídeo, trocados em fatias; prédio fora da câmera não é desenhado, e os outros vão do mais perto para o mais longe
+- Contador de FPS no alto da tela, com o pior momento dos últimos 4 segundos. Desliga em Opções
+
+**Antes x Depois**
+- Parede invisível (sensores lançados em 4 regiões): 332 de 3.048 -> 45 de 3.060
+- Foto de cada prédio na placa: 2048 com 1,4 MB -> 4096 com 10 MB. Calçada: 1024 -> 4096
+- Viatura empacada na simulação de perseguição: 11 a 20% do tempo -> 1 a 9%
+- Rivais, ritmo na simulação: igual (23,6 e 23,7 s por km no carro médio); mudou a disputa, não a velocidade
+- Custo do desenho no computador, em 4 lugares: igual ao da 0.10 (média 2.066 -> 2.050 ms por quadro, sem placa de vídeo), com texturas 4 a 16 vezes maiores
+- Jogo inteiro: 1,90 -> 2,46 GB. Esta atualização baixa 783 MB
+
+**Testes**
+- Cidade de dia, de noite e na chuva, perseguição, corrida, portal, garagem e opções abertos no computador, sem erro
+- Não testado em celular: FPS, memória e leitura das texturas 4K novas ficam para o Leonardo confirmar
+
+**Grau de evolução:** grande. Muda a imagem da cidade, a rua passa a reagir e a perseguição fica outra, com o mesmo custo de desenho no computador.
+
+**Pendente**
+- FPS no POCO, agora visível na tela
+- Motos ainda não passaram pela mesma conferência dos carros
+- Peças visuais, adesivos e teto pintado nos carros novos
+
 ## 0.10 — 28/12/2026 — aplicativo pequeno que baixa e atualiza o jogo sozinho
 
 **O que foi feito**

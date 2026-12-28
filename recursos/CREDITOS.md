@@ -313,3 +313,7 @@ Achados na biblioteca Objaverse (Sketchfab). **Todos foram modificados:** separa
 
 ### Capacete
 - [Elementza Bike Helmet](https://sketchfab.com/3d-models/02cc6c3b10d14048b06a518bb6870c40), de BasedOptimal, CC BY 4.0
+
+Versão 0.11
+- Calçadas e pátios em 4096: `cobblestone_03`, `concrete_pavement`, `hexagonal_concrete_paving`, `concrete_pavers_02`, `granite_tile_02`, `large_grey_tiles`, `concrete_floor_damaged_01` e `precast_stone_paving`; grão das paredes: `beige_wall_001`, `grey_plaster_02`, `concrete_wall_006` e `concrete_wall_008`. Poly Haven, CC0
+- Fotos dos prédios ampliadas com Real-ESRGAN (rede `realesr-general-x4v3`, Xintao Wang e colaboradores, licença BSD de 3 cláusulas). A rede foi usada só para preparar as imagens; não vai dentro do jogo

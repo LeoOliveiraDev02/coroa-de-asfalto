@@ -11,6 +11,7 @@ export const tentando = () => { if (HD.on) guarda('coroa-hd-tenta', HD.modo); },
 const pula = q => { let s = 0; const lim = HD.teste ? (window.hdLim?.(q) || 1024) : HD.modo === '4k' ? 8192 : 2048; while (Math.max(q.w, q.h) >> s > lim) s++; if (HD.modo === '2k' && !HD.teste && s === 0 && q.n > 4) s = 1; return s; };
 // devolve os níveis da imagem a partir do tamanho escolhido
 async function niveis(q, f) { const s = pula(q), L = []; try { if (HD.teste) return await HD.teste(f, q, s); const a = await fetch(RAIZ + f); if (!a.ok) throw new Error(f); const b = new Uint8Array(await a.arrayBuffer()); let o = 0; for (let i = 0; i < q.m; i++) { const w = Math.max(1, q.w >> i), h = Math.max(1, q.h >> i), n = Math.ceil(w / q.b) * Math.ceil(h / q.b) * 16; if (i >= s) L.push({ data: b.subarray(o, o + n), width: w, height: h }); o += n; } if (o !== b.length) throw new Error('tamanho ' + f); return L; } finally { HD.lidos++; } }
+HD.pula = pula; export const lerHD = (q, f) => niveis(q, f);
 // fila curta: poucos arquivos grandes por vez, para não encher a memória
 let vez = 0; const espera = []; const entra = async () => { if (vez >= 3) await new Promise(k => espera.push(k)); vez++; }, sai = () => { vez--; espera.shift()?.(); };
 export const temHD = k => HD.on && !!HD.lista?.[k];

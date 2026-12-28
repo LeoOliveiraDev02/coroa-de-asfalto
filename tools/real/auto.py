@@ -210,7 +210,9 @@ for i,t in cls.items():
             al_=np.asarray(img(m['tc'][0]).convert('RGBA').resize((1024,1024),Image.NEAREST))[...,3]; u_=U[I[k]].mean(1)*np.array(m['tc'][1])+np.array(m['tc'][2]); a_=al_[(u_[:,1]%1*1023).astype(int),(u_[:,0]%1*1023).astype(int)]; g_=(a_<200)&(a_>8)
             if g_.any(): vid('jan',*(R.get('fume') or (.42,.45,.44))); fin[k[g_]]='jan'; diz('vidro na textura',int(g_.sum()))
         continue
-    if t=='luzT' and (ic[il[k],2]>R['L']*.12).all(): t='luzF'
+    if t=='lente': fin[k]=vid('len',.93,.94,.95); continue
+    if t=='lenteV': fin[k]=vid('vV',.8,.08,.07,0,0,0,2); continue
+    if t=='luzT' and 'luzT' not in R.get('mat',{}) and (ic[il[k],2]>R['L']*.12).all(): t='luzF'
     if t=='luzT': fin[k]=liso('luzT%d'%i,*np.clip(m['cor']*[1,.35,.35],.01,.7),.15,0,0,2,1); continue
     if t=='luzF': fin[k]=liso('luzF%d'%i,.8,.82,.84,.18,.3,0,1,0); continue
     if t=='cromo': fin[k]=liso('cromo',.88,.89,.9,.07,1,0,0,0); continue
@@ -236,6 +238,9 @@ if R.get('marca',1) and not MO: k=mar[il]&~np.isin(fin,['jan','len','vV','vS'])&
 if R.get('marca',1) and not MO: k=((np.abs(ic[:,2])>R['L']*.38)&(np.abs(ic[:,0])<.07)&(ie[:,0]>.09)&(ie[:,0]<.36)&(np.abs(ie[:,0]-ie[:,1])<.05)&(ie[:,2]<.12)&(ic[:,1]>.38)&(ic[:,1]<1.35)&(em<0))[il]&(fin!='tinta')&(fin!='tex'); k|=(((ie.max(1)<.2)&(ie[:,1]<.11)&(ie[:,2]<.09)&(np.abs(ic[:,0])<.5)&(np.abs(ic[:,2])>R['L']*.36)&(ic[:,1]>.6)&(em<0))[il] if R.get('letras') else False); fin[k]='x'; diz('emblema: %d peças'%len(np.unique(il[k])))
 if R.get('caixaX'): # tira só os triângulos dentro de uma caixa (emblema soldado na grade)
     x0,x1,y0,y1,z0,z1=R['caixaX']; q=P[I]; k=((q>=[x0,y0,z0])&(q<=[x1,y1,z1])).all((1,2)); fin[k]='x'; diz('caixa tirada: %d triângulos'%k.sum())
+if os.environ.get('DBF'):
+    for j in np.where((np.abs(ic[:,0])>.25)&(np.abs(ic[:,2])>R['L']*.28)&(ic[:,1]>.35)&(ic[:,1]<1.25)&(ie.max(1)>.09)&(ie.max(1)<1.1)&(em<0))[0]: print('ILH',j,nt[j],np.round(ic[j],2),np.round(ie[j],2),set(fin[il==j].tolist()),MS[int(mt[il==j][0])]['n'][:24],'vo %.2f'%(vo[j]))
+    sys.exit()
 if os.environ.get('DBE')=='2':
     for j in np.where((np.abs(ic[:,0])<.4)&(ic[:,2]>R['L']*.3)&(ie[:,1]<.4)&(ie[:,0]<.6)&(ie[:,0]>.03)&(ic[:,1]>.6)&(ic[:,1]<1.4))[0]: print('ISL',j,nt[j],np.round(ic[j],2),np.round(ie[j],2),set(fin[il==j].tolist()),em[j])
     cc_=P[I].mean(1); k=(np.abs(cc_[:,0])<.16)&(cc_[:,1]>.95)&(cc_[:,1]<1.5)&(cc_[:,2]>R['L']*.38); print('ISL z',np.unique(np.round(cc_[k][:,2],2),return_counts=True)); np.save('/tmp/st.npy',P[I][k]); sys.exit()
@@ -244,6 +249,17 @@ if os.environ.get('DBE'):
     sys.exit()
 if R.get('letrasL') and not MO: k=((np.abs(ic[:,0])>R.get('W',1.8)*.36)&(ie[:,0]<.05)&(ie[:,1]>.012)&(ie[:,1]<.13)&(ie[:,2]<.13)&(ic[:,1]>.3)&(ic[:,1]<1.0)&(np.abs(ic[:,2])<R['L']*.42)&(em<0))[il]&(fin!='tex'); fin[k]='x'; diz('letras do lado: %d peças'%len(np.unique(il[k])))
 if R.get('some'): k=np.isin(il,np.where(np.any([(np.abs(ic[:,0])<.08)&(ic[:,2]>R['L']*.36)&(np.abs(ie[:,0]-q[0])<.015)&(np.abs(ie[:,1]-q[1])<.015) for q in R['some']],0))[0]); fin[k]='x'; diz('some: %d peças'%len(np.unique(il[k])))
+def classe(c):
+    return {'x':lambda:'x','tinta':lambda:'tinta','vesc':lambda:liso('vesc',.005,.0055,.006,.03,0,0,0,0),'cromo':lambda:liso('cromo',.88,.89,.9,.07,1,0,0,0),'plastico':lambda:liso('plastico',.016,.016,.0165,.62,0,.6,0,0),'len':lambda:vid('len',.93,.94,.95),'luzT':lambda:liso('luzTc',.55,.012,.01,.12,0,0,2,1),'luzF':lambda:liso('luzFc',.62,.64,.66,.12,.75,0,1,0)}[c]()
+nomT=np.array([m['n'] for m in MS],object)
+for c,rg,x0,x1,y0,y1,z0,z1 in R.get('caixaM',[]): # troca o material (ou tira) só dentro de uma caixa: [classe, material, x0,x1,y0,y1,z0,z1]
+    q=P[I]; k=((q>=[x0,y0,z0])&(q<=[x1,y1,z1])).all((1,2))&np.array([bool(re.search(rg,x)) for x in nomT])[mt]; fin[k]=classe(c); diz('caixa',c,int(k.sum()),'triângulos')
+if R.get('fundoF'): # lataria que aparece por trás da lente do farol: vira o refletor
+    from scipy.spatial import cKDTree
+    a_=np.where((fin=='tinta')&(P[I][:,:,2].min(1)>R['L']*.22))[0]; b_=np.where((fin=='len')&(P[I][:,:,2].min(1)>R['L']*.22))[0]; r_=np.random.default_rng(4); am_=r_.choice(b_,60000,p=ar[b_]/ar[b_].sum()); w_=r_.dirichlet([1,1,1],len(am_)); pt_=(P[I[am_]]*w_[:,:,None]).sum(1); ca_=P[I[a_]].mean(1); D_,j_=cKDTree(pt_[:,:2]).query(ca_[:,:2],distance_upper_bound=.004); ok_=np.isfinite(D_); dz_=np.zeros(len(a_)); dz_[ok_]=pt_[j_[ok_],2]-ca_[ok_,2]; ok_&=(dz_>-.012)&(dz_<R['fundoF']); fin[a_[ok_]]=classe('luzF'); diz('fundo do farol:',int(ok_.sum()),'triângulos')
+for rs,rk,d_ in R.get('duplo',[]): # duas chapas no mesmo lugar brigam na tela (faixas pretas): tira a de baixo
+    from scipy.spatial import cKDTree
+    a_=np.array([bool(re.search(rs,x)) for x in nomT])[mt]&(em[il]<0); b_=np.array([bool(re.search(rk,x)) for x in nomT])[mt]&(em[il]<0); r_=np.random.default_rng(3); kb=np.where(b_)[0]; am_=r_.choice(kb,400000,p=ar[kb]/ar[kb].sum()); w_=r_.dirichlet([1,1,1],len(am_)); pt_=(P[I[am_]]*w_[:,:,None]).sum(1); D_,j_=cKDTree(pt_).query(P[I[a_]].mean(1),distance_upper_bound=d_); ok_=np.isfinite(D_); ok_[ok_]=np.abs((gn[np.where(a_)[0][ok_]]*gn[am_[j_[ok_]]]).sum(1))>.7; fin[np.where(a_)[0][ok_]]='x'; diz('duplo:',int(ok_.sum()),'triângulos')
 # pneu claro ou sem material próprio vira borracha
 if not MO:
     for i,r in enumerate(rodas):

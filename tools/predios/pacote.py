@@ -1,5 +1,5 @@
 # pacote.py: junta os prédios num pacote do jogo (malha perto, quadro de longe, ASTC e webp)
-import json,os,sys,ctypes as C,numpy as np,cv2; sys.path.insert(0,'/home/claude/real/auto'); import mo, astc_encoder as A
+import json,os,sys,ctypes as C,numpy as np,cv2; sys.path.insert(0,'/home/claude/real/auto'); import mo, astc_encoder as A; from vidro import vidro
 D='/home/claude/pred/'; O='/home/claude/coroa/recursos/predios/'; os.makedirs(O,exist_ok=True); P=json.load(open(D+'pred.json')); L=C.CDLL(D+'orto.so'); p_=lambda a:a.ctypes.data_as(C.c_void_p); cx=A.ASTCContext(A.ASTCConfig(A.ASTCProfile.LDR_SRGB,8,8,1,60),threads=2); sw=A.ASTCSwizzle.from_str('RGBA')
 lin=(np.arange(256)/255.)**2.2
 def metade(a):
@@ -7,7 +7,7 @@ def metade(a):
 bl=[]; o=0; li=[]; so=[int(a) for a in sys.argv[1:] if a.isdigit()] # números: refaz só as fotos desses prédios
 for i,(u,r) in enumerate(P.items()):
     if so and i not in so: continue
-    q=json.load(open(D+f'saida/{u}.json')); z=np.load(D+f'saida/{u}.npz'); V,I=np.ascontiguousarray(z['pV']),z['pI']; im=cv2.cvtColor(cv2.imread(D+f'saida/{u}.png',-1),cv2.COLOR_BGRA2RGBA); im[...,3]=128+im[...,3]//2; im=np.ascontiguousarray(im); w,d,h=q['w'],q['d'],q['h']
+    q=json.load(open(D+f'saida/{u}.json')); z=np.load(D+f'saida/{u}.npz'); V,I=np.ascontiguousarray(z['pV']),z['pI']; im=cv2.cvtColor(cv2.imread(D+f'saida/{u}.png',-1),cv2.COLOR_BGRA2RGBA); im[...,3]=128+vidro(im[...,3],2)//2; im=np.ascontiguousarray(im); w,d,h=q['w'],q['d'],q['h']
     mn,mx=V[:,:3].min(0),V[:,:3].max(0); c=(mn+mx)/2; s=float((mx-mn).max()/2); W=np.zeros((len(V),8),'<i2'); W[:,:3]=np.round((V[:,:3]-c)/s*32767); W[:,3:6]=np.round(V[:,3:6]*32767); W[:,6:8]=np.round((V[:,6:8]*2-1)*32767); a=mo.encV(np.ascontiguousarray(W),len(W),16); b=mo.encI(np.ascontiguousarray(I),len(V)); li.append(dict(u=u,w=w,d=d,h=h,t=q['t'],n=[len(V),len(I),o,len(a),o+len(a),len(b)],c=[round(float(x),4) for x in(*c,s)])); bl+=[a,b]; o+=len(a)+len(b)
     # longe: quatro lados num quadro 512
     R=1024; lon=np.zeros((512,512,4),'u1')
