@@ -2,7 +2,7 @@
 # põe o APK completo na página de downloads do GitHub: envia.sh <apk completo> <etiqueta, ex.: v0.7>
 # o envio direto não passa daqui, então vai em pedaços por um ramo temporário (envio) e o GitHub Actions junta, confere a soma e cria o Release
 set -e
-AQUI=$(cd "$(dirname "$0")" && pwd); APK=$(realpath "$1"); T=$(mktemp -d); URL=$(git -C "$AQUI" remote get-url origin)
+AQUI=$(cd "$(dirname "$0")" && pwd); APK=$(realpath "$1"); T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; URL=$(git -C "$AQUI" remote get-url origin)
 cd "$T"; git init -q -b envio .; git remote add origin "$URL"; git config core.compression 0; git config push.negotiate false
 git config user.name Leonardo; git config user.email LeoOliveiraDev02@users.noreply.github.com
 mkdir -p .github/workflows partes; cp "$AQUI/juntar.yml" .github/workflows/; split -b 95000000 -d -a 2 "$APK" partes/p
