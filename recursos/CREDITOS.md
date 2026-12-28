@@ -23,6 +23,9 @@ Letras dos letreiros: Anton, Bebas Neue, Lobster, Archivo Black, Bangers, Titan 
 - Vários quadros por imagem (`src/mundos/temporal.js`): escrito para este jogo a partir das ideias do Snapdragon GSR 2 (Qualcomm, BSD de 3 cláusulas). Realce final: RCAS do FidelityFX FSR 1 (AMD, MIT)
 - Preparo das malhas: glTF Transform (MIT), meshoptimizer (MIT) e sharp (Apache 2.0)
 
+### Som (0.8)
+Gravações do Freesound, todas CC0: pneu, de audible-edge (71739) e johnnydekk (614627); batidas, de magnuswaker (592388), squareal (237375), Logicogonist (807438) e Feed_ (545692). Os motores são simulados por código deste jogo.
+
 ### Modelos de carros e motos
 Licença CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Achados na biblioteca Objaverse. **Foram modificados:** separados em partes, simplificados em três níveis, ajustados às medidas de cada modelo do jogo, com pintura, rodas e peças trocadas. Os autores não têm ligação com o jogo.
 - "Italian Group A '89 Hot Hatch - Low poly model", de Daniel Zhabotinsky, CC BY 4.0: https://sketchfab.com/3d-models/97b15b067111443ebe05840137b49c65

@@ -1,5 +1,6 @@
-COROA DE ASFALTO — ONDE PARAMOS (27/12/2026)
+COROA DE ASFALTO — ONDE PARAMOS (28/12/2026)
 
+Versão 0.8: simulador de motores em tempo real com ficha própria para cada carro e moto, sons reais de pneu e batida, eco nas paredes, modo foto e asfalto com marcas de uso.
 Versão 0.7: 42 carros e 15 motos modelados à mão (Objaverse, CC BY 4.0) no lugar da lataria por código, imagem que soma vários quadros, sol na rua, rali da Serra Branca com 3 etapas, técnicas de cinema em todos os mapas e ritmo firme de quadros. A 0.4 rodou liso no POCO F4 GT; as seguintes ainda sem retorno dele.
 
 Estilo: tinta preta, cobre e marfim; letras Saira; faixa xadrez de táxi; quadrinhos de poucos tons; luz dourada inspirada em jogos de 2005.
@@ -35,3 +36,6 @@ A chave de assinatura (android/chave.p12 e chave-senha.txt) nunca vai para o Git
 
 Carros e motos: tools/carros. bases.mjs e motos.mjs dizem que modelo serve a cada família; cd tools/carros && node prepara.mjs <pasta com glb/ e node_modules> refaz TODAS as bases (motos: motos.mjs). creditos.mjs refaz a lista de autores. Foto de estúdio: python3 tools/carros/estudio.py. Trocar ou somar modelo exige crédito em recursos/CREDITOS.md e creditos.json.
 Rali: src/mundos/neve.js; ferramentas em tools/rali.
+
+Som: src/jogo/motor-dsp.js é o simulador (sem importações, roda no AudioWorklet), motores-som.js faz a ficha de cada modelo e som-motor.js liga ao jogo. Ouvir um motor sem abrir o jogo: node tools/sons.mjs saida.wav <pedaço do id> [acelera|rev|sobe]. Volume alvo do jogo: perto de -16 LUFS.
+Modo foto: src/jogo/foto.js. No aplicativo a foto passa por App.foto (Jogo.java) e cai em Imagens/Coroa de Asfalto.

@@ -1,5 +1,30 @@
 # Versões
 
+## 0.8 — 28/12/2026 — Cada motor com seu ronco, sons reais, modo foto e asfalto com marcas de uso
+
+**O que foi feito**
+- Som dos motores: os 4 osciladores deram lugar a um simulador que roda em tempo real no celular (`src/jogo/motor-dsp.js`). Cada cilindro solta seu pulso no ângulo certo, passa por canos de comprimentos diferentes e volta da ponta do escapamento. São 24 tipos de explosão (1 a 16 cilindros, em linha, V, boxer, W, rotativos de 2 e 4, dois tempos, V8 de virabrequim plano e cruzado, V2 de 45 e 90 graus) mais os elétricos
+- Ficha de som própria para os 2.506 carros e motos (`motores-som.js`). Turbo com assobio e espirro, compressor, diesel, câmbio de corrida, estouro no escape e motor de partida. Peças compradas mudam o som: escapamento, turbo, válvula de espirro, comando, compressor, filtro, módulo
+- Timbre comparado com gravações livres de motores de verdade (F1 V8, Ferrari 360, V8 americano, boxer, dois tempos, Harley) por curva de graves, médios e agudos
+- Os quatro veículos mais perto também têm motor próprio, com distância, lado e efeito de passagem (`som-motor.js`)
+- O som bate nas paredes: raios medem os prédios dos dois lados e o túnel. A ideia é a que os criadores do Forza Horizon 5 contaram em entrevistas
+- Pneu e batida: gravações reais, CC0, no lugar de ruído
+- Garagem, concessionária e motos: botão Ligar o motor. Na largada, acelerar gira o motor
+- Modo foto na pausa: câmera livre, zoom, altura e inclinação. A foto vai para a galeria
+- Asfalto da cidade: trilhas polidas de pneu, óleo no meio da faixa, emendas de piche, riscos de freada e folhas na sarjeta. Verniz dos carros reflete mais
+
+**Antes x Depois**
+- Timbres de motor: 1 ronco com 4 osciladores, mudando pelo número de cilindros -> 24 ordens de explosão e uma ficha por modelo
+- Carros com motor audível ao mesmo tempo: 1 -> 5
+- Pneu e batida: ruído gerado -> 6 gravações reais (0,3 MB)
+- Custo do simulador: cada motor usa cerca de 2% de um núcleo no servidor de testes. No celular ainda não foi medido
+
+**Grau de evolução:** grande no som, pequeno no visual.
+
+**Materiais avaliados:** PDF de skills, 11 vídeos e 8 repositórios. Aproveitado: ideias de som, modo foto, medição de volume da skill audio-design. Já estava no jogo: meshoptimizer, agrupamento de desenhos, níveis de detalhe, texturas comprimidas. Só serve para outro motor: Unreal, Terrain3D, Voxel Tools, Material Maker, Godot, Unity.
+
+**Pendente:** ouvir no celular e acertar volumes; medir FPS; pilotos das motos.
+
 ## 0.7 — 27/12/2026 — Carros e motos modelados à mão, rali na neve e imagem mais nítida
 
 **O que foi feito**
