@@ -16,7 +16,7 @@ export const TOM = `const vec3 PA[16]=vec3[](${v3(PAL.A)}),PB[8]=vec3[](${v3(PAL
     vec3 tom(int s,float d){ float a=hk(d),b=hk(d+3.1),c=hk(d+7.7); return s==1?PA[int(a*15.99)]:s==2?PB[int(b*7.99)]:s==3?PC[int(c*7.99)]:s==4?PD[int(hk(d+11.3)*7.99)]:s==5?PE[int(hk(d+13.9)*7.99)]:s==6?PF[int(hk(d+17.1)*3.99)]:s==7?PG[int(hk(d+19.3)*7.99)]:vec3(.5); }
     vec3 vidT(float d){ float h=hk(d*1.3+23.); return h<.34?vec3(.62,.84,1.12):h<.56?vec3(.66,1.,.90):h<.74?vec3(1.08,.86,.62):h<.88?vec3(.95):vec3(.42,.50,.62); }`; // vidro azul, verde, bronze, prata ou fumê
 export function matKit(noite, nivel) { const hd = temHD('kit_d') && temHD('kit_n'), de = temHD('dentro'), T = nivel > 1 ? 1024 : 512, pil = k => texPilha('kit' + k + T, Array.from({ length: 25 }, (_, i) => `kit/${k}${String(i).padStart(2, '0')}.webp`), T, T, { cor: k === 'd', an: nivel ? 8 : 4 }), tP = tex('pred/letreiros.webp', { cor: true, an: 8, rep: false }); tP.flipY = false;
-  const fotos = matKit.fotos = { ...(hd ? { tKa: { value: pilhaHD('kit_d', { faixa: [0, 13] }) }, tKb: { value: pilhaHD('kit_d', { faixa: [13, 25] }) }, tKn: { value: pilhaHD('kit_n', { an: 4 }) } } : { tKa: { value: pil('d') }, tKn: { value: pil('n') } }) }; const m = new THREE.MeshStandardMaterial({ roughness: .85, metalness: 0, side: THREE.DoubleSide }); m.defines = { ...(hd ? { KHD: 1 } : {}), ...(de ? { SALAF: 1 } : {}), ...(nivel > 0 ? { RELEVO: 1 } : {}) };
+  const fotos = matKit.fotos = { ...(hd ? { tKa: { value: pilhaHD('kit_d', { faixa: [0, 13] }) }, tKb: { value: pilhaHD('kit_d', { faixa: [13, 25] }) }, tKn: { value: pilhaHD('kit_n', { an: 4 }) } } : { tKa: { value: pil('d') }, tKn: { value: pil('n') } }) }; const m = new THREE.MeshStandardMaterial({ roughness: .85, metalness: 0 }); m.defines = { ...(hd ? { KHD: 1 } : {}), ...(de ? { SALAF: 1 } : {}), ...(nivel > 0 ? { RELEVO: 1 } : {}) };
   return vestir(m, { chave: 'kit', extra: { uNoite: noite, uFoto: matKit.foto ??= { value: 0 }, tPl: { value: tP }, ...fotos, ...(de ? { tDe: { value: pilhaHD('dentro', { an: 1 }) } } : {}) },
     vert: 'attribute vec2 dado; attribute vec4 mt; flat varying vec2 vDd; flat varying vec2 vMt; flat varying vec3 vNl; varying float vAo; varying vec3 vMe,vEu,vEv; varying vec2 vU2;', vertBeg: 'vDd=dado; vMt=mt.xy; vAo=mt.z/255.; vNl=normal; vU2=uv; { float ex=length(instanceMatrix[0].xyz),ey=length(instanceMatrix[1].xyz),ez=length(instanceMatrix[2].xyz); vMe=position*vec3(ex,ey,ez); vEu=instanceMatrix[0].xyz/ex; vEv=instanceMatrix[2].xyz/ez; }',
     cab: `precision highp sampler2DArray; uniform sampler2DArray tKa,tKn; uniform sampler2D tPl; uniform float uNoite,uFoto; flat varying vec2 vDd; flat varying vec2 vMt; flat varying vec3 vNl; varying float vAo; varying vec3 vMe,vEu,vEv; varying vec2 vU2; vec3 gEm=vec3(0.),gG=vec3(0.),gT,gB; float gR=.85,gMe=0.,gV=0.,gVi=0.;
@@ -31,23 +31,23 @@ export function matKit(noite, nivel) { const hd = temHD('kit_d') && temHD('kit_n
     #else
     vec3 sala(vec2 p,vec3 d,vec3 B,float ly,float rt,float D){ vec3 o=vec3(p,0.),i=1./(d+vec3(1e-5)),t=max(-o*i,(B-o)*i); float T=min(t.x,min(t.y,t.z)); vec3 v=(o+d*T)/B; float h=hk(ly*3.7),g=hk(ly*7.1); vec3 pa=mix(vec3(.62,.50,.38),vec3(.55,.58,.56),h); vec3 q=T==t.y?(d.y>0.?vec3(.82):vec3(.26,.18,.12)):pa*mix(1.,.8,T==t.x?1.:0.); float u=T==t.x?v.z:v.x; if(T!=t.y){ q=mix(q,vec3(.20,.13,.09)*(.6+g),step(abs(u-.3-.4*g),.18)*step(v.y,.34+.2*h)); q=mix(q,vec3(h,g,.4)*.6,step(abs(u-.75),.10)*step(abs(v.y-.58),.12)); } return q*(1.15-.55*v.z)*(.55+.45*v.y); }
     #endif`,
-    cor: `int m=int(vMt.x+.5),sl=int(vMt.y+.5); float sd=vDd.y,dC=distance(gW,cameraPosition); vec3 an=abs(vNl); bool cx=an.x>an.z,cy=an.y>.7; vec3 dx=dFdx(vMe),dy=dFdy(vMe); vec3 c=vec3(.5); vec2 ux=dFdx(vU2),uy=dFdy(vU2); gT=cx&&!cy?vEv:vEu; gB=cy?-vEv:vec3(0.,1.,0.);
-    if(m<25){ float es=ESC[m]; vec2 of=vec2(hk(sd+float(m)),hk(sd*1.7+float(m)))*step(.5,abs(float(m)-13.)),u=(cy?vMe.xz:cx?vec2(vMe.z,-vMe.y):vec2(vMe.x,-vMe.y))/es+of,gx=(cy?dx.xz:cx?vec2(dx.z,-dx.y):vec2(dx.x,-dx.y))/es,gy=(cy?dy.xz:cx?vec2(dy.z,-dy.y):vec2(dy.x,-dy.y))/es;
+    cor: `int m=int(vMt.x+.5),sl=int(vMt.y+.5); float sd=vDd.y,dC=distance(gW,cameraPosition); vec3 an=abs(vNl); bool cx=an.x>an.z,cy=an.y>.7; vec3 c=vec3(.5); gT=cx&&!cy?vEv:vEu; gB=cy?-vEv:vec3(0.,1.,0.);
+    if(m<25){ float es=ESC[m]; vec2 of=vec2(hk(sd+float(m)),hk(sd*1.7+float(m)))*step(.5,abs(float(m)-13.)),u=(cy?vMe.xz:cx?vec2(vMe.z,-vMe.y):vec2(vMe.x,-vMe.y))/es+of;
       #ifdef KHD
-      c=m<13?textureGrad(tKa,vec3(u,float(m)),gx,gy).rgb:textureGrad(tKb,vec3(u,float(m-13)),gx,gy).rgb;
+      c=m<13?texture(tKa,vec3(u,float(m))).rgb:texture(tKb,vec3(u,float(m-13))).rgb;
       #else
-      c=textureGrad(tKa,vec3(u,float(m)),gx,gy).rgb;
+      c=texture(tKa,vec3(u,float(m))).rgb;
       #endif
       if(((NEU>>m)&1)==1){ gTm=tom(sl,sd); gSl=sl; c*=2.05*gTm; } float md=smoothstep(70.,25.,dC);
       #ifdef RELEVO
-      if(md>.01){ vec3 n=textureGrad(tKn,vec3(u,float(m)),gx,gy).xyz; gR=mix(.82,n.z,md); gG=vec3((n.xy*2.-1.)*md*(m==20||m==21?1.3:1.),1.); }
+      if(md>.01){ vec3 n=texture(tKn,vec3(u,float(m))).xyz; gR=mix(.82,n.z,md); gG=vec3((n.xy*2.-1.)*md*(m==20||m==21?1.3:1.),1.); }
       #endif
       vec2 w=cx?vMe.zy:vMe.xy; float r1=nr(w*.021+sd),r2=nr2(w*vec2(.19,.013)+sd),ve=cy?0.:1.; c*=mix(1.,(.80+.38*r1)*(1.-.30*smoothstep(.52,.86,r2)*(.35+.65*r1)),ve); c*=mix(1.,.62+.38*smoothstep(-.1,1.3,vMe.y+(r1-.5)*1.2),ve); if(cy) c*=.75+.5*nr(vMe.xz*.03); }
     else if(m<35){ vec3 vd=gW-cameraPosition; float D=length(vd); vd/=D; vec3 N=normalize(gN); if(dot(N,vd)>0.) N=-N; float lado=dot(cross(vec3(0.,1.,0.),N),gT)>0.?1.:-1.; vec3 dl=vec3(dot(vd,gT)*lado,vd.y,max(-dot(vd,N),.03)); float id=float(sl),h=hk(id*1.37+sd*3.1),h2=hk(id*2.11+sd*1.9+5.),nv=max(-dot(vd,N),0.),tr=1.-.92*pow(1.-nv,4.); gV=1.; gR=.045; c=vec3(.012);
       if(m==32){ vec3 s; float ac=step(.50,h2),v=vU2.y; if(D<160.) s=sala(vU2*vec2(3.6,2.9),dl,vec3(3.6,2.9,4.6),30.+floor(h*17.99),h2,D); else s=vec3(.34,.29,.23)*(.6+.6*h); float co=step(.62,h),ro=step(.45,h2)*step(h,.62); vec3 cc=mix(vec3(.80,.74,.62),mix(vec3(.62,.66,.68),vec3(.66,.44,.34),step(.86,h)),step(.74,h)); float pr=.72+.18*sin(vU2.x*58.+h*20.)+.08*sin(vU2.x*131.); s=mix(s,cc*pr*.62,co*step(abs(vU2.x-.5),mix(.5,.0,0.))*step(.16+.3*h2,abs(vU2.x-.5)*2.)); s=mix(s,cc*.60,ro*step(.88-.42*hk(h*77.),v)); gEm=s*tr*mix(.30,.012+1.05*ac,uNoite)*mix(vec3(1.),mix(vec3(1.,.74,.46),vec3(.86,.93,1.),step(.75,h)),uNoite); gVi=1.; }
       else if(m==33){ bool ab=sl>127; float ux1=vU2.x>1.01?floor(vU2.x):0.; vec2 uq=vec2(vU2.x-ux1,vU2.y); h=hk(id*1.37+sd*3.1+ux1*7.); float ly=float(((ab?sl-128:sl)+int(ux1)*7)%30); vec3 s=D<170.?sala(uq*vec2(6.,3.4),dl,vec3(6.,3.4,7.),ly,h,D):vec3(.45,.38,.28); gEm=s*(ab?1.:tr)*mix(.50,1.15,uNoite); if(ab){ gR=1.; gV=0.; c=vec3(.0); } gVi=ab?0.:1.; }
       else { if(sl==6){ c=vec3(.020,.024,.028); gR=.10; } else if(sl==7){ c=vec3(.050,.085,.078); gR=.05; } else { vec3 s=D<120.?sala(vU2*vec2(3.2,3.3),dl,vec3(3.2,3.3,6.),24.+floor(h*23.99),h2,D):vec3(.30,.29,.27); float ac=step(.58,hk(floor(vMe.y/3.8)*7.3+floor(h*3.)+sd)); gEm=s*tr*mix(.10,.02+.62*ac,uNoite)*mix(vec3(.72,.86,.92),vec3(1.,.93,.80),uNoite); c=vec3(.010,.014,.017); } gVi=1.; } }
-    else if(m==35){ vec2 q=vec2((float(sl%3)+clamp(vU2.x,.004,.996))/3.,(float(sl/3)+1.-clamp(vU2.y,.03,.97))/20.); c=textureGrad(tPl,q,ux*vec2(.3333,-.05),uy*vec2(.3333,-.05)).rgb; c*=.86; gR=.32; gEm=c*uNoite*.95; }
+    else if(m==35){ vec2 q=vec2((float(sl%3)+clamp(vU2.x,.004,.996))/3.,(float(sl/3)+1.-clamp(vU2.y,.03,.97))/20.); c=texture2D(tPl,q).rgb; c*=.86; gR=.32; gEm=c*uNoite*.95; }
     else if(m==36){ c=vec3(.022,.022,.024); gR=.42; } else if(m==37){ c=vec3(.42,.43,.44); gR=.36; gMe=.7; } else if(m==38){ gTm=tom(sl,sd); gSl=sl; c=gTm*.92; gR=.40; } else if(m==39){ c=vec3(.56,.55,.51)*(.85+.3*nr(vMe.xy*.4)); gR=.5; }
     else if(m==40){ vec3 a=tom(4,sd); float li=step(.5,fract(vU2.x*2.2)); c=mix(a,mix(a,vec3(.82,.80,.74),step(.4,hk(sd+2.2))),li)*(.86+.2*nr(vMe.xz*.3)); gR=.9; } else if(m==41){ c=vec3(.014); gR=.8; if(sl==1){ vec2 q=vU2-.5; float r=length(q),a=atan(q.y,q.x); c=mix(vec3(.30),vec3(.03),smoothstep(.47,.45,r)); c=mix(c,vec3(.16),step(r,.44)*step(.55,fract(a*.796+r*1.2))); c=mix(c,vec3(.32),step(abs(fract(r*11.)-.5),.12)*step(r,.46)); } } else { c=vec3(.6); gEm=vec3(1.,.82,.55)*uNoite*3.; }
     c*=mix(1.,.74,uMolhado*(1.-gV)); diffuseColor.rgb=c;`,
@@ -62,12 +62,12 @@ export function matBase(noite) { const hd = !!matKit.fotos.tKb, m = new THREE.Me
   #ifdef KHD
   uniform sampler2DArray tKb;
   #endif
-  vec3 fk(int m,vec2 u,vec2 a,vec2 b){
+  vec3 fk(int m,vec2 u){
   #ifdef KHD
-  return m<13?textureGrad(tKa,vec3(u,float(m)),a,b).rgb:textureGrad(tKb,vec3(u,float(m-13)),a,b).rgb;
+  return m<13?texture(tKa,vec3(u,float(m))).rgb:texture(tKb,vec3(u,float(m-13))).rgb;
   #else
-  return textureGrad(tKa,vec3(u,float(m)),a,b).rgb;
+  return texture(tKa,vec3(u,float(m))).rgb;
   #endif
   }`,
-  cor: `vec3 an=abs(vNl); bool cx=an.x>.7,cy=an.y>.7; float h=fract(vS*37.7),es=2.,y=vD.y-vP.y; int m=cy?14:h<.26?17:h<.48?5:h<.70?6:h<.86?14:8; es=m==17?3.:m==5?2.6:m==6?1.8:m==8?1.4:2.2; vec3 dx=dFdx(vP),dy=dFdy(vP); vec2 u=(cy?vP.xz:cx?vec2(vP.z,-vP.y):vec2(vP.x,-vP.y))/es,a=(cy?dx.xz:cx?vec2(dx.z,-dx.y):vec2(dx.x,-dx.y))/es,b=(cy?dy.xz:cx?vec2(dy.z,-dy.y):vec2(dy.x,-dy.y))/es; vec3 c=fk(m,u,a,b); float dC=distance(gW,cameraPosition),md=smoothstep(60.,20.,dC); gT=cx?vEv:vEu; gB=cy?-vEv:vec3(0.,1.,0.); if(md>.01){ vec3 n=textureGrad(tKn,vec3(u,float(m)),a,b).xyz; gG=vec3((n.xy*2.-1.)*md,1.); gR=mix(.88,n.z,md); } vec2 w=cx?vP.zy:vP.xy; float r1=nr((cy?vP.xz:w)*.03+vS*9.),r2=nr2(w*vec2(.22,.02)+vS*5.); if(cy) c*=(.62+.55*r1); else { c*=(.72+.45*r1)*(1.-.42*smoothstep(.45,.85,r2)); if(y<.14){ c=vec3(.33,.32,.30)*(.7+.5*r1); gG=vec3(0.); } else c*=mix(.62,1.,smoothstep(.14,.34,y)); } c*=mix(1.,.72,uMolhado); diffuseColor.rgb=c;`,
+  cor: `vec3 an=abs(vNl); bool cx=an.x>.7,cy=an.y>.7; float h=fract(vS*37.7),es=2.,y=vD.y-vP.y; int m=cy?14:h<.26?17:h<.48?5:h<.70?6:h<.86?14:8; es=m==17?3.:m==5?2.6:m==6?1.8:m==8?1.4:2.2; vec2 u=(cy?vP.xz:cx?vec2(vP.z,-vP.y):vec2(vP.x,-vP.y))/es; vec3 c=fk(m,u); float dC=distance(gW,cameraPosition),md=smoothstep(60.,20.,dC); gT=cx?vEv:vEu; gB=cy?-vEv:vec3(0.,1.,0.); if(md>.01){ vec3 n=texture(tKn,vec3(u,float(m))).xyz; gG=vec3((n.xy*2.-1.)*md,1.); gR=mix(.88,n.z,md); } vec2 w=cx?vP.zy:vP.xy; float r1=nr((cy?vP.xz:w)*.03+vS*9.),r2=nr2(w*vec2(.22,.02)+vS*5.); if(cy) c*=(.62+.55*r1); else { c*=(.72+.45*r1)*(1.-.42*smoothstep(.45,.85,r2)); if(y<.14){ c=vec3(.33,.32,.30)*(.7+.5*r1); gG=vec3(0.); } else c*=mix(.62,1.,smoothstep(.14,.34,y)); } c*=mix(1.,.72,uMolhado); diffuseColor.rgb=c;`,
   rug: 'roughnessFactor=mix(gR,min(gR,.4),uMolhado*.7);', normal: 'if(gG.z>.5) normal=normalize((viewMatrix*vec4(normalize(normalize(gN)+(gT*gG.x+gB*gG.y)),0.)).xyz);', luz: 'reflectedLight.directDiffuse+=diffuseColor.rgb*vec3(1.,.66,.36)*uNoite*.42; reflectedLight.indirectDiffuse*=mix(1.,.55,uNoite); reflectedLight.indirectSpecular*=.45;' }); }
