@@ -1,0 +1,4 @@
+plugins { id 'java' }
+repositories { maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }; maven { url 'https://dl.google.com/dl/android/maven2' } }
+dependencies { testImplementation 'org.robolectric:robolectric:4.14.1'; testImplementation 'junit:junit:4.13.2'; testImplementation files(fileTree('..').matching{include 'android-all*.jar'}); testImplementation files('../obra/cls'); testImplementation fileTree('libs') }
+test { maxHeapSize='3g'; testLogging { events 'passed','failed','standardOut'; exceptionFormat 'full'; showStandardStreams=true }; systemProperty 'robolectric.dependency.repo.url','https://maven-central.storage-download.googleapis.com/maven2/'; for (k in ['javax.net.ssl.trustStore','javax.net.ssl.trustStoreType','https.proxyHost','https.proxyPort']) if (System.getProperty(k)) systemProperty k, System.getProperty(k) }

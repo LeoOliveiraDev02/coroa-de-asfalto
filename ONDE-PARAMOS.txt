@@ -1,7 +1,8 @@
 COROA DE ASFALTO — ONDE PARAMOS (28/12/2026)
 
+Versão 0.10 (28/12/2026): o APK virou um aplicativo de 0,3 MB que baixa o jogo em pacotes e se atualiza sozinho; aproveita o APK 0.9 que já estiver no celular. Falta o Leonardo confirmar no celular.
 Versão 0.9 (28/12/2026): 300 carros e 60 motos em nível de foto (198 e 23 carrocerias próprias), 37 prédios, 33 pessoas, motoristas e pilotos, polícia com viaturas reais, 10 climas. No mesmo link de sempre. Falta o Leonardo medir no celular.
-Limite que continua valendo: cada arquivo no GitHub precisa ter menos de 2 GB. O APK está em 1,90 GB; para crescer mais é preciso baixar parte dentro do jogo.
+Não há mais limite de 2 GB: cada pacote tem até 95 MB e pode haver quantos forem precisos. Limites agora: espaço e memória do celular.
 Versão 0.8: simulador de motores em tempo real com ficha própria para cada carro e moto, sons reais de pneu e batida, eco nas paredes, modo foto e asfalto com marcas de uso.
 Versão 0.7: 42 carros e 15 motos modelados à mão (Objaverse, CC BY 4.0) no lugar da lataria por código, imagem que soma vários quadros, sol na rua, rali da Serra Branca com 3 etapas, técnicas de cinema em todos os mapas e ritmo firme de quadros. A 0.4 rodou liso no POCO F4 GT; as seguintes ainda sem retorno dele.
 
@@ -23,18 +24,26 @@ Próximos passos sugeridos:
 
 Testes: python3 tools/joga.py saida.jpg 4 roteiro.js (celular) ou com 1280 720 pc no fim.
 Física: node tools/medir_fisica.mjs    Quadrinhos: python3 tools/quadros.py
-APK: python3 android/monta.py <pasta das ferramentas> <saida.apk>. A cada versão, subir VC e VN no monta.py.
+APK: python3 android/monta.py <pasta das ferramentas> <saida.apk>. Subir VC e VN no monta.py só quando o aplicativo (pasta android/) mudar.
+COMO LANÇAR UMA VERSÃO (o jogador recebe dentro do jogo, sem APK novo):
+  1. HD=<pasta do pacote HD> python3 android/monta.py <ferramentas> x --www
+  2. python3 tools/pacotes/pacotes.py <ferramentas>/obra/www <pasta vazia> 0.X 11 "frase curta para o jogador"   (11 = menor versão do aplicativo que serve)
+  3. tools/envio/publica.sh dados <pasta>  e esperar o Actions terminar
+  4. commit e push do pacotes/lista.txt no main. É ESSE push que libera a atualização; nunca antes do passo 3
+  Só se a pasta android/ mudou: montar o APK e tools/envio/publica.sh app <apk> v0.X <nota.md>
+Nunca apagar o release "dados" nem o v0.9 (o plano da primeira lista usou o APK dele). A lista é assinada com android/chave.p12: sem a chave não há atualização.
+Testes do baixador: tools/pacotes/teste/Prova.java (JVM) e android/teste (gradle com Robolectric, copiar para <ferramentas>/teste).
 A chave de assinatura (android/chave.p12 e chave-senha.txt) fica fora do git. Sem ela, o Android não aceita atualizar por cima e a carreira do aplicativo se perde.
 Página do jogo: python3 tools/pagina.py <saida> monta a cópia leve (limites da página: 256 MB, 512 arquivos, 64 MB por envio). Depois enviar só o que mudou.
-Conferir o APK: python3 tools/joga_apk.py jogo.apk saida.jpg 4 roteiro.js
+Conferir o jogo como o aplicativo entrega: python3 tools/joga_apk.py <pasta baixada pela Prova.java> saida.jpg 4 roteiro.js
 Texturas da cidade: python3 tools/fachadas2.py, lojas.py e calcada.py <pasta com ph/> <saida>; fotos de origem em recursos/CREDITOS.md.
 
 Árvores: tools/arvores (gera.html + roda.py criam as malhas com EZ-Tree, assa.py empacota em src/jogo/arvores.js, foto.py fotografa os cartões de longe).
 
-Pacote HD (não vai no git, é grande): python3 tools/hd/baixa.py baixa as fotos livres; python3 tools/hd/hd.py <tx-fonte> <saida> codifica (cerca de 1 hora com 2 núcleos). Entrega: APK leve (python3 android/monta.py sem HD=) + 4 zips feitos por python3 tools/hd/divide.py <saida> <pasta>; o jogador instala os zips em "Pacote HD". HD=<saida> na montagem embute tudo num APK só (passa do limite de envio de 500 MB). Testar com o pacote: HD=<saida> python3 tools/joga.py ...
+Pacote HD (não vai no git, é grande): python3 tools/hd/baixa.py baixa as fotos livres; python3 tools/hd/hd.py <tx-fonte> <saida> codifica (cerca de 1 hora com 2 núcleos). Entra no jogo pelo HD= do monta.py.
 
 Repositório: https://github.com/LeoOliveiraDev02/coroa-de-asfalto (público, ramo main). Leonardo prefere baixar UM arquivo só.
-Entrega de cada versão: montar o APK completo com HD=<pasta do pacote> python3 android/monta.py ... e rodar tools/envio/envia.sh <apk> v0.X. Link que não muda: https://github.com/LeoOliveiraDev02/coroa-de-asfalto/releases/latest/download/coroa-de-asfalto-completo.apk
+Link que não muda: https://github.com/LeoOliveiraDev02/coroa-de-asfalto/releases/latest/download/coroa-de-asfalto-completo.apk
 A chave de assinatura (android/chave.p12 e chave-senha.txt) nunca vai para o GitHub; está só no zip que Leonardo guardou.
 
 Carros e motos: tools/carros. bases.mjs e motos.mjs dizem que modelo serve a cada família; cd tools/carros && node prepara.mjs <pasta com glb/ e node_modules> refaz TODAS as bases (motos: motos.mjs). creditos.mjs refaz a lista de autores. Foto de estúdio: python3 tools/carros/estudio.py. Trocar ou somar modelo exige crédito em recursos/CREDITOS.md e creditos.json.

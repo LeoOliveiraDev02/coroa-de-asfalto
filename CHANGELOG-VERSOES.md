@@ -1,5 +1,35 @@
 # Versões
 
+## 0.10 — 28/12/2026 — aplicativo pequeno que baixa e atualiza o jogo sozinho
+
+**O que foi feito**
+- O jogo foi separado do aplicativo. O APK leva só a tela de download; os 2.967 arquivos do jogo ficam em 22 pacotes no GitHub, cada um com menos de 95 MB, e o total deixa de ter o limite de 2 GB (`Pacotes.java`, `tools/pacotes/pacotes.py`)
+- Tela de download no estilo do jogo, com porcentagem, velocidade, tempo que falta e pausa. Avisa quando a internet é a do plano do celular e quando falta espaço (`android/app/baixar.html`)
+- Quem já tem o APK 0.9 no celular pode apontar para ele: o aplicativo copia de lá o que serve e baixa só o resto
+- O download continua de onde parou depois de queda de internet, pausa ou aplicativo fechado, e segue com a tela apagada (`Baixa.java`)
+- Cada arquivo é conferido pelo resumo sha256. A lista de arquivos é assinada com a mesma chave do APK, então o aplicativo recusa arquivo trocado por outra pessoa
+- Atualização: ao abrir, o jogo pergunta ao GitHub se há versão nova e mostra "Atualizar o jogo" no título, com o tamanho. A versão antiga continua jogável até a nova estar inteira
+- Opções novas: Procurar atualização e Conferir arquivos
+- Saiu o antigo Pacote HD em 4 zips e o envio do APK em pedaços (`tools/envio/publica.sh` no lugar)
+
+**Antes x Depois**
+- APK: 1,90 GB -> 0,3 MB. Arquivos do jogo: 1,89 GB, baixados uma vez
+- Atualização pequena de código: baixar 1,90 GB de novo -> baixar só os arquivos que mudaram (nesta versão, 0,1 MB para quem aproveita o APK 0.9)
+- Limite de tamanho do jogo: 2 GB -> sem limite no GitHub; vale o espaço do celular
+
+**Testes**
+- Servidor que corta a conexão, troca bytes, some com pacote ou ignora pedido parcial: tudo recuperado ou avisado (`tools/pacotes/teste/Prova.java`)
+- Download completo dos pacotes publicados no GitHub, com pausa no meio, e cópia a partir do APK 0.9 de verdade: todos os arquivos conferem
+- Aplicativo em Android 8, 12 e 14 simulados (`android/teste`). Jogo aberto a partir dos arquivos baixados, sem nada faltando
+- Não testado em celular de verdade
+
+**Grau de evolução:** médio. Nada muda na imagem, mas o jogo ganha espaço para crescer e atualizações pequenas.
+
+**Pendente**
+- Texturas e modelos mais pesados, agora que cabem
+- Peças visuais, adesivos e teto pintado nos carros novos
+- Medição de desempenho no POCO
+
 ## 0.9 — 28/12/2026 — 300 carros e 60 motos em nível de foto, cidade, pessoas, polícia e clima novos
 
 **O que foi feito**

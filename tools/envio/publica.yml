@@ -1,0 +1,32 @@
+name: Publicar
+on:
+  push:
+    branches: [envio]
+    paths: [pronto.txt]
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - name: Pacotes de dados
+        run: |
+          mkdir -p pac
+          if [ -f plano.json ]; then curl -fsSL -o base.apk "$(cat base.txt)"; python3 monta_plano.py base.apk plano.json pac; rm base.apk; fi
+          if ls partes/*.bin >/dev/null 2>&1; then mv partes/*.bin pac/; fi
+          if [ -f somas.txt ]; then (cd pac && sha256sum -c ../somas.txt); fi
+          if ls pac/*.bin >/dev/null 2>&1; then
+            gh release view dados >/dev/null 2>&1 || gh release create dados --target main --prerelease --title "Arquivos do jogo" --notes "Pacotes que o aplicativo baixa sozinho. Não precisa baixar nada daqui: use o aplicativo em Releases."
+            gh release upload dados pac/*.bin --clobber
+          fi
+      - name: Aplicativo
+        run: |
+          if [ -f app/coroa-de-asfalto-completo.apk ]; then
+            V=$(cat app/versao.txt)
+            gh release create "$V" app/coroa-de-asfalto-completo.apk --target main --latest --title "Coroa de Asfalto $V" --notes-file app/nota.md || gh release upload "$V" app/coroa-de-asfalto-completo.apk --clobber
+          fi

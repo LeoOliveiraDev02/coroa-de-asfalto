@@ -4,7 +4,7 @@ Jogo de corrida com história, em cidade aberta, que roda no navegador (celular 
 
 ## Baixar
 
-**[coroa-de-asfalto-completo.apk](https://github.com/LeoOliveiraDev02/coroa-de-asfalto/releases/latest/download/coroa-de-asfalto-completo.apk)** (Android, 1,90 GB, já com o pacote HD). Instale por cima da versão antiga para manter o progresso.
+**[coroa-de-asfalto-completo.apk](https://github.com/LeoOliveiraDev02/coroa-de-asfalto/releases/latest/download/coroa-de-asfalto-completo.apk)** (Android 8 ou mais novo, 0,3 MB). Instale por cima da versão antiga para manter o progresso. Na primeira vez o aplicativo baixa os arquivos do jogo, 1,9 GB; quem ainda tem o APK 0.9 no celular pode usar o que está dentro dele. Depois roda sem internet e cada atualização baixa só o que mudou.
 
 ## Rodar
 
@@ -17,7 +17,7 @@ Abra `http://localhost:8080`. O jogo busca o Three.js 0.180 no jsDelivr e as fon
 
 ## Aplicativo Android
 
-`python3 android/monta.py <pasta das ferramentas> <saida.apk>` monta o APK com tudo dentro (Android 8 ou mais novo). As ferramentas, todas livres, estão listadas no começo do script.
+`python3 android/monta.py <pasta das ferramentas> <saida.apk>` monta o APK, e `tools/pacotes/pacotes.py` divide os arquivos do jogo em pacotes. As ferramentas, todas livres, estão listadas no começo do script.
 
 ## Menu mod
 

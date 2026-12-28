@@ -3,9 +3,13 @@ package br.leonardo.coroadeasfalto;
 import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
 import android.media.AudioManager;
+import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -22,22 +26,21 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import java.io.BufferedInputStream;
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.util.ArrayList;
+import java.security.PublicKey;
+import java.security.cert.CertificateFactory;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipInputStream;
 
-/** Abre o jogo guardado dentro do aplicativo, em tela cheia e sem internet. */
+/** Abre o jogo em tela cheia. O aplicativo é pequeno: os arquivos do jogo são baixados uma vez e depois ele roda sem internet. */
 public class Jogo extends Activity {
   // endereço reservado pelo Android para arquivos do próprio aplicativo; nunca sai do aparelho
   static final String CASA = "appassets.androidplatform.net";
@@ -46,9 +49,8 @@ public class Jogo extends Activity {
     String[][] t = {{"html", "text/html"}, {"js", "text/javascript"}, {"mjs", "text/javascript"}, {"css", "text/css"}, {"json", "application/json"}, {"webp", "image/webp"}, {"png", "image/png"}, {"jpg", "image/jpeg"}, {"svg", "image/svg+xml"}, {"woff2", "font/woff2"}, {"glb", "model/gltf-binary"}};
     for (String[] q : t) TIPOS.put(q[0], q[1]);
   }
-  static final int PEDE_HD = 7;
+  static final int PEDE_APK = 7;
   WebView tela;
-  volatile boolean copiandoHD;
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
@@ -61,6 +63,7 @@ public class Jogo extends Activity {
     setVolumeControlStream(AudioManager.STREAM_MUSIC);
     ritmo();
     abrir();
+    procura();
   }
 
   /** Pede à tela 60 trocas por segundo, na mesma resolução: quadro sempre com a mesma duração e menos calor. */
@@ -104,7 +107,7 @@ public class Jogo extends Activity {
     });
     setContentView(tela);
     cheia();
-    tela.loadUrl("https://" + CASA + "/index.html");
+    tela.loadUrl("https://" + CASA + (pacotes(this).completa() ? "/index.html" : "/app/baixar.html"));
   }
 
   WebResourceResponse arquivo(WebResourceRequest r) {
@@ -112,67 +115,86 @@ public class Jogo extends Activity {
     if (CASA.equals(r.getUrl().getHost()) && c != null && !c.contains("..")) {
       try {
         String t = TIPOS.get(c.substring(c.lastIndexOf('.') + 1));
-        if (c.startsWith("/hd/")) {
-          File f = new File(pastaHD(), c.substring(4));
-          if (nomeHD(f.getName()) && f.isFile()) return new WebResourceResponse(t == null ? "application/octet-stream" : t, t == null ? null : "utf-8", new FileInputStream(f));
-        }
         boolean texto = t != null && (t.startsWith("text/") || t.endsWith("json"));
-        return new WebResourceResponse(t == null ? "application/octet-stream" : t, texto ? "utf-8" : null, getAssets().open("www" + c));
+        InputStream e;
+        if (c.startsWith("/app/")) e = getAssets().open(c.substring(1)); // tela de download, dentro do aplicativo
+        else {
+          File f = pacotes(this).abre(c.substring(1));
+          if (f == null) throw new FileNotFoundException(c);
+          e = new FileInputStream(f);
+        }
+        Map<String, String> h = new HashMap<>();
+        h.put("Cache-Control", "no-store"); // depois de uma atualização, nada da versão antiga
+        return new WebResourceResponse(t == null ? "application/octet-stream" : t, texto ? "utf-8" : null, 200, "OK", h, e);
       } catch (IOException e) { /* arquivo ausente: cai no 404 abaixo */ }
     }
     return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", new HashMap<String, String>(), new ByteArrayInputStream(new byte[0]));
   }
 
-  // pacote HD: fica fora da cópia de segurança do Android, que é só para a carreira
-  File pastaHD() { return new File(getNoBackupFilesDir(), "hd"); }
-  static boolean nomeHD(String n) { return n.matches("[A-Za-z0-9_]{1,80}\\.(bin|json)"); }
+  // ---------- arquivos do jogo ----------
+
+  static final String REPO = "LeoOliveiraDev02/coroa-de-asfalto";
+  static volatile Pacotes pac;
+
+  /** Um só para o aplicativo inteiro: o download segue mesmo se a tela for refeita. Fica fora da cópia de segurança do Android, que é só para a carreira. */
+  static synchronized Pacotes pacotes(Context c) {
+    if (pac == null) {
+      pac = new Pacotes(new File(c.getNoBackupFilesDir(), "dados"), chave(c), "https://raw.githubusercontent.com/" + REPO + "/main/pacotes/lista.txt", "https://cdn.jsdelivr.net/gh/" + REPO + "@main/pacotes/lista.txt");
+      try (InputStream e = c.getAssets().open("app/lista.txt")) {
+        ByteArrayOutputStream o = new ByteArrayOutputStream();
+        byte[] b = new byte[1 << 15];
+        for (int k; (k = e.read(b)) > 0; ) o.write(b, 0, k);
+        pac.semente(o.toByteArray());
+      } catch (IOException x) { /* a lista vem da internet */ }
+      File velho = new File(c.getNoBackupFilesDir(), "hd"); // pacote HD solto das versões 0.6 a 0.8
+      File[] l = velho.listFiles();
+      if (l != null) { for (File f : l) f.delete(); velho.delete(); }
+    }
+    return pac;
+  }
+
+  /** A lista precisa vir assinada com a mesma chave deste aplicativo. */
+  @SuppressWarnings("deprecation")
+  static PublicKey chave(Context c) {
+    try {
+      Signature[] s = Build.VERSION.SDK_INT >= 28
+        ? c.getPackageManager().getPackageInfo(c.getPackageName(), PackageManager.GET_SIGNING_CERTIFICATES).signingInfo.getApkContentsSigners()
+        : c.getPackageManager().getPackageInfo(c.getPackageName(), PackageManager.GET_SIGNATURES).signatures;
+      return CertificateFactory.getInstance("X.509").generateCertificate(new ByteArrayInputStream(s[0].toByteArray())).getPublicKey();
+    } catch (Exception e) { return null; }
+  }
+
+  int versaoApp() { try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { return 0; } }
+
+  boolean noChip() {
+    try { ConnectivityManager m = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE); return m != null && m.isActiveNetworkMetered(); } catch (Exception e) { return false; }
+  }
+
+  void vai(final String pagina) { runOnUiThread(() -> { if (tela != null) tela.loadUrl("https://" + CASA + pagina); }); }
+
+  // pergunta ao GitHub sem atrasar a abertura; o título mostra o aviso quando a resposta chega
+  void procura() {
+    new Thread(() -> {
+      try { if (pacotes(this).procura()) runOnUiThread(() -> { if (tela != null) tela.evaluateJavascript("window.temNovo&&temNovo()", null); }); } catch (Exception e) { /* sem internet: joga com o que tem */ }
+    }, "procura").start();
+  }
+
+  void trabalha(Pacotes.Fonte f) {
+    if (!pacotes(this).comeca(f)) return;
+    runOnUiThread(() -> {
+      try {
+        Intent i = new Intent(this, Baixa.class);
+        if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i);
+      } catch (Exception e) { /* sem o aviso fixo, baixa do mesmo jeito enquanto o jogo estiver aberto */ }
+      if (tela != null) tela.evaluateJavascript("window.olha&&olha()", null);
+    });
+  }
 
   @Override protected void onActivityResult(int q, int r, Intent d) {
     super.onActivityResult(q, r, d);
-    if (q != PEDE_HD || r != RESULT_OK || d == null || copiandoHD) return;
-    final List<Uri> l = new ArrayList<>();
-    ClipData c = d.getClipData();
-    if (c != null) for (int i = 0; i < c.getItemCount(); i++) l.add(c.getItemAt(i).getUri());
-    else if (d.getData() != null) l.add(d.getData());
-    copiandoHD = true;
-    new Thread(() -> { copiarHD(l); copiandoHD = false; }, "hd").start();
-  }
-
-  // abre cada parte escolhida e guarda só arquivos do pacote; cada um entra com o nome final apenas depois de completo
-  void copiarHD(List<Uri> l) {
-    File p = pastaHD();
-    p.mkdirs();
-    long feito = 0, aviso = 0;
-    int bons = 0;
-    String erro = "";
-    byte[] b = new byte[1 << 20];
-    for (int i = 0; i < l.size(); i++) {
-      try (InputStream e = getContentResolver().openInputStream(l.get(i)); ZipInputStream z = new ZipInputStream(new BufferedInputStream(e, 1 << 20))) {
-        ZipEntry n;
-        int dentro = 0;
-        while ((n = z.getNextEntry()) != null) {
-          String s = n.getName();
-          if (n.isDirectory() || !nomeHD(s)) continue;
-          File t = new File(p, s + ".parte"), f = new File(p, s);
-          try (OutputStream o = new FileOutputStream(t)) {
-            for (int k; (k = z.read(b)) > 0; ) {
-              o.write(b, 0, k);
-              feito += k;
-              if (feito - aviso > 8L << 20) { aviso = feito; dizer(i + 1, l.size(), feito, ""); }
-            }
-          } catch (IOException x) { t.delete(); throw x; }
-          if (!t.renameTo(f)) { f.delete(); if (!t.renameTo(f)) throw new IOException("guardar"); }
-          dentro++;
-        }
-        if (dentro == 0) erro = "nenhuma textura em um dos arquivos"; else bons++;
-      } catch (Exception x) { erro = getNoBackupFilesDir().getUsableSpace() < 50L << 20 ? "faltou espaço no celular" : "um dos arquivos está incompleto"; }
-    }
-    dizer(-bons, l.size(), feito, erro);
-  }
-
-  void dizer(int parte, int total, long feito, String erro) {
-    final String s = "window.hdParte&&hdParte(" + parte + "," + total + "," + (feito >> 20) + ",'" + erro + "')";
-    runOnUiThread(() -> { if (tela != null) tela.evaluateJavascript(s, null); });
+    if (q != PEDE_APK || r != RESULT_OK || d == null || d.getData() == null) return;
+    final Uri u = d.getData();
+    trabalha(() -> { InputStream e = getApplicationContext().getContentResolver().openInputStream(u); if (e == null) throw new IOException("abrir"); return e; });
   }
 
   @SuppressWarnings("deprecation")
@@ -198,11 +220,25 @@ public class Jogo extends Activity {
   }
 
   class Ponte {
-    @JavascriptInterface public String hdArquivos() { String[] l = pastaHD().list(); StringBuilder s = new StringBuilder(); if (l != null) for (String n : l) if (nomeHD(n)) s.append(n).append('\n'); return s.toString(); }
-    @JavascriptInterface public void hdEscolher() {
-      runOnUiThread(() -> { if (copiandoHD) return; try { startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true), PEDE_HD); } catch (Exception e) { dizer(0, 0, 0, "este celular não abriu a lista de arquivos"); } });
+    /** Situação dos arquivos do jogo, em JSON. */
+    @JavascriptInterface public String dados() { return pacotes(Jogo.this).estado(versaoApp(), noChip()); }
+    @JavascriptInterface public void baixar() {
+      if (Build.VERSION.SDK_INT >= 33) runOnUiThread(() -> { try { requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1); } catch (Exception e) { /* só o aviso fixo depende disso */ } });
+      trabalha(null);
     }
-    @JavascriptInterface public void hdApagar() { File[] l = pastaHD().listFiles(); if (l != null) for (File f : l) f.delete(); }
+    @JavascriptInterface public void pausar() { pacotes(Jogo.this).pausa(); }
+    @JavascriptInterface public void conferir() { pacotes(Jogo.this).confere(); }
+    /** Aproveita um APK completo que já está no celular. */
+    @JavascriptInterface public void usarArquivo() {
+      runOnUiThread(() -> { try { startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), PEDE_APK); } catch (Exception e) { tela.evaluateJavascript("window.semLista&&semLista()", null); } });
+    }
+    /** -1 sem internet, 0 nada novo, 1 tem versão nova. */
+    @JavascriptInterface public int procurar() { try { return pacotes(Jogo.this).procura() ? 1 : 0; } catch (Exception e) { return -1; } }
+    @JavascriptInterface public void telaDados() { vai("/app/baixar.html"); }
+    @JavascriptInterface public void jogar() { if (pacotes(Jogo.this).completa()) vai("/index.html"); }
+    @JavascriptInterface public void pegarApp() {
+      runOnUiThread(() -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/" + REPO + "/releases/latest/download/coroa-de-asfalto-completo.apk"))); } catch (Exception e) { /* sem navegador */ } });
+    }
     @JavascriptInterface public void copiar(final String t) {
       runOnUiThread(() -> { ClipboardManager c = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE); if (c != null) c.setPrimaryClip(ClipData.newPlainText("Carreira", t)); });
     }

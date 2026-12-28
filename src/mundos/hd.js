@@ -1,12 +1,11 @@
 // hd.js: pacote de texturas em alta (só no aplicativo). Lê ASTC pronto para a placa; se algo falhar, o jogo segue com as texturas leves.
 import * as THREE from 'three';
 const RAIZ = new URL('../../hd/', import.meta.url).href, FMT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format, 8: THREE.RGBA_ASTC_8x8_Format };
-export const HD = { on: false, existe: false, modo: '0', lista: null, lidos: 0, total: 0, falhas: 0, teste: null, abertos: 0, r: null, partes: [0, 0, 0, 0] };
+export const HD = { on: false, existe: false, modo: '0', lista: null, lidos: 0, total: 0, falhas: 0, teste: null, abertos: 0, r: null };
 const guarda = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* sem memória no navegador */ } }, le = k => { try { return localStorage.getItem(k); } catch { return null; } };
 // modo: '4k', '2k' ou '0'. Se a última tentativa derrubou o jogo, desce um degrau sozinho
-export async function abreHD(r, pedido) { HD.r = r; try { const q = await fetch(RAIZ + 'lista.json'); if (!q.ok) return HD; HD.lista = await q.json(); } catch { return HD; } // no aplicativo o pacote pode ter chegado pela metade: usa só o que está inteiro
-  if (window.App) HD.dentro = await fetch('hd/embutido.json').then(q => q.ok, () => false); // APK completo: o pacote já vem dentro
-  if (window.App?.hdArquivos && !HD.dentro) { const tem = new Set(window.App.hdArquivos().split('\n')); if (tem.size > 1) { const P = [0, 1, 2, 3].map(() => 1); for (const [k, v] of Object.entries(HD.lista)) if (!v.f.every(f => tem.has(f))) { P[(v.p || 1) - 1] = 0; delete HD.lista[k]; } HD.partes = P; if (!Object.keys(HD.lista).length) { HD.lista = null; return HD; } } } else HD.partes = [1, 1, 1, 1];  HD.teste = window.hdTeste || null; HD.existe = !!(r.extensions.has('WEBGL_compressed_texture_astc') || HD.teste); if (!HD.existe) return HD;
+export async function abreHD(r, pedido) { HD.r = r; try { const q = await fetch(RAIZ + 'lista.json'); if (!q.ok) return HD; HD.lista = await q.json(); } catch { return HD; }
+  HD.teste = window.hdTeste || null; HD.existe = !!(r.extensions.has('WEBGL_compressed_texture_astc') || HD.teste); if (!HD.existe) return HD;
   const mem = navigator.deviceMemory || 4; let m = pedido === 'auto' || pedido == null ? (mem >= 8 ? '4k' : mem >= 6 ? '2k' : '0') : String(pedido); const caiu = le('coroa-hd-tenta'); let teto = le('coroa-hd-teto'); if (caiu) { teto = caiu === '4k' ? '2k' : '0'; guarda('coroa-hd-teto', teto); guarda('coroa-hd-tenta', null); HD.caiu = caiu; } if (teto === '0' || (teto === '2k' && m === '4k')) m = teto; HD.modo = m; HD.on = m !== '0'; return HD; }
 export const tentando = () => { if (HD.on) guarda('coroa-hd-tenta', HD.modo); }, deuCerto = () => guarda('coroa-hd-tenta', null), liberaTeto = () => { guarda('coroa-hd-teto', null); guarda('coroa-hd-tenta', null); };
 const pula = q => { let s = 0; const lim = HD.teste ? (window.hdLim?.(q) || 1024) : HD.modo === '4k' ? 8192 : 2048; while (Math.max(q.w, q.h) >> s > lim) s++; if (HD.modo === '2k' && !HD.teste && s === 0 && q.n > 4) s = 1; return s; };

@@ -2,11 +2,17 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="br.leonardo.coroadeasfalto">
   <uses-feature android:glEsVersion="0x00030000" android:required="true" />
   <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
-  <!-- Alguns WebView só entregam os arquivos internos com esta permissão. O aplicativo responde tudo sozinho e não acessa nenhum site. -->
+  <!-- Internet só para baixar os arquivos e as atualizações do jogo no GitHub do Leonardo. Depois de baixado, roda sem internet. -->
   <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.WAKE_LOCK" />
   <application android:label="Coroa de Asfalto" android:icon="@mipmap/icone" android:theme="@style/Jogo" android:appCategory="game" android:isGame="true" android:allowBackup="true" android:hardwareAccelerated="true" android:largeHeap="true" android:usesCleartextTraffic="false">
     <activity android:name=".Jogo" android:exported="true" android:launchMode="singleTask" android:screenOrientation="sensorLandscape" android:resizeableActivity="true" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|layoutDirection|locale">
       <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
     </activity>
+    <service android:name=".Baixa" android:exported="false" android:foregroundServiceType="dataSync" />
   </application>
 </manifest>
