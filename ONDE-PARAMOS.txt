@@ -46,6 +46,7 @@ Modo foto: src/jogo/foto.js. No aplicativo a foto passa por App.foto (Jogo.java)
 Linha automática de veículos (0.9), tudo em tools/real:
 - auto.py <id>: transforma um modelo livre em carro ou moto do jogo (recursos/real/<id>). Ajustes por modelo em carros.json (tomba, apaga, letrasL, caixaX, guia...). lote.sh roda vários; ve.py fotografa; folha.sh monta folhas para conferir.
 - nomes.txt e motos.txt são o catálogo; gera_lista.py escreve src/dados/reais.js. Depois: marcas.py (cobre logotipos), mede_lugar.py + lugares.py (onde senta o motorista), guiao.py (manoplas das motos), trafego.py + trafego.json (versão leve para a rua) e tools/creditos.py.
+- Emblemas em relevo: tira.py com tira.json (rodar depois de auto.py e marcas.py). porta.py fecha a porta do fd8d342b. Janelas dos prédios: tools/predios/janelas.py antes de pacote.py.
 - Pessoas: tools/gente (conv.py, gente.py, capacete.py). Prédios: tools/predios. Objetos de rua: tools/rua/rua.py. Céus: tools/ceu/ceu.py. Pacote HD enxuto: tools/hd/enxuga.py.
 - Um trabalho pesado por vez (flock /tmp/pesado.lock): a máquina tem 8 GB de memória.
 

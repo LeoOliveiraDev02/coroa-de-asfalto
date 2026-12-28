@@ -14,6 +14,10 @@
 - Conserto: na contagem 3, 2, 1 da corrida de rua o carro andava para trás. Agora fica parado
 - Conserto: poste preto que flutuava em algumas ruas (era a pinça de freio dos carros do trânsito fora do lugar)
 - Conserto: um quadro a cada quatro pesava bem mais que os outros, por causa do reflexo do ambiente. O reflexo não desenha mais as peças miúdas da rua (`mundo.js`)
+- Vistoria de frente e traseira nas 198 carrocerias: mais de 20 ainda tinham emblema ou letreiro de marca de verdade, principalmente atrás. Todos os encontrados saíram da malha ou da foto (`tools/real/tira.py`, `tira.json`, `marcas.py`)
+- Conserto: um cupê estava com a porta do carona aberta e fora do centro (`tools/real/porta.py`), e outro carro tinha um pedaço solto a 39 metros de altura
+- Trânsito refeito: de perto cada carro usa a própria malha da garagem; de longe, um casco fechado feito por volume. Antes, vários tinham manchas pretas na lataria e chapas faltando ao longe (`tools/real/trafego.py`)
+- Janelas de 16 prédios: a sala iluminada agora cai dentro do vidro. Antes aparecia em manchas (`tools/predios/janelas.py`)
 - Os modelos da primeira geração saíram também dos arquivos do jogo, 37 MB (`recursos/carros`)
 - Página: cada veículo vai num arquivo só, com o nível de detalhe leve, para caber no limite de 256 MB. A versão completa é o APK (`tools/pagina.py`)
 
