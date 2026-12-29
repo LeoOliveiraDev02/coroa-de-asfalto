@@ -1,5 +1,23 @@
 # Versões
 
+## Pausa — 29/12/2026 — projeto parado, documentação completa e créditos corrigidos
+
+**O que foi feito**
+- Projeto em pausa por tempo indeterminado, a pedido do Leonardo. Na volta, o alvo é o PC (`ONDE-PARAMOS.txt`)
+- Dossiê em PDF, com 88 páginas, feito a partir do código e de fotos do jogo rodando (`tools/documento`)
+- Créditos: entraram os 12 objetos de rua (CC BY), que faltavam, e saíram os 37 prédios que não estão mais no jogo (`recursos/carros/creditos.json`, `CREDITOS.md`, `tools/creditos.py`)
+- README com os números atuais
+
+**Antes x Depois**
+- Documentação: README, diário e notas -> também um dossiê com 24 capítulos e 3 apêndices
+- Créditos de modelos: 261, com 37 sobrando e 12 faltando -> 236
+- Jogo publicado: igual. A correção dos créditos entra na próxima versão
+
+**Grau de evolução:** nenhum no jogo; médio na documentação.
+
+**Pendente**
+- Testar a 0.14 no PC do Leonardo; pacote de texturas BC7 para o PC; pedestre que estoura em branco no farol
+
 ## 0.14 — 28/12/2026 — cidade nova em 4K, câmera de dentro de verdade, câmera alta e modo Extremo
 
 **Pedido do Leonardo (POCO F4 GT, 51 FPS com 100% de nitidez na 0.13):** câmera alta como a do print, câmera de dentro com o vidro preto, e gráfico de Xbox Series X e Forza Horizon, com até 2 GB de atualização.

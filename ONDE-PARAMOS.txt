@@ -1,5 +1,9 @@
 COROA DE ASFALTO — ONDE PARAMOS (28/12/2026)
 
+PROJETO EM PAUSA desde 28/12/2026, por tempo indeterminado, a pedido do Leonardo. O alvo passou a ser o PC: ele acha que o celular é o limite.
+NA VOLTA, NESTA ORDEM: 1) o Leonardo abre a 0.14 no PC dele (zip do Windows) e manda print do contador em Leve, Equilibrado, Máximo e Extremo, com a placa de vídeo e a memória do PC; 2) decidir pelo contador; 3) se a placa sobrar, fazer o pacote em alta em BC7, porque placa de computador não lê ASTC e o Windows hoje usa as texturas leves.
+DOCUMENTO: existe um dossiê em PDF (88 páginas) entregue ao Leonardo; os programas que o montam estão em tools/documento (fotos.py fotografa o jogo por roteiro, monta.py gera o PDF).
+Defeito visto ao fotografar: à noite, pedestre bem na frente do farol estoura em branco. Créditos dos 12 objetos de rua estavam faltando na lista; corrigido aqui, entra no jogo na próxima versão publicada.
 Versão 0.14 (28/12/2026): cidade nova com 47 prédios por peças e parede em foto 4K, salas de verdade nas vitrines, sombra na avenida inteira, câmera de dentro com cabine e volante, câmera alta, modo Extremo a 30 quadros. Falta o Leonardo medir no POCO.
 PRÉDIOS (tools/kit): kit.py + tipos.py fazem as malhas (python3 tools/kit/kit.py <saida>), pacote.py calcula a sombra e grava recursos/kit, foto.py longe tira as fotos de longe, foto.py saida.jpg '{"ks":[0,1]}' mostra. Mudou um prédio: rodar os quatro e tools/hd/v14.py <tx-fonte> <hd> longe. Paredes: tools/kit/materiais.py. A pasta HD atual é hd14. src/jogo/kit3d.js desenha tudo com um material só.
 CABINE: src/dados/cabines.js tem o volante e o olho de cada carro com painel bom (tools/real/volante.py mede, dentro.py fotografa todos por dentro).

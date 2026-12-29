@@ -272,6 +272,20 @@ Achados na biblioteca Objaverse (Sketchfab). **Todos foram modificados:** separa
 - [Public Bus Transportation Vehicle City Transit](https://sketchfab.com/3d-models/4ef3179268ee4de8bf12e9f4905bbde9), de N Skeba, CC BY 4.0
 - [Bus PAZ](https://sketchfab.com/3d-models/e36f7c642f344eaa849db4c0312ef7e2), de slavashatrovoy, CC BY 4.0
 
+### Objetos de rua
+- [Trash can](https://sketchfab.com/3d-models/576e6bcadb764bb5ad91bf48d93a95a5), de Holydust, CC BY 4.0
+- [trash can](https://sketchfab.com/3d-models/33dbd28d8f894f1091e7a4112ee20e3b), de Gleg3002, CC BY 4.0
+- [Trash bags](https://sketchfab.com/3d-models/cd134204748b4e28a9e3494638cc595f), de Bohdan Lvov, CC BY 4.0
+- [Park Bench](https://sketchfab.com/3d-models/2ee2bc87756d4bf0932d83ab860ddb8f), de RBG_illustrations, CC BY 4.0
+- [Fire hydrant](https://sketchfab.com/3d-models/1d74e6c3d0a1417fa0b45ee8baf032ae), de Spellkaze, CC BY 4.0
+- [Bus Stop](https://sketchfab.com/3d-models/367bdb5ca8c745978410c6e3ffd9b910), de bloooob, CC BY 4.0
+- [Electrical box - FREE](https://sketchfab.com/3d-models/383a234d6d80421fbe67080048cbbc70), de Mathieu Godard, CC BY 4.0
+- [Traffic cone (Game ready)](https://sketchfab.com/3d-models/8cdac192abd044988c314eeb6377a3a0), de PT34, CC BY 4.0
+- [CC0 - Bicycle Stand 4](https://sketchfab.com/3d-models/597656d383f94bca8fa098905a126ee1), de plaggy, CC BY 4.0
+- [Bmx Bike](https://sketchfab.com/3d-models/9d2902a4d3ec4921b3bc9c4eeeb7c13d), de slimecent, CC BY 4.0
+- [Simple 90's Kiosk](https://sketchfab.com/3d-models/a04e69a838054f7cb39a635943ab9b0d), de Vagabondare, CC BY 4.0
+- [Bench](https://sketchfab.com/3d-models/07fb4d364c0c4555a14c86e915542378), de Spark, CC BY 4.0
+
 ### Prédios
 Desde a versão 0.14 os prédios são modelos próprios, montados por peças em `tools/kit`. As fotos das paredes são livres (CC0):
 - Poly Haven: painted_plaster_wall, white_plaster_02, white_rough_plaster, blue_plaster_weathered, concrete_wall_008, concrete_wall_009, concrete_layers_02, concrete_slab_wall, red_brick, brick_wall_11, whitewashed_brick, exterior_wall_cladding_02, rounded_square_tiled_wall, stone_tile_wall, rectangular_facade_tiles, large_sandstone_blocks_01, painted_metal_shutter, box_profile_metal_sheet, wood_plank_wall, clay_roof_tiles_02, bitumen
