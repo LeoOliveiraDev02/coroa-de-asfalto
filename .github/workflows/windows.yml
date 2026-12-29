@@ -1,0 +1,45 @@
+name: Windows
+on:
+  push:
+    branches: [janela]
+    paths: [pronto.txt]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUTF8: '1'
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1, path: c }
+      - uses: actions/checkout@v4
+        with: { ref: janela, fetch-depth: 1, path: j }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Junta o jogo
+        run: |
+          cd c && npm install --no-audit --no-fund --ignore-scripts && cd ..
+          mkdir -p kit/f1 kit/f2 && cd kit && npm pack @fontsource/saira@6.0.0 @fontsource/saira-extra-condensed@6.0.0
+          tar xzf fontsource-saira-6.0.0.tgz -C f1; tar xzf fontsource-saira-extra-condensed-6.0.0.tgz -C f2; cd ..
+          python c/android/monta.py kit x --leve
+          mkdir app && cp c/windows/{main.js,prova.js,package.json,icone.png} app/ && mv kit/obra/www app/www
+          npx --yes @electron/packager@18 app "Coroa de Asfalto" --platform=win32 --arch=x64 --electron-version=$(cat j/electron.txt) --icon=c/windows/icone.ico --out=saida --no-asar
+          mv "saida/Coroa de Asfalto-win32-x64" "saida/Coroa de Asfalto"; cd "saida/Coroa de Asfalto"; cp ../../c/windows/LEIA-ME.txt .; find locales -type f ! -name 'pt-BR.pak' ! -name 'en-US.pak' -delete; du -sm . | cut -f1 > ../../tamanho.txt; ls
+      - name: Abre no Windows e confere
+        run: |
+          cd "saida/Coroa de Asfalto"; (timeout 1500 "./Coroa de Asfalto.exe" --prova; echo "saiu $?") || true
+          mkdir -p ../../prova; mv prova* ../../prova/ || true; cp ../../tamanho.txt ../../prova/; cat ../../prova/prova.json; ls "$APPDATA" "$LOCALAPPDATA" | grep -i coroa && echo "SOBROU PASTA FORA" || echo "nada fora da pasta do jogo"; rm -rf dados
+      - uses: actions/upload-artifact@v4
+        with: { name: prova, path: prova }
+      - name: Guarda a prova no ramo
+        run: |
+          cd j; cp -r ../prova .; git config user.name Leonardo; git config user.email LeoOliveiraDev02@users.noreply.github.com; git add prova; git commit -qm "Prova do Windows"; git push -q origin HEAD:janela
+      - name: Publica
+        run: |
+          test -s prova/prova-2.png
+          cd saida; 7z a -tzip -mx1 -mcu=on ../coroa-de-asfalto-windows.zip "Coroa de Asfalto" > /dev/null; cd ..; ls -l *.zip
+          if [ "$(cat j/publica.txt)" = sim ]; then cd c; gh release view windows >/dev/null 2>&1 || gh release create windows --target main --latest=false --title "Coroa de Asfalto para Windows" --notes-file ../j/nota.md; gh release edit windows --latest=false --notes-file ../j/nota.md; gh release upload windows ../coroa-de-asfalto-windows.zip --clobber; fi
