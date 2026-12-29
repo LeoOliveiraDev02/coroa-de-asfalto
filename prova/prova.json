@@ -1,0 +1,103 @@
+{
+ "placa": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "titulo": {
+  "total": 276,
+  "partes": [
+   [
+    "Browser",
+    54
+   ],
+   [
+    "GPU",
+    140
+   ],
+   [
+    "Utility",
+    11
+   ],
+   [
+    "Tab",
+    71
+   ]
+  ]
+ },
+ "nivel0": {
+  "mem": {
+   "total": 1974,
+   "partes": [
+    [
+     "Browser",
+     50
+    ],
+    [
+     "GPU",
+     1298
+    ],
+    [
+     "Utility",
+     12
+    ],
+    [
+     "Tab",
+     604
+    ],
+    [
+     "Utility",
+     10
+    ]
+   ]
+  },
+  "jogo": {
+   "estado": "cidade",
+   "res": 0.75,
+   "cpu": 51.166666666662785,
+   "gpu": 290.98390865943145,
+   "heap": 403,
+   "tris": 415701,
+   "desenhos": 160,
+   "texturas": 78,
+   "geos": 216,
+   "km": 3
+  }
+ },
+ "nivel2": {
+  "mem": {
+   "total": 4035,
+   "partes": [
+    [
+     "Browser",
+     64
+    ],
+    [
+     "GPU",
+     2615
+    ],
+    [
+     "Utility",
+     12
+    ],
+    [
+     "Tab",
+     1334
+    ],
+    [
+     "Utility",
+     10
+    ]
+   ]
+  },
+  "jogo": {
+   "estado": "cidade",
+   "res": 0.75,
+   "cpu": 154.34333333332324,
+   "gpu": 358.8491424983265,
+   "heap": 1159,
+   "tris": 1098843,
+   "desenhos": 354,
+   "texturas": 102,
+   "geos": 450,
+   "km": 2
+  }
+ },
+ "erros": []
+}
