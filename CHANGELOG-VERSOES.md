@@ -21,7 +21,8 @@
 
 **Testes**
 - Menus e mapa no PC, no celular em pé e deitado; rota guiada à noite, pausa, corrida de táxi nas duas fases, entrada e saída de loja, corrida (a rota se desliga), teclado e controle simulado. Nenhum erro no console
-- FPS: não medido. O computador de teste não tem placa de vídeo
+- Windows: montada, aberta e testada no Leve e no Máximo em Windows de verdade, sem erro. A máquina não tem placa de vídeo: 7 e 4 FPS lá não dizem nada sobre um PC com placa
+- FPS em PC com placa e no POCO: não medido
 
 **Grau de evolução:** grande na navegação; pequeno na imagem; nenhum em desempenho.
 
