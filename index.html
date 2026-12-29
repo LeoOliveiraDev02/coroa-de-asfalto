@@ -8,11 +8,13 @@
 </head><body>
 <canvas id="tela"></canvas>
 <div id="titulo" class="cheio" hidden><div class="marca"><p>o Reino da Corrida</p><h1>Coroa<br>de Asfalto</h1><i class="xad"></i></div><div class="menu" id="tmenu"></div></div>
-<div id="hub" hidden><header id="topo"></header><section id="painel"><div id="pcab"><button id="pvolta" data-a="volta" aria-label="Voltar">‹</button><h2 id="ptit"></h2><span id="pext"></span></div><i class="xad"></i><div id="pcorpo"></div><div id="ppe"></div></section></div>
+<div id="hub" hidden><header id="topo"></header><section id="painel"><nav id="secoes" aria-label="Seções"></nav><div id="pmeio"><div id="pcab"><button id="pvolta" data-a="volta" aria-label="Voltar">‹</button><h2 id="ptit"></h2><span id="pext"></span></div><i class="xad"></i><div id="pcorpo"></div><div id="ppe"></div></div></section></div>
+<div id="gps" class="cheio" hidden role="dialog" aria-label="Mapa da cidade"></div>
+<div id="dicas" aria-hidden="true"></div>
 <div id="hfps" aria-hidden="true" hidden><b>…</b> FPS <small></small></div>
 <div id="hud" hidden>
-  <div id="hesq"><canvas id="mapa" width="300" height="300"></canvas><div id="hrua"></div></div>
-  <div id="hcen"><div id="hestr" hidden></div><div id="hmsg" role="status"></div><div id="hseta" hidden><svg viewBox="0 0 40 40" width="38"><path d="M20 3 34 33 20 26 6 33Z" fill="currentColor"/></svg><b></b></div></div>
+  <div id="hesq"><button id="bmapa" data-a="mapa" aria-label="Abrir o mapa da cidade"><canvas id="mapa" width="300" height="300"></canvas></button><div id="hrua"></div></div>
+  <div id="hcen"><div id="hestr" hidden></div><div id="hmsg" role="status"></div><div id="hseta" hidden><svg viewBox="0 0 40 40" width="38"><path d="M20 3 34 33 20 26 6 33Z" fill="currentColor"/></svg><b></b></div><div id="hrota" hidden></div></div>
   <div id="hdir"><button class="hb" data-a="pausa">Menu</button><button class="hb" data-a="cam">Câmera</button><button class="hb" id="bmod" data-a="modrua" hidden>Mod</button><div id="hpos"></div><div id="hinfo"></div></div>
   <div id="hprisao" hidden><span>Algemas</span><i><b></b></i></div>
   <div id="hvel"><div id="hrpm"></div><b id="hkm">0</b><span><em id="hm">1ª</em> km/h</span><div id="hfoco"><i></i></div><div id="hnit" hidden><i></i><span></span></div></div>

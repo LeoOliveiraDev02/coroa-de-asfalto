@@ -1,5 +1,34 @@
 # Versões
 
+## 0.15 — 29/12/2026 — navegação: rota no mapa, mapa grande da cidade, menus com teclado e controle
+
+**Pedido do Leonardo:** melhorar à vontade, com atenção maior para a navegação, no PC e no celular.
+
+**O que foi feito**
+- Rota: tocar num lugar do mapa ou escolher na lista traça o caminho pelas ruas. A linha aparece no mapa grande e no mapinha, com aviso de curva e distância. Só mostra: quem vira e quem freia continua sendo o jogador (`src/jogo/gps.js`)
+- Mapa grande da cidade: arrastar, aproximar, marcadores com nome e lista de lugares por distância. Abre com M, Select no controle, pelo mapinha ou pela pausa
+- Táxi: a rota vai sozinha até o passageiro e depois até o destino
+- Menus: trilho de seções sempre à vista, tela inicial com a próxima corrida sugerida, e o Voltar devolve ao mesmo ponto da lista (`src/jogo/jogo.js`, `telas.js`)
+- Teclado e controle em todos os menus: setas, Enter, Esc; direcional, A e B. O foco fica marcado e a dica dos botões aparece no pé da tela (`src/jogo/nav.js`)
+- Farol: a pessoa bem na frente do carro não estoura mais em branco à noite (`gente3d.js`, `mundo.js`)
+
+**Antes x Depois**
+- Achar um lugar na cidade: mapinha sem caminho -> rota traçada, com aviso de curva
+- Menus no PC: mouse -> mouse, teclado ou controle
+- Voltar de uma tela: topo da lista -> onde estava
+- Pedestre no farol: branco chapado -> cor e volume de volta. A luz alcança o mesmo lugar, com menos força de perto
+- Sons, física, corridas, preços e carreira: iguais
+
+**Testes**
+- Menus e mapa no PC, no celular em pé e deitado; rota guiada à noite, pausa, corrida de táxi nas duas fases, entrada e saída de loja, corrida (a rota se desliga), teclado e controle simulado. Nenhum erro no console
+- FPS: não medido. O computador de teste não tem placa de vídeo
+
+**Grau de evolução:** grande na navegação; pequeno na imagem; nenhum em desempenho.
+
+**Pendente**
+- No celular a 0.15 ainda não chega: a lista de atualização é assinada com a chave que está só com o Leonardo
+- Leonardo abrir no PC e mandar o print do contador; pacote de texturas BC7 para o PC
+
 ## Pausa — 29/12/2026 — projeto parado, documentação completa e créditos corrigidos
 
 **O que foi feito**

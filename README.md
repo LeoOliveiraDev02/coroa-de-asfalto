@@ -2,7 +2,7 @@
 
 Jogo de corrida com história, em cidade aberta, que roda no navegador (celular e computador). A cidade, as pistas, o som dos motores e os quadrinhos são feitos em código com Three.js; carros, pessoas e texturas partem de modelos e fotos de licença livre.
 
-**Situação:** versão 0.14, projeto em pausa desde 28/12/2026. O próximo passo está em `ONDE-PARAMOS.txt`.
+**Situação:** versão 0.15 (navegação com rota no mapa). O próximo passo está em `ONDE-PARAMOS.txt`.
 
 ## Baixar
 
@@ -35,6 +35,7 @@ Na tela de título. Abre todos os veículos, peças, corridas, portais e quadrin
 - Mais de 1.200 opções visuais para carro e mais de 800 para moto
 - Corridas clandestinas, Corridas da Glória, 13 portais de tudo ou nada e um rali na neve com 3 etapas
 - 10 climas, 4 câmeras (inclusive de dentro, com volante que gira) e 4 níveis gráficos
+- Mapa grande com rota até qualquer lugar, com aviso de curva. O jogo mostra o caminho; quem dirige é você
 - Polícia com seis estrelas: bloqueio, pregos, helicóptero, tanque e o Corvo
 - Táxi, leilão, troca de carro, mercado escondido, nitro, apostas
 - 14 capítulos em quadrinhos, dois finais e legado para o próximo piloto
@@ -49,9 +50,10 @@ Na tela de título. Abre todos os veículos, peças, corridas, portais e quadrin
 | Nitro | Shift ou N | Nitro |
 | Foco (câmera lenta) | F ou Ctrl | Foco |
 | Câmera, voltar à rua, menu | C, R, Esc | Botões no topo |
+| Mapa grande e rota | M | Tocar no mapinha |
 | Entrar em um lugar, buzina, olhar para trás | E, H, B | Botão amarelo |
 
-Também aceita controle de videogame.
+Também aceita controle de videogame, inclusive nos menus. Os menus funcionam só com o teclado: setas, Enter e Esc.
 
 ## Registro
 
