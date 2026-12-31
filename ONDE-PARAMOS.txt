@@ -94,3 +94,7 @@ REFERÊNCIAS QUE O LEONARDO MANDOU EM 31/12/2026 (pesquisa feita, nada mudou no 
 Provado fora do jogo: a vitrine do item 4 e o cofre do motor de um carro da coleção (tools/prova-vitrine.html; precisa dos .glb originais e do three na mesma pasta).
 Motor já modelado no arquivo original, por nome das peças: 936854ba, 790c40cc, fec3fec2, f59fafa2 e f5e9b76a (com capô separado); c8cd27c3, bba699ac, 7b882dc2 e d233380e (sem capô separado). Vistos de verdade: só 936854ba e 790c40cc.
 Ordem sugerida: vitrine, painel vivo com retrovisor e mãos, motor, câmera e cor do item 2, neve e limpador.
+
+DECISÃO DO LEONARDO EM 31/12/2026: o navegador deixa de ser alvo; o foco é o programa local no PC. Hoje o jogo de Windows é Electron, ou seja, ainda é o motor do Chrome por dentro.
+Proposta em aberto (falta o sim dele): levar para o Unreal 5.8, que ele já usa no simulador de drone. Começar por uma prova: vitrine com 1 carro e motor, mais 1 quarteirão dirigível, com o FPS medido no PC dele, antes de portar o resto. A versão 0.15 fica guardada como está.
+
