@@ -96,5 +96,9 @@ Motor já modelado no arquivo original, por nome das peças: 936854ba, 790c40cc,
 Ordem sugerida: vitrine, painel vivo com retrovisor e mãos, motor, câmera e cor do item 2, neve e limpador.
 
 DECISÃO DO LEONARDO EM 31/12/2026: o navegador deixa de ser alvo; o foco é o programa local no PC. Hoje o jogo de Windows é Electron, ou seja, ainda é o motor do Chrome por dentro.
-Proposta em aberto (falta o sim dele): levar para o Unreal 5.8, que ele já usa no simulador de drone. Começar por uma prova: vitrine com 1 carro e motor, mais 1 quarteirão dirigível, com o FPS medido no PC dele, antes de portar o resto. A versão 0.15 fica guardada como está.
-
+DECIDIDO: Unreal 5.8, no PC dele, quando ele voltar. A 0.15 fica guardada como está.
+PRIMEIRO PASSO: prova com 1) vitrine estilo Gran Turismo 4 com 1 carro (936854ba) e o motor à mostra; 2) um quarteirão dirigível com painel vivo e retrovisor; 3) FPS medido no PC dele contra a 0.15. Só depois portar o resto, por partes.
+PC dele: Ryzen 5 5600GT, 32 GB, RX 9060 XT; Unreal em D:\JOGOS\UE_5.8. Pasta sugerida: D:\CoroaDeAsfalto. Precisa da conversa aberta no aplicativo do computador com a pasta adicionada.
+APROVEITA: modelos originais dos carros (tools/unreal/baixa_originais.py baixa de novo; ficha, autor e licença em tools/unreal/originais.json), prédios (tools/kit), texturas, sons gravados, dados de src/dados (carros, peças, carreira), créditos.
+REFAZ: direção, trânsito, polícia, clima, efeitos, menus e o simulador de som dos motores (aprovado: tem que soar igual).
+CUIDADO: trocar emblemas e nomes reais que vêm nos modelos originais; o jogo usa nomes inventados.
