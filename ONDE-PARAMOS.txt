@@ -84,3 +84,13 @@ Veículos fotorrealistas (tools/real), um por vez:
 5. Lugar novo: python3 hdr.py <nome no Poly Haven> recursos/cena/<nome>, e LUGARES em cenario.js.
 6. Foto para comparar: python3 tools/real/foto.py saida.png '{"id":"volvar.s-noventa","lugar":"rua","az":38,"el":4,"dist":5.5,"fov":25,"n":28}'
 Cuidado: no nível 1 a lataria precisa ficar na lista "firme" do .json, senão a redução abre rachaduras.
+
+REFERÊNCIAS QUE O LEONARDO MANDOU EM 31/12/2026 (pesquisa feita, nada mudou no jogo)
+1. threads.com/share/HQTiYI-vQ: câmera de dentro com mãos de luva no volante, ponteiros vivos, GPS no painel e retrovisor funcionando.
+2. threads.com/share/Ha5p09_UL: Assetto Corsa com mods. Câmera baixa e colada, borrão só na beirada, cor fria, fogo no escape.
+3. threads.com/share/GOU-SS7Si: It Was Dry Yesterday, rali que roda no navegador. Neve à noite, aurora, farol, limpador, neve no vidro.
+4. threads.com/share/EZ5M2FRoj: COMO ELE QUER A APRESENTAÇÃO DOS CARROS. Vitrine do Gran Turismo 4: fundo preto, faixa de luz, o carro sai do escuro, tira de miniaturas embaixo, nome, tração, potência e torque.
+5. threads.com/share/GiFNbyVxo: detalhes no motor. NÃO FOI VISTO (a abertura foi bloqueada nesta sessão); pedir print ou gravação.
+Provado fora do jogo: a vitrine do item 4 e o cofre do motor de um carro da coleção (tools/prova-vitrine.html; precisa dos .glb originais e do three na mesma pasta).
+Motor já modelado no arquivo original, por nome das peças: 936854ba, 790c40cc, fec3fec2, f59fafa2 e f5e9b76a (com capô separado); c8cd27c3, bba699ac, 7b882dc2 e d233380e (sem capô separado). Vistos de verdade: só 936854ba e 790c40cc.
+Ordem sugerida: vitrine, painel vivo com retrovisor e mãos, motor, câmera e cor do item 2, neve e limpador.
